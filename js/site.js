@@ -1,5 +1,5 @@
 {
-  // Where bookings go: the Google Apps Script web app URL that logs each one to the MAVROM bookings sheet.
+  // Where bookings go: the Google Apps Script web app URL that logs each one to the Mavrom bookings sheet.
   const BOOKING_ENDPOINT = "https://script.google.com/macros/s/AKfycbwD8_gfexvZC7vLkhpvwj-BJZXrZMzkj0n5sCC_KURjeUtat8iZ6TsbC5Nn0JW9ag6x/exec";
   // Scheduling page (Calendly or similar) for people who finished the risk assessment.
   // Every booking button opens it in a pop-up. Empty: buttons use the site's own request form instead.

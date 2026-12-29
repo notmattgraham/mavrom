@@ -66,7 +66,7 @@ def page(name, title, desc, search, main, band=None, cta=None, noindex=False):
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="band top">
-<a class="logo" href="/"><img src="assets/mavrom-logo.png" width="912" height="209" alt="MAVROM home"></a>
+<a class="logo" href="/"><img src="assets/mavrom-logo.png" width="912" height="209" alt="Mavrom home"></a>
 <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Open menu">{MENU}</button>
 <nav id="site-menu" aria-label="Main"><button class="menu-x" type="button" aria-label="Close menu">{CLOSE}</button><a class="n-about" href="/about"{cur("about")}>About</a><span class="n-right"><a href="/quiz"{cur("quiz")}><span class="wide">Risk assessment</span><span class="narrow">Quiz</span></a>{header_btn}<a class="btn n-book" href="#book" data-book="menu">Book a free discovery call</a></span></nav>
 <div class="menu-scrim" aria-hidden="true"></div>
@@ -76,10 +76,10 @@ def page(name, title, desc, search, main, band=None, cta=None, noindex=False):
 {BOOK if band is None else band}
 </main>
 <footer class="band foot">
-<img src="assets/mavrom-logo.png" width="912" height="209" alt="MAVROM">
+<img src="assets/mavrom-logo.png" width="912" height="209" alt="Mavrom">
 <p class="tag">A future that still values you.</p>
 <nav aria-label="Footer"><a href="/">Home</a><a href="/quiz">AI risk assessment</a><a href="/about">About</a></nav>
-<p>&copy; 2026 MAVROM</p>
+<p>&copy; 2026 Mavrom</p>
 </footer>
 {DIALOG}
 {CAL}
@@ -148,7 +148,7 @@ INVITE = f'''<dialog id="quiz-invite" aria-labelledby="qi-title">
 <div class="qi-row"><a class="btn" href="/quiz" data-qi-go>Take the assessment</a><button class="qz-back" type="button" data-close>Not now</button></div>
 </dialog>'''
 
-page('index', 'MAVROM', "A future that still values you. Learn to use AI in the job you have.",
+page('index', 'Mavrom', "A future that still values you. Learn to use AI in the job you have.",
  'Home page of a company that helps working people stay valuable as AI changes jobs. Visitors take a short AI risk assessment about their work and get a risk score with first steps. Black, white and electric blue. Landing page, marketing website.',
 f'''<section class="band hero" data-field>
 <h1>A future that still values you.</h1>
@@ -181,11 +181,11 @@ f'''<section class="band hero" data-field>
 <p>That last part is why we're here. The tools will change next year. We'll be watching, so you always know your next move.</p></div>
 </section>''')
 
-page('about', 'About | MAVROM', 'A future that still values you. Our mission, our vision, what we do, and how to get started.',
+page('about', 'About | Mavrom', 'A future that still values you. Our mission, our vision, what we do, and how to get started.',
  'About page of a company that helps working people stay valuable as AI changes jobs. Mission, vision, what it does, and how to start. Black, white and electric blue, large plain type.',
 f'''<section class="band mission" data-field>
 <h2 class="kicker">Our mission</h2>
-<h1>MAVROM exists to protect people's ability to create value, find opportunity and shape their own future as technology changes the world.</h1>
+<h1>Mavrom exists to protect people's ability to create value, find opportunity and shape their own future as technology changes the world.</h1>
 </section>
 {WEDGE}
 <section class="band light believe">
@@ -204,7 +204,7 @@ f'''<section class="band mission" data-field>
 <div><dt>We stay with you</dt><dd>The tools keep changing. We keep watching, so you always know your next move.</dd></div>
 </dl>
 </section>''', band=ABOUT_START)
-page('quiz', "Is your job at risk? | MAVROM", "A free two-minute AI risk assessment. Eight quick questions about your work, then your risk score and what to do about it.",
+page('quiz', "Is your job at risk? | Mavrom", "A free two-minute AI risk assessment. Eight quick questions about your work, then your risk score and what to do about it.",
  'AI risk assessment landing page: answer eight short questions about your work, one at a time, and get a 0 to 100 score for how exposed the job is to AI, the hours of work AI could already do, and three first moves.',
 f'''<section class="band qz-hero" data-field>
 {quiz("h1", "quiz-page")}
