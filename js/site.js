@@ -274,16 +274,37 @@
         <p class="qz-status" role="status"></p>
         <p class="qz-fine">We only use this to follow up about your results.</p></form>`, QUESTIONS.length);
       const form = quiz.querySelector("form"), f = form.elements, status = quiz.querySelector(".qz-status");
-      form.addEventListener("submit", (e) => {
+      form.addEventListener("submit", async (e) => {
         e.preventDefault();
         if (!f.name.value.trim()) { status.textContent = "Add your name."; return f.name.focus(); }
         if (!f.email.value.trim() || !f.email.checkValidity()) { status.textContent = "Enter an email address, like name@example.com."; return f.email.focus(); }
         lead = { name: f.name.value.trim(), email: f.email.value.trim() };
         const r = score();
-        if (!f.company.value && BOOKING_ENDPOINT) {
-          const summary = QUESTIONS.slice(1).map((q) => `${q.id}: ${q.options[answers[q.id]]}`).join("; ");
-          const message = `AI risk score ${r.score}/100 (${r.band}), about ${r.hours} hours a week exposed. Job: ${answers.job || "not given"}. ${summary}`;
-          fetch(BOOKING_ENDPOINT, { method: "POST", body: new URLSearchParams({ ...lead, phone: "", message, source, company: "" }) }).catch(() => {});
+        if (f.company.value || !BOOKING_ENDPOINT) return result(r);
+        // Save the lead and ask for a written assessment. If it doesn't come back in time,
+        // the visitor gets the standard result from their answers.
+        show(`<p class="qz-count">One moment</p><${tag} class="qz-q">Reading your answers.</${tag}>
+          <p class="qz-sub">We’re writing your assessment for the job you do.</p><div class="qz-load" aria-hidden="true"><span></span></div>`, QUESTIONS.length + 1);
+        const labels = Object.fromEntries(QUESTIONS.slice(1).map((q) => [q.id, q.options[answers[q.id]]]));
+        const message = `Quick score from answers ${r.score}/100 (${r.band}), about ${r.hours} hours a week exposed. Job: ${answers.job || "not given"}. ` +
+          Object.entries(labels).map(([k, v]) => `${k}: ${v}`).join("; ");
+        const body = new URLSearchParams({ ...lead, phone: "", message, source, company: "",
+          answers: JSON.stringify({ job: answers.job || "", ...labels, baseline: r.score }) });
+        const stop = new AbortController(), timer = setTimeout(() => stop.abort(), 45000);
+        try {
+          const [res] = await Promise.all([
+            fetch(BOOKING_ENDPOINT, { method: "POST", body, signal: stop.signal }).then((x) => x.json()),
+            new Promise((ok) => setTimeout(ok, still ? 0 : 1200)),
+          ]);
+          const a = res && res.assessment;
+          if (a && a.headline) {
+            const [, band] = BANDS.find(([min]) => a.score >= min);
+            Object.assign(r, { score: a.score, band, text: a.headline, hours: a.hours, moves: a.moves, exposed: a.exposed, needsYou: a.needsYou, personal: true });
+          }
+        } catch {
+          // network trouble or too slow: show the standard result
+        } finally {
+          clearTimeout(timer);
         }
         result(r);
       });
@@ -306,13 +327,17 @@
         <div class="qz-score"><span class="qz-num">${still ? r.score : 0}</span><span class="qz-of">/100</span></div>
         <div class="qz-meter" aria-hidden="true"><span style="width:${still ? r.score : 0}%"></span></div>
         <${tag} class="qz-q">${r.band}</${tag}>
-        <p class="qz-sub">${r.text}</p>
+        <p class="qz-sub">${escape(r.text)}</p>
         <p class="qz-hours">About <strong>${r.hours} hours of your week</strong> is work AI could already do. Learn to hand it off and that time is yours.</p>
+        ${r.exposed ? `<div class="qz-two">
+          <div><h3>Most exposed</h3><ul class="qz-list">${r.exposed.map((i) => `<li><strong>${escape(i.task)}</strong>${escape(i.why)}</li>`).join("")}</ul></div>
+          <div><h3>Still needs you</h3><ul class="qz-list">${r.needsYou.map((i) => `<li><strong>${escape(i.task)}</strong>${escape(i.why)}</li>`).join("")}</ul></div>
+        </div>` : ""}
         <h3>Your first three moves</h3>
-        <ul class="qz-moves">${r.moves.map((m) => `<li>${m}</li>`).join("")}</ul>
+        <ul class="qz-moves">${r.moves.map((m) => `<li>${escape(m)}</li>`).join("")}</ul>
         <p class="qz-sub">${r.ready}</p>
         <div class="qz-row"><button class="btn" type="button" data-qz-book>Book your free discovery call</button><button class="qz-back" type="button" data-qz-again>Take it again</button></div>
-        <p class="qz-fine">An estimate from your answers, not a prediction.</p>`, null);
+        <p class="qz-fine">${r.personal ? "Written for you from your answers, with help from AI. " : ""}An estimate, not a prediction.</p>`, null);
       quiz.querySelector("[data-qz-book]").addEventListener("click", () =>
         openBooking(source + "-result", `My AI risk score is ${r.score}/100 (${r.band}). I work as: ${answers.job || ""}`));
       quiz.querySelector("[data-qz-again]").addEventListener("click", () => ask(0));
