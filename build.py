@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
-"""Builds index.html, about.html and start.html. Run: python3 build.py"""
+"""Builds index.html, about.html, quiz.html and start.html. Run: python3 build.py"""
 import re, html, pathlib
-from jobs import DAYS
 import start
 ROOT = pathlib.Path(__file__).parent
 esc = html.escape
@@ -64,7 +63,7 @@ def page(name, title, desc, search, main, band=None, cta=None, noindex=False):
 <a class="skip" href="#main">Skip to content</a>
 <header class="band top">
 <a class="logo" href="/"><img src="assets/mavrom-logo.png" width="912" height="209" alt="MAVROM home"></a>
-<nav aria-label="Main"><a href="/about"{cur("about")}>About</a>{header_btn}</nav>
+<nav aria-label="Main"><a href="/quiz"{cur("quiz")}>AI risk<span class="wide"> assessment</span></a><a href="/about"{cur("about")}>About</a>{header_btn}</nav>
 </header>
 <main id="main">
 {main}
@@ -73,7 +72,7 @@ def page(name, title, desc, search, main, band=None, cta=None, noindex=False):
 <footer class="band foot">
 <img src="assets/mavrom-logo.png" width="912" height="209" alt="MAVROM">
 <p class="tag">A future that still values you.</p>
-<nav aria-label="Footer"><a href="/">Home</a><a href="/about">About</a></nav>
+<nav aria-label="Footer"><a href="/">Home</a><a href="/quiz">AI risk assessment</a><a href="/about">About</a></nav>
 <p>&copy; 2026 MAVROM</p>
 </footer>
 {DIALOG}
@@ -84,6 +83,16 @@ def page(name, title, desc, search, main, band=None, cta=None, noindex=False):
     (ROOT / (name + '.html')).write_text(curly(out), encoding='utf-8')
 
 CLOSE = '<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2.5"/></svg>'
+
+def quiz(h, source):
+    return f'''<div class="qz" data-quiz="{source}">
+<div class="qz-step">
+<p class="kicker">Free AI risk assessment. Two minutes.</p>
+<{h} class="qz-q">How exposed is your job to AI?</{h}>
+<p class="qz-sub">Eight quick questions about your work. Get your risk score and what to do about it.</p>
+<button class="btn" type="button" data-qz-start>Start the assessment</button>
+</div>
+</div>'''
 
 BOOK = '''<section class="band book" id="book">
 <div><h2>Book your free discovery call</h2>
@@ -117,10 +126,8 @@ DIALOG = f'''<dialog id="book-dialog" aria-labelledby="bk-title">
 <div id="bk-done" hidden><h2 tabindex="-1">Thanks, <span id="bk-who"></span>.</h2><p>We'll reach out soon to set a time.</p><button class="btn" type="button" data-close>Close</button></div>
 </dialog>'''
 
-days = ''.join(f'<div><dt>"{a}"</dt><dd>{b}</dd></div>' for a, b in DAYS)
-
 page('index', 'MAVROM', "A future that still values you. Learn to use AI in the job you have.",
- 'Home page of a company that helps working people stay valuable as AI changes jobs. Visitors describe their own work in a sentence or two, and see examples of first steps for very different jobs. Black, white and electric blue. Landing page, marketing website.',
+ 'Home page of a company that helps working people stay valuable as AI changes jobs. Visitors take a short AI risk assessment about their work and get a risk score with first steps. Black, white and electric blue. Landing page, marketing website.',
 f'''<section class="band hero" data-field>
 <h1>A future that still values you.</h1>
 <div><p>We work to build a world where technological advancement expands, rather than diminishes, humanity's ability to create value, provide for their families, and live a purposeful life.</p>
@@ -133,17 +140,8 @@ f'''<section class="band hero" data-field>
 <p>What took an afternoon takes twenty minutes. You spend the time you save on the work you enjoy.</p>
 <p>You do more and better work, and your team comes to you. Nobody replaces that person with software.</p></div>
 </section>
-<section class="band day" id="day">
-<h2>What does your day look like?</h2>
-<p>Tell us like you'd tell a friend. We'll show you what to hand to AI, and what to build your name on.</p>
-<form id="day-form">
-<label class="vh" for="day-text">Describe your day at work</label>
-<textarea id="day-text" rows="3" maxlength="600" placeholder="I run a dental front desk. Insurance calls eat half my morning."></textarea>
-<button class="btn" type="submit">Find my starting point</button>
-</form>
-<h3>Where we'd start if you said</h3>
-<dl>{days}</dl>
-<p class="fine">Examples, not customer stories.</p>
+<section class="band day" id="score">
+{quiz("h2", "quiz-home")}
 </section>
 <section class="band light how">
 <h2>What it's like to be ready</h2>
@@ -184,6 +182,20 @@ f'''<section class="band mission" data-field>
 <div><dt>We stay with you</dt><dd>The tools keep changing. We keep watching, so you always know your next move.</dd></div>
 </dl>
 </section>''', band=ABOUT_START)
+page('quiz', "How exposed is your job to AI? | MAVROM", "A free two-minute AI risk assessment. Eight quick questions about your work, then your risk score and what to do about it.",
+ 'AI risk assessment landing page: answer eight short questions about your work, one at a time, and get a 0 to 100 score for how exposed the job is to AI, the hours of work AI could already do, and three first moves.',
+f'''<section class="band qz-hero" data-field>
+{quiz("h1", "quiz-page")}
+</section>
+{WEDGE}
+<section class="band light how">
+<h2>What you get</h2>
+<dl>
+<div><dt>Your risk score</dt><dd>From 0 to 100: how exposed your job is to AI.</dd></div>
+<div><dt>Hours at stake</dt><dd>How much of your week AI could already do.</dd></div>
+<div><dt>What to do about it</dt><dd>Three first moves for the job you have.</dd></div>
+</dl>
+</section>''')
 page('start', 'Building a future that values you', "Worried AI is coming for your job? Learn to hand AI the routine parts of the job you already have, and keep the work only you can do.",
  'Landing page for a done-with-you program that helps working people add AI to the job they already have.',
  start.MAIN.replace('{WEDGE}', WEDGE).replace('{VSL}', vsl(VSL_URL)), band=start.BAND, cta=('#join', 'Get started'), noindex=True)

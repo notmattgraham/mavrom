@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>How exposed is your job to AI? | MAVROM</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A free two-minute AI risk assessment. Eight quick questions about your work, then your risk score and what to do about it.">
+<meta name="theme-color" content="#000000">
+<meta property="og:title" content="How exposed is your job to AI? | MAVROM">
+<meta name="twitter:title" content="How exposed is your job to AI? | MAVROM">
+<meta property="og:description" content="A free two-minute AI risk assessment. Eight quick questions about your work, then your risk score and what to do about it.">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="band top">
+<a class="logo" href="/"><img src="assets/mavrom-logo.png" width="912" height="209" alt="MAVROM home"></a>
+<nav aria-label="Main"><a href="/quiz" aria-current="page">AI risk<span class="wide"> assessment</span></a><a href="/about">About</a><a class="btn" href="#book" data-book="header">Book your free discovery call</a></nav>
+</header>
+<main id="main">
+<section class="band qz-hero" data-field>
+<div class="qz" data-quiz="quiz-page">
+<div class="qz-step">
+<p class="kicker">Free AI risk assessment. Two minutes.</p>
+<h1 class="qz-q">How exposed is your job to AI?</h1>
+<p class="qz-sub">Eight quick questions about your work. Get your risk score and what to do about it.</p>
+<button class="btn" type="button" data-qz-start>Start the assessment</button>
+</div>
+</div>
+</section>
+<svg class="wedge" viewBox="0 0 657 22" preserveAspectRatio="none" aria-hidden="true"><path d="M0 22 23 0H657z"/></svg>
+<section class="band light how">
+<h2>What you get</h2>
+<dl>
+<div><dt>Your risk score</dt><dd>From 0 to 100: how exposed your job is to AI.</dd></div>
+<div><dt>Hours at stake</dt><dd>How much of your week AI could already do.</dd></div>
+<div><dt>What to do about it</dt><dd>Three first moves for the job you have.</dd></div>
+</dl>
+</section>
+<section class="band book" id="book">
+<div><h2>Book your free discovery call</h2>
+<p>A short call about your work. You’ll leave knowing where to start.</p></div>
+<div><a class="btn dark" href="#book" data-book="footer-cta">Book your free discovery call</a></div>
+</section>
+</main>
+<footer class="band foot">
+<img src="assets/mavrom-logo.png" width="912" height="209" alt="MAVROM">
+<p class="tag">A future that still values you.</p>
+<nav aria-label="Footer"><a href="/">Home</a><a href="/quiz">AI risk assessment</a><a href="/about">About</a></nav>
+<p>&copy; 2026 MAVROM</p>
+</footer>
+<dialog id="book-dialog" aria-labelledby="bk-title">
+<button class="x" type="button" data-close aria-label="Close"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2.5"/></svg></button>
+<div id="bk-body">
+<h2 id="bk-title">Book your free discovery call</h2>
+<p>Leave your details. We’ll reach out to set a time.</p>
+<form id="book-form" novalidate>
+<label for="bk-msg">About your work <span>(optional)</span></label><textarea id="bk-msg" name="message" rows="3" maxlength="1000"></textarea>
+<label for="bk-name">Name</label><input id="bk-name" name="name" autocomplete="name" maxlength="120" required>
+<label for="bk-email">Email</label><input id="bk-email" name="email" type="email" autocomplete="email" maxlength="200" required>
+<label for="bk-phone">Phone</label><input id="bk-phone" name="phone" type="tel" autocomplete="tel" maxlength="40" required>
+<div class="hp" aria-hidden="true"><label for="bk-co">Company</label><input id="bk-co" name="company" tabindex="-1" autocomplete="off"></div>
+<input type="hidden" name="source" id="bk-source">
+<button class="btn" type="submit">Book my call</button>
+<p id="bk-status" role="status"></p>
+</form>
+</div>
+<div id="bk-done" hidden><h2 tabindex="-1">Thanks, <span id="bk-who"></span>.</h2><p>We’ll reach out soon to set a time.</p><button class="btn" type="button" data-close>Close</button></div>
+</dialog>
+<script src="js/site.js"></script>
+</body>
+</html>

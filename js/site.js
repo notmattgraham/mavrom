@@ -27,11 +27,6 @@
     });
   }
 
-  // "What does your day look like?" opens the pop-up with their words already in it
-  document.getElementById("day-form")?.addEventListener("submit", (e) => {
-    e.preventDefault();
-    openBooking("day", document.getElementById("day-text").value.trim());
-  });
 
   // Close: the X, the Close button, or a click on the dimmed backdrop
   dialog?.addEventListener("click", (e) => {
@@ -177,5 +172,164 @@
       el.classList.add("reveal");
       io.observe(el);
     }
+  }
+
+  // The AI risk assessment (home page and /quiz): one question at a time, then name and email,
+  // then the risk score. Each finished quiz is saved to the same sheet as bookings, marked quiz-home or quiz-page.
+  const QUESTIONS = [
+    { id: "job", text: "What do you do for work?", hint: "A few words, like “office manager at a dental practice.”" },
+    { id: "screen", text: "How much of your workday is on a computer or phone?", options: ["Almost none", "Some of it", "About half", "Most of it"] },
+    { id: "write", text: "How much of your week goes to writing?", hint: "Emails, messages, reports, notes.", options: ["Very little", "A few hours", "About a day", "More than a day"] },
+    { id: "repeat", text: "How often do you do the same kind of task again and again?", options: ["Rarely", "Every week", "Every day", "Most of the day"] },
+    { id: "info", text: "How much time goes to finding, reading or summarizing information?", options: ["Very little", "Some", "A lot", "Most of it"] },
+    { id: "plan", text: "How much of your job is scheduling, planning or keeping track of things?", options: ["Very little", "Some", "A lot", "Most of it"] },
+    { id: "hands", text: "How much of your work is face to face or hands-on?", options: ["Most of it", "About half", "Some", "Very little"] },
+    { id: "ai", text: "How do you use AI today?", options: ["I’ve never tried it", "I tried it. It didn’t stick.", "A few times a week", "Every day"] },
+  ];
+  const WEIGHTS = { screen: 1.2, write: 1.2, repeat: 1, info: 1, plan: 1, hands: 1 };
+  const MOVES = {
+    write: "Have AI draft your emails and reports. You edit and send.",
+    info: "Let AI find, read and summarize for you.",
+    repeat: "Turn your repeat tasks into templates AI fills in.",
+    plan: "Hand AI the scheduling, lists and follow-ups.",
+    screen: "Set up AI inside the tools you already use all day.",
+    hands: "Talk through your day and let AI write it up.",
+  };
+  const BANDS = [
+    [75, "High risk", "Much of your work is the kind AI can already do. That doesn’t mean your job goes away. It means the people who learn to run that work keep it."],
+    [50, "Elevated risk", "A good share of your work is exposed. Hand those parts to AI yourself, and the rest of your job gets stronger."],
+    [25, "Moderate risk", "Parts of your work are exposed, but most of it still needs you. Use AI on those parts and get ahead of the change."],
+    [0, "Low risk", "Most of your work happens away from a screen. AI won’t do your job, but it can take the paperwork off your plate."],
+  ];
+  const READY = [
+    "You haven’t used AI yet. That adds the most to your risk, and it’s the easiest part to fix.",
+    "You tried AI and it didn’t stick. Usually that’s because nobody showed it your job. That’s the fix.",
+    "You already use AI, which lowers your risk. Next, put it on the work that eats your week.",
+    "You use AI every day, which lowers your risk. Next, make it a system so the time you save adds up.",
+  ];
+  const escape = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+
+  for (const quiz of document.querySelectorAll("[data-quiz]")) {
+    const source = quiz.dataset.quiz;
+    const tag = quiz.querySelector(".qz-q").tagName.toLowerCase();
+    const answers = {};
+    let lead = null;
+
+    function show(html, step) {
+      const total = QUESTIONS.length + 1;
+      const bar = step == null ? "" : `<div class="qz-bar" aria-hidden="true"><span style="width:${(step / total) * 100}%"></span></div>`;
+      quiz.innerHTML = `${bar}<div class="qz-step">${html}</div>`;
+      const top = quiz.getBoundingClientRect().top;
+      if (top < 0 || top > innerHeight * 0.6) quiz.scrollIntoView({ block: "start", behavior: still ? "auto" : "smooth" });
+      const head = quiz.querySelector(".qz-q");
+      head.tabIndex = -1;
+      (quiz.querySelector("input:not([tabindex])") || head).focus({ preventScroll: true });
+    }
+    const back = (n) => `<button class="qz-back" type="button" data-back="${n}">Back</button>`;
+
+    function ask(n) {
+      if (n >= QUESTIONS.length) return gate();
+      const q = QUESTIONS[n];
+      const count = `<p class="qz-count">Question ${n + 1} of ${QUESTIONS.length}</p>`;
+      const hint = q.hint ? `<p class="qz-sub">${q.hint}</p>` : "";
+      if (!q.options) {
+        quiz.onkeydown = null;
+        show(`${count}<${tag} class="qz-q">${q.text}</${tag}>${hint}
+          <form class="qz-text"><label class="vh" for="qz-${source}-job">${q.text}</label>
+          <input id="qz-${source}-job" maxlength="120" autocomplete="organization-title" value="${escape(answers.job || "")}">
+          <div class="qz-row"><button class="btn" type="submit">OK</button>${n ? back(n - 1) : ""}</div></form>`, n);
+        const form = quiz.querySelector("form");
+        form.addEventListener("submit", (e) => {
+          e.preventDefault();
+          answers.job = form.querySelector("input").value.trim();
+          ask(n + 1);
+        });
+        return;
+      }
+      show(`${count}<${tag} class="qz-q">${q.text}</${tag}>${hint}
+        <div class="qz-opts" role="group" aria-label="${escape(q.text)}">${q.options.map((o, i) =>
+          `<button type="button" data-v="${i}" aria-pressed="${answers[q.id] === i}"><span class="qz-key">${"ABCD"[i]}</span>${o}</button>`).join("")}</div>
+        <div class="qz-row">${back(n - 1)}<span class="qz-tip">Or press A, B, C or D</span></div>`, n);
+      const pick = (i) => {
+        answers[q.id] = i;
+        quiz.querySelectorAll("[data-v]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.v == i));
+        setTimeout(() => ask(n + 1), still ? 0 : 260);
+      };
+      quiz.querySelectorAll("[data-v]").forEach((b) => b.addEventListener("click", () => pick(+b.dataset.v)));
+      quiz.onkeydown = (e) => {
+        const i = "abcd".indexOf(e.key.toLowerCase());
+        if (i >= 0 && !e.metaKey && !e.ctrlKey && !e.altKey && !e.target.matches("input,textarea")) pick(i);
+      };
+    }
+
+    function gate() {
+      quiz.onkeydown = null;
+      show(`<p class="qz-count">Done</p><${tag} class="qz-q">Your results are ready.</${tag}>
+        <p class="qz-sub">Enter your name and email to see them.</p>
+        <form class="qz-lead" novalidate>
+        <label for="qz-${source}-name">Name</label><input id="qz-${source}-name" name="name" autocomplete="name" maxlength="120" required value="${escape(lead?.name || "")}">
+        <label for="qz-${source}-email">Email</label><input id="qz-${source}-email" name="email" type="email" autocomplete="email" maxlength="200" required value="${escape(lead?.email || "")}">
+        <div class="hp" aria-hidden="true"><label for="qz-${source}-co">Company</label><input id="qz-${source}-co" name="company" tabindex="-1" autocomplete="off"></div>
+        <div class="qz-row"><button class="btn" type="submit">Show my results</button>${back(QUESTIONS.length - 1)}</div>
+        <p class="qz-status" role="status"></p>
+        <p class="qz-fine">We only use this to follow up about your results.</p></form>`, QUESTIONS.length);
+      const form = quiz.querySelector("form"), f = form.elements, status = quiz.querySelector(".qz-status");
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        if (!f.name.value.trim()) { status.textContent = "Add your name."; return f.name.focus(); }
+        if (!f.email.value.trim() || !f.email.checkValidity()) { status.textContent = "Enter an email address, like name@example.com."; return f.email.focus(); }
+        lead = { name: f.name.value.trim(), email: f.email.value.trim() };
+        const r = score();
+        if (!f.company.value && BOOKING_ENDPOINT) {
+          const summary = QUESTIONS.slice(1).map((q) => `${q.id}: ${q.options[answers[q.id]]}`).join("; ");
+          const message = `AI risk score ${r.score}/100 (${r.band}), about ${r.hours} hours a week exposed. Job: ${answers.job || "not given"}. ${summary}`;
+          fetch(BOOKING_ENDPOINT, { method: "POST", body: new URLSearchParams({ ...lead, phone: "", message, source, company: "" }) }).catch(() => {});
+        }
+        result(r);
+      });
+    }
+
+    function score() {
+      let sum = 0, max = 0;
+      for (const [k, w] of Object.entries(WEIGHTS)) { sum += w * (answers[k] ?? 0); max += w * 3; }
+      // Exposure: how much of the work AI can do. Using AI yourself takes up to 30% off the risk.
+      const exposure = sum / max;
+      const s = Math.max(5, Math.round(exposure * (1 - 0.1 * (answers.ai ?? 0)) * 100));
+      const [, band, text] = BANDS.find(([min]) => s >= min);
+      const order = ["write", "info", "repeat", "plan", "screen"].sort((a, b) => (answers[b] ?? 0) - (answers[a] ?? 0));
+      const moves = (answers.hands <= 1 ? ["hands"] : []).concat(order).slice(0, 3).map((k) => MOVES[k]);
+      return { score: s, band, text, hours: Math.max(1, Math.round(exposure * 14)), moves, ready: READY[answers.ai ?? 0] };
+    }
+
+    function result(r) {
+      show(`<p class="kicker">Your AI risk score</p>
+        <div class="qz-score"><span class="qz-num">${still ? r.score : 0}</span><span class="qz-of">/100</span></div>
+        <div class="qz-meter" aria-hidden="true"><span style="width:${still ? r.score : 0}%"></span></div>
+        <${tag} class="qz-q">${r.band}</${tag}>
+        <p class="qz-sub">${r.text}</p>
+        <p class="qz-hours">About <strong>${r.hours} hours of your week</strong> is work AI could already do. Learn to hand it off and that time is yours.</p>
+        <h3>Your first three moves</h3>
+        <ul class="qz-moves">${r.moves.map((m) => `<li>${m}</li>`).join("")}</ul>
+        <p class="qz-sub">${r.ready}</p>
+        <div class="qz-row"><button class="btn" type="button" data-qz-book>Book your free discovery call</button><button class="qz-back" type="button" data-qz-again>Take it again</button></div>
+        <p class="qz-fine">An estimate from your answers, not a prediction.</p>`, null);
+      quiz.querySelector("[data-qz-book]").addEventListener("click", () =>
+        openBooking(source + "-result", `My AI risk score is ${r.score}/100 (${r.band}). I work as: ${answers.job || ""}`));
+      quiz.querySelector("[data-qz-again]").addEventListener("click", () => ask(0));
+      if (still) return;
+      const num = quiz.querySelector(".qz-num"), meter = quiz.querySelector(".qz-meter span"), t0 = performance.now();
+      requestAnimationFrame(() => (meter.style.width = r.score + "%"));
+      (function tick(t) {
+        const k = Math.min(1, (t - t0) / 1100);
+        num.textContent = Math.round(r.score * (1 - Math.pow(1 - k, 3)));
+        if (k < 1) requestAnimationFrame(tick);
+      })(t0);
+    }
+
+    quiz.addEventListener("click", (e) => {
+      const b = e.target.closest("[data-back]");
+      if (b) ask(+b.dataset.back);
+      if (e.target.closest("[data-qz-start]")) ask(0);
+    });
   }
 }
