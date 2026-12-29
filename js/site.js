@@ -51,13 +51,14 @@
     menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
     document.documentElement.classList.toggle("menu-open", open);
     if (open) {
-      top.style.setProperty("--menu-top", `${top.getBoundingClientRect().bottom}px`);
       menu.querySelector("a").focus();
-    } else if (refocus) menuBtn.focus();
+    } else if (refocus || menu.contains(document.activeElement)) menuBtn.focus();
   }
   if (menuBtn && menu) {
     menuBtn.addEventListener("click", () => setMenu(!top.classList.contains("open")));
     menu.addEventListener("click", (e) => { if (e.target.closest("a")) setMenu(false); });
+    menu.querySelector(".menu-x").addEventListener("click", () => setMenu(false, true));
+    top.querySelector(".menu-scrim").addEventListener("click", () => setMenu(false));
     document.addEventListener("click", (e) => { if (top.classList.contains("open") && !top.contains(e.target)) setMenu(false); });
     document.addEventListener("keydown", (e) => { if (e.key === "Escape" && top.classList.contains("open")) setMenu(false, true); });
     matchMedia("(min-width: 1024px)").addEventListener("change", (e) => { if (e.matches) setMenu(false); });

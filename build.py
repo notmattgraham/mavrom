@@ -68,7 +68,8 @@ def page(name, title, desc, search, main, band=None, cta=None, noindex=False):
 <header class="band top">
 <a class="logo" href="/"><img src="assets/mavrom-logo.png" width="912" height="209" alt="MAVROM home"></a>
 <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Open menu">{MENU}</button>
-<nav id="site-menu" aria-label="Main"><a class="n-about" href="/about"{cur("about")}>About</a><span class="n-right"><a href="/quiz"{cur("quiz")}><span class="wide">Risk assessment</span><span class="narrow">Quiz</span></a>{header_btn}<a class="btn n-book" href="#book" data-book="menu">Book a free discovery call</a></span></nav>
+<nav id="site-menu" aria-label="Main"><button class="menu-x" type="button" aria-label="Close menu">{CLOSE}</button><a class="n-about" href="/about"{cur("about")}>About</a><span class="n-right"><a href="/quiz"{cur("quiz")}><span class="wide">Risk assessment</span><span class="narrow">Quiz</span></a>{header_btn}<a class="btn n-book" href="#book" data-book="menu">Book a free discovery call</a></span></nav>
+<div class="menu-scrim" aria-hidden="true"></div>
 </header>
 <main id="main">
 {main}
