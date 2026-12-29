@@ -23,7 +23,7 @@
 <section class="band hero">
 <h1>Worried AI is coming for your job?</h1>
 <div><p>Learn to hand AI the routine parts of the job you already have. Keep the work only you can do, and the work you like. Be the one at work who knows how to use it.</p>
-<a class="btn" href="#join">[CTA, e.g. Join the waitlist / Book a free AI job audit]</a></div>
+<a class="btn" href="#join" data-book="start-hero">[CTA, e.g. Join the waitlist / Book a free AI job audit]</a></div>
 </section>
 <svg class="wedge" viewBox="0 0 657 22" preserveAspectRatio="none" aria-hidden="true"><path d="M0 22 23 0H657z"/></svg>
 <section class="band light pain">
@@ -70,7 +70,7 @@
 <section class="band join" id="join">
 <div><h2>Hand AI the routine. Keep the work that’s yours.</h2>
 <p>Become the person at work who knows how to use AI, in the job you already have.</p></div>
-<div><a class="btn dark" href="#join" data-book="start">[CTA, e.g. Join the waitlist / Book a free AI job audit]</a>
+<div><a class="btn dark" href="#join" data-book="start-final">[CTA, e.g. Join the waitlist / Book a free AI job audit]</a>
 <ul><li>Every week you wait is another week of the same routine work.</li><li>The people who learn this first are the ones asked to lead it.</li><li>[REASON TO ACT NOW, e.g. size of the first group or start date]</li></ul>
 <p class="ph">[PROOF PLACEHOLDER]</p></div>
 </section>
@@ -81,6 +81,24 @@
 <nav aria-label="Footer"><a href="/">Home</a><a href="/about">About</a></nav>
 <p>&copy; 2026 MAVROM</p>
 </footer>
+<dialog id="book-dialog" aria-labelledby="bk-title">
+<button class="x" type="button" data-close aria-label="Close"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2.5"/></svg></button>
+<div id="bk-body">
+<h2 id="bk-title">Book your free discovery call</h2>
+<p>Leave your details and we’ll be in touch to set a time.</p>
+<form id="book-form" novalidate>
+<label for="bk-msg">About your work <span>(optional)</span></label><textarea id="bk-msg" name="message" rows="3" maxlength="1000"></textarea>
+<label for="bk-name">Name</label><input id="bk-name" name="name" autocomplete="name" maxlength="120" required>
+<label for="bk-email">Email</label><input id="bk-email" name="email" type="email" autocomplete="email" maxlength="200" required>
+<label for="bk-phone">Phone</label><input id="bk-phone" name="phone" type="tel" autocomplete="tel" maxlength="40" required>
+<div class="hp" aria-hidden="true"><label for="bk-co">Company</label><input id="bk-co" name="company" tabindex="-1" autocomplete="off"></div>
+<input type="hidden" name="source" id="bk-source">
+<button class="btn" type="submit">Book my call</button>
+<p id="bk-status" role="status"></p>
+</form>
+</div>
+<div id="bk-done" hidden><h2 tabindex="-1">Thanks, <span id="bk-who"></span>.</h2><p>We’ll be in touch soon to set a time.</p><button class="btn" type="button" data-close>Close</button></div>
+</dialog>
 <script src="js/site.js"></script>
 </body>
 </html>

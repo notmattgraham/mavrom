@@ -1,60 +1,78 @@
 {
-  // Where sign-ups go. Paste a form endpoint (Formspree, Kit, your own API) between the quotes.
-  const SIGNUP_ENDPOINT = "";
+  // Where bookings go: the Google Apps Script web app URL that logs each one to the MAVROM bookings sheet.
+  const BOOKING_ENDPOINT = "https://script.google.com/macros/s/AKfycbwD8_gfexvZC7vLkhpvwj-BJZXrZMzkj0n5sCC_KURjeUtat8iZ6TsbC5Nn0JW9ag6x/exec";
 
-  // "What does your day look like?" carries the answer down to the sign-up form
-  const day = document.getElementById("day-form");
-  day?.addEventListener("submit", (e) => {
-    e.preventDefault();
-    const text = document.getElementById("day-text");
-    if (!text.value.trim()) return text.focus();
-    document.getElementById("su-work").value = text.value.trim();
-    document.getElementById("signup").scrollIntoView();
-    document.getElementById("su-email").focus({ preventScroll: true });
-  });
+  const dialog = document.getElementById("book-dialog");
+  const form = document.getElementById("book-form");
+  const status = document.getElementById("bk-status");
+  const body = document.getElementById("bk-body");
+  const done = document.getElementById("bk-done");
 
-  // Copy buttons on the Learn page
-  for (const b of document.querySelectorAll("[data-copy]")) {
-    b.addEventListener("click", async () => {
-      try {
-        await navigator.clipboard.writeText(document.getElementById(b.dataset.copy).textContent);
-        b.textContent = "Copied";
-      } catch {
-        b.textContent = "Select the text to copy";
-      }
-      setTimeout(() => (b.textContent = "Copy"), 2000);
+  function openBooking(source, message) {
+    if (!dialog?.showModal) return false;
+    body.hidden = false;
+    done.hidden = true;
+    status.textContent = "";
+    form.elements.source.value = source || "";
+    if (message) form.elements.message.value = message;
+    dialog.showModal();
+    (message ? form.elements.name : form.elements.message).focus();
+    return true;
+  }
+
+  // Every "Book" / "Find your starting point" button opens the pop-up
+  for (const b of document.querySelectorAll("[data-book]")) {
+    b.addEventListener("click", (e) => {
+      if (openBooking(b.dataset.book)) e.preventDefault();
     });
   }
 
-  // Sign-up form
-  const form = document.getElementById("signup-form");
-  const status = document.getElementById("su-status");
-  form.addEventListener("submit", async (e) => {
+  // "What does your day look like?" opens the pop-up with their words already in it
+  document.getElementById("day-form")?.addEventListener("submit", (e) => {
     e.preventDefault();
-    const email = form.elements.email;
-    if (!email.checkValidity()) {
-      status.textContent = "Enter an email address, like name@example.com.";
-      email.focus();
+    openBooking("day", document.getElementById("day-text").value.trim());
+  });
+
+  // Close: the X, the Close button, or a click on the dimmed backdrop
+  dialog?.addEventListener("click", (e) => {
+    if (e.target === dialog || e.target.closest("[data-close]")) dialog.close();
+  });
+
+  form?.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const f = form.elements;
+    for (const [field, msg] of [
+      [f.name, "Add your name."],
+      [f.email, "Enter an email address, like name@example.com."],
+      [f.phone, "Add a phone number we can call."],
+    ]) {
+      if (!f[field.name].value.trim() || !field.checkValidity()) {
+        status.textContent = msg;
+        field.focus();
+        return;
+      }
+    }
+    if (f.company.value) return; // filled in by a bot
+    if (!BOOKING_ENDPOINT) {
+      status.textContent = "Booking isn't open yet, so nothing was sent. Please check back soon.";
       return;
     }
-    const work = form.elements.work;
-    if (!work.value.trim()) {
-      status.textContent = "Add a line about what you do.";
-      work.focus();
-      return;
-    }
-    if (!SIGNUP_ENDPOINT) {
-      status.textContent = "Sign-up isn't open yet, so nothing was sent. Please check back soon.";
-      return;
-    }
+    const button = form.querySelector("button[type=submit]");
+    button.disabled = true;
     status.textContent = "Sending";
     try {
-      const r = await fetch(SIGNUP_ENDPOINT, { method: "POST", body: new FormData(form), headers: { Accept: "application/json" } });
-      if (!r.ok) throw new Error(r.status);
+      const r = await fetch(BOOKING_ENDPOINT, { method: "POST", body: new URLSearchParams(new FormData(form)) });
+      const res = await r.json();
+      if (!res.ok) throw new Error();
+      document.getElementById("bk-who").textContent = f.name.value.trim().split(/\s+/)[0];
       form.reset();
-      status.textContent = "You're signed up. Thank you.";
+      body.hidden = true;
+      done.hidden = false;
+      done.querySelector("h2").focus();
     } catch {
       status.textContent = "That didn't go through. Please try again in a minute.";
+    } finally {
+      button.disabled = false;
     }
   });
 }

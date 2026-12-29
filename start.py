@@ -79,7 +79,7 @@ li = lambda items: ''.join(f'<li>{t}</li>' for t in items)
 MAIN = f'''<section class="band hero">
 <h1>Worried AI is coming for your job?</h1>
 <div><p>Learn to hand AI the routine parts of the job you already have. Keep the work only you can do, and the work you like. Be the one at work who knows how to use it.</p>
-<a class="btn" href="#join">{CTA}</a></div>
+<a class="btn" href="#join" data-book="start-hero">{CTA}</a></div>
 </section>
 {{WEDGE}}
 <section class="band light pain">
@@ -127,7 +127,7 @@ MAIN = f'''<section class="band hero">
 BAND = f'''<section class="band join" id="join">
 <div><h2>Hand AI the routine. Keep the work that's yours.</h2>
 <p>Become the person at work who knows how to use AI, in the job you already have.</p></div>
-<div><a class="btn dark" href="#join" data-book="start">{CTA}</a>
+<div><a class="btn dark" href="#join" data-book="start-final">{CTA}</a>
 <ul>{li(NOW)}</ul>
 {PROOF}</div>
 </section>'''

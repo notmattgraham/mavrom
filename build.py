@@ -15,9 +15,10 @@ def curly(doc):
         return t.replace('"', '\u201d')
     return ''.join(p if p.startswith('<') else text(p) for p in re.split(r'(<[^>]+>)', doc))
 
-def page(name, title, desc, search, main, band=None, cta=('#signup', 'Get started'), noindex=False):
+def page(name, title, desc, search, main, band=None, cta=None, noindex=False):
     cur = lambda n: ' aria-current="page"' if n == name else ''
     robots = '<meta name="robots" content="noindex">\n' if noindex else ''
+    header_btn = f'<a class="btn" href="{cta[0]}">{cta[1]}</a>' if cta else '<a class="btn" href="#book" data-book="header">Book your free discovery call</a>'
     out = f'''<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -36,11 +37,11 @@ def page(name, title, desc, search, main, band=None, cta=('#signup', 'Get starte
 <a class="skip" href="#main">Skip to content</a>
 <header class="band top">
 <a class="logo" href="/"><img src="assets/mavrom-logo.png" width="912" height="209" alt="MAVROM home"></a>
-<nav aria-label="Main"><a href="/about"{cur("about")}>About</a><a class="btn" href="{cta[0]}">{cta[1]}</a></nav>
+<nav aria-label="Main"><a href="/about"{cur("about")}>About</a>{header_btn}</nav>
 </header>
 <main id="main">
 {main}
-{SIGNUP if band is None else band}
+{BOOK if band is None else band}
 </main>
 <footer class="band foot">
 <img src="assets/mavrom-logo.png" width="912" height="209" alt="MAVROM">
@@ -48,22 +49,39 @@ def page(name, title, desc, search, main, band=None, cta=('#signup', 'Get starte
 <nav aria-label="Footer"><a href="/">Home</a><a href="/about">About</a></nav>
 <p>&copy; 2026 MAVROM</p>
 </footer>
+{DIALOG}
 <script src="js/site.js"></script>
 </body>
 </html>
 '''
     (ROOT / (name + '.html')).write_text(curly(out), encoding='utf-8')
 
-SIGNUP = f'''<section class="band signup" id="signup">
-<div><h2>Get ahead of it</h2>
-<p>Send us a few lines about your job. We'll reply with where we'd start.</p></div>
-<form id="signup-form" novalidate>
-<label for="su-email">Email</label><input id="su-email" name="email" type="email" autocomplete="email" required>
-<label for="su-work">What do you do?</label><textarea id="su-work" name="work" rows="3" maxlength="600" required></textarea>
-<button class="btn dark" type="submit">Get started</button>
-<p id="su-status" role="status"></p>
-</form>
+CLOSE = '<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2.5"/></svg>'
+
+BOOK = '''<section class="band book" id="book">
+<div><h2>Book your free discovery call</h2>
+<p>A short call about the work you do now. You'll come away knowing where to start.</p></div>
+<div><a class="btn dark" href="#book" data-book="footer-cta">Book your free discovery call</a></div>
 </section>'''
+
+DIALOG = f'''<dialog id="book-dialog" aria-labelledby="bk-title">
+<button class="x" type="button" data-close aria-label="Close">{CLOSE}</button>
+<div id="bk-body">
+<h2 id="bk-title">Book your free discovery call</h2>
+<p>Leave your details and we'll be in touch to set a time.</p>
+<form id="book-form" novalidate>
+<label for="bk-msg">About your work <span>(optional)</span></label><textarea id="bk-msg" name="message" rows="3" maxlength="1000"></textarea>
+<label for="bk-name">Name</label><input id="bk-name" name="name" autocomplete="name" maxlength="120" required>
+<label for="bk-email">Email</label><input id="bk-email" name="email" type="email" autocomplete="email" maxlength="200" required>
+<label for="bk-phone">Phone</label><input id="bk-phone" name="phone" type="tel" autocomplete="tel" maxlength="40" required>
+<div class="hp" aria-hidden="true"><label for="bk-co">Company</label><input id="bk-co" name="company" tabindex="-1" autocomplete="off"></div>
+<input type="hidden" name="source" id="bk-source">
+<button class="btn" type="submit">Book my call</button>
+<p id="bk-status" role="status"></p>
+</form>
+</div>
+<div id="bk-done" hidden><h2 tabindex="-1">Thanks, <span id="bk-who"></span>.</h2><p>We'll be in touch soon to set a time.</p><button class="btn" type="button" data-close>Close</button></div>
+</dialog>'''
 
 days = ''.join(f'<div><dt>"{a}"</dt><dd>{b}</dd></div>' for a, b in DAYS)
 
@@ -72,7 +90,7 @@ page('index', 'MAVROM', "A future that still values you. We teach you to use AI 
 f'''<section class="band hero">
 <h1>A future that still values you.</h1>
 <div><p>AI is changing what people get paid for. We teach you to use it in the job you already have, so you're the person your company can't do without.</p>
-<a class="btn" href="#day">Find your starting point</a></div>
+<a class="btn" href="#book" data-book="hero">Find your starting point</a></div>
 </section>
 {WEDGE}
 <section class="band light what">

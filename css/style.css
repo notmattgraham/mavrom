@@ -10,7 +10,7 @@ h3{font-size:14px;line-height:1.4;font-weight:700}
 a{color:inherit;text-underline-offset:4px}
 img{max-width:100%;height:auto;display:block}
 :focus-visible{outline:3px solid var(--blue);outline-offset:3px}
-.light :focus-visible,.signup :focus-visible{outline-color:#000}
+.light :focus-visible,.book :focus-visible,dialog :focus-visible{outline-color:#000}
 .skip{position:absolute;left:-999px}.skip:focus{left:16px;top:16px;background:#fff;color:#000;padding:12px;z-index:9}
 .btn{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;background:var(--blue);color:#000;font:700 16px/1 "Helvetica Neue",Helvetica,Arial,sans-serif;text-decoration:none;border:0;cursor:pointer}
 .btn:hover{background:#fff}.btn.dark{background:#000;color:#fff}.btn.dark:hover{background:var(--graphite)}
@@ -60,12 +60,20 @@ sup{font-size:12px;font-weight:700;line-height:0;margin-left:2px}
 dt{font-weight:700;font-size:22px;line-height:1.25;letter-spacing:-.01em}dd{color:#29323a;max-width:52ch}
 
 
-.signup{background:var(--blue);color:#000;color-scheme:light;display:grid;grid-template-columns:1fr 1fr;gap:32px 64px}
-.signup p{margin-top:16px;max-width:44ch;font-size:18px}
+.book{background:var(--blue);color:#000;color-scheme:light;display:grid;grid-template-columns:1fr auto;gap:28px 64px;align-items:end}
+.book p{margin-top:16px;max-width:44ch;font-size:18px}.book .btn{min-height:56px;padding-inline:28px;font-size:17px}
+dialog{width:min(560px,calc(100% - 32px));max-height:calc(100dvh - 32px);overflow:auto;padding:36px 32px 28px;border:0;border-top:6px solid var(--blue);background:#fff;color:#000;color-scheme:light}
+dialog::backdrop{background:rgba(0,0,0,.75)}
+dialog h2{font-size:28px;padding-right:40px}dialog h2:focus{outline:0}dialog>div>p{margin:10px 0 24px;color:var(--slate);font-size:17px}
+dialog input,dialog textarea{background:var(--mist);border:1px solid #c5ced5}dialog input:focus,dialog textarea:focus{border-color:#000}
+dialog .btn:hover{background:#000;color:#fff}
+.x{position:absolute;top:12px;right:12px;width:44px;height:44px;display:grid;place-items:center;background:none;border:0;color:#000;cursor:pointer}
+.hp{position:absolute;left:-9999px}
+#bk-status{font-size:16px;margin-top:8px;min-height:1.5em}
 form{display:grid;gap:6px}label{font-weight:700;font-size:16px}label span{font-weight:400}
 input,textarea{width:100%;min-height:48px;border:0;border-radius:0;background:#fff;color:#000;padding:0 14px;font:16px "Helvetica Neue",Helvetica,Arial,sans-serif;margin-bottom:12px}
 textarea{display:block;resize:vertical;padding-block:12px;line-height:1.4}textarea::placeholder{color:#5b6670;opacity:1}
-form .btn{justify-self:start;margin-top:4px}#su-status{font-size:16px;margin-top:8px;min-height:1.5em}
+form .btn{justify-self:start;margin-top:4px}button:disabled{opacity:.6;cursor:wait}
 
 .jump{display:flex;flex-wrap:wrap;gap:0 28px;padding-block:20px 0}.jump a{padding:12px 0;color:var(--steel);text-decoration:none}.jump a:hover{color:#fff;text-decoration:underline}
 .lessons{padding-top:48px}article+article{margin-top:clamp(64px,8vw,112px)}article>h2{margin-bottom:24px}
@@ -122,7 +130,7 @@ pre{font:inherit;font-size:16px;white-space:pre-wrap;overflow-wrap:anywhere;marg
 .change td::before{content:attr(data-h);display:block;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--steel);margin-top:8px}.change td+td::before{color:var(--blue)}}
 
 @media(max-width:960px){.desk{grid-template-columns:1fr 1.4fr}.checks{grid-column:1/-1;border:1px solid var(--line);border-top:0}.more2{grid-template-columns:1fr}.keep{border-left:1px solid var(--line)}}
-@media(max-width:760px){.hero,.lede,.how,.signup,.story,.what{grid-template-columns:1fr}}
+@media(max-width:760px){.hero,.lede,.how,.book,.story,.what{grid-template-columns:1fr}}
 @media(max-width:600px){.desk{grid-template-columns:1fr}.desk>section,.brief,.keep{padding:22px 20px}.how dl>div,.day dl>div{grid-template-columns:1fr}
 .top{gap:12px}.top nav{gap:18px}.top .btn{display:none}.logo img,.foot img{width:184px}.logo,.foot img{margin-left:-8px}.jump{gap:0 22px}.foot nav{margin-left:0}.foot .tag{width:100%}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
