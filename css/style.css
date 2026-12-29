@@ -195,3 +195,13 @@ main>.wedge{animation:swipe 1s cubic-bezier(.65,0,.15,1) .3s both}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}[data-field]>*,main>.wedge,.qz-step{animation:none}.qz-load span{animation-duration:3s}}
 /* /quiz start screen: keep the button the same distance above the swoop as the swoop is above the next section */
 .qz-hero .qz:has([data-qz-start]){justify-content:flex-end}
+/* Calendly pop-up */
+#cal-dialog{width:min(1060px,calc(100% - 32px));max-width:none;height:min(780px,calc(100dvh - 32px));max-height:none;padding:0;overflow:hidden}
+#cal-dialog[open]{display:flex;flex-direction:column}
+.cal-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:6px 6px 6px 24px;border-bottom:1px solid #000}
+#cal-dialog .cal-bar h2{font-size:20px;padding-right:0}
+.cal-bar .x{position:static}
+.cal-frame{position:relative;flex:1}
+.cal-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.cal-wait{position:absolute;inset:0;display:grid;place-items:center;font-weight:700}
+@media(max-width:600px){#cal-dialog{width:100%;height:100dvh;margin:0;border-top-width:4px}}

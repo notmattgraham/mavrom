@@ -2,7 +2,7 @@
   // Where bookings go: the Google Apps Script web app URL that logs each one to the MAVROM bookings sheet.
   const BOOKING_ENDPOINT = "https://script.google.com/macros/s/AKfycbwD8_gfexvZC7vLkhpvwj-BJZXrZMzkj0n5sCC_KURjeUtat8iZ6TsbC5Nn0JW9ag6x/exec";
   // Scheduling page (Calendly or similar) for people who finished the risk assessment.
-  // Their name and email are filled in for them there. Empty: the results button sends a call request instead.
+  // Every booking button opens it in a pop-up. Empty: buttons use the site's own request form instead.
   const BOOKING_PAGE = "https://calendly.com/notmattgraham/mavrom";
 
   const dialog = document.getElementById("book-dialog");
@@ -11,7 +11,27 @@
   const body = document.getElementById("bk-body");
   const done = document.getElementById("bk-done");
 
-  function openBooking(source, message) {
+  // Calendly scheduling in a pop-up. Name and email are filled in when we already have them.
+  const cal = document.getElementById("cal-dialog");
+  function openCalendly(source, who) {
+    const params = new URLSearchParams({ embed_domain: location.host, embed_type: "Inline", hide_gdpr_banner: "1",
+      utm_source: "mavrom.com", utm_content: source || "" });
+    if (who?.name) params.set("name", who.name);
+    if (who?.email) params.set("email", who.email);
+    const frame = cal.querySelector(".cal-frame");
+    frame.querySelector("iframe")?.remove();
+    frame.append(Object.assign(document.createElement("iframe"), { src: `${BOOKING_PAGE}?${params}`, title: "Pick a time for your discovery call" }));
+    cal.showModal();
+    cal.querySelector("[data-close]").focus();
+    return true;
+  }
+  cal?.addEventListener("click", (e) => {
+    if (e.target === cal || e.target.closest("[data-close]")) cal.close();
+  });
+  cal?.addEventListener("close", () => cal.querySelector("iframe")?.remove());
+
+  function openBooking(source, message, who) {
+    if (BOOKING_PAGE && cal?.showModal) return openCalendly(source, who);
     if (!dialog?.showModal) return false;
     body.hidden = false;
     done.hidden = true;
@@ -365,12 +385,11 @@
         <h3>Your first three moves</h3>
         <ul class="qz-moves">${r.moves.map((m) => `<li>${escape(m)}</li>`).join("")}</ul>
         <p class="qz-sub">${r.ready}</p>
-        <div class="qz-row">${BOOKING_PAGE
-          ? `<a class="btn" href="${escape(BOOKING_PAGE + "?" + new URLSearchParams({ name: lead?.name || "", email: lead?.email || "" }))}" target="_blank" rel="noopener">Book a free discovery call</a>`
-          : `<button class="btn" type="button" data-qz-book>Book a free discovery call</button>`}<button class="qz-back" type="button" data-qz-again>Take it again</button></div>
+        <div class="qz-row"><button class="btn" type="button" data-qz-book>Book a free discovery call</button><button class="qz-back" type="button" data-qz-again>Take it again</button></div>
         <p class="qz-status" role="status"></p>`, null);
       // No scheduling page yet: one click asks for a call, using the details they already gave
-      quiz.querySelector("[data-qz-book]")?.addEventListener("click", async (e) => {
+      quiz.querySelector("[data-qz-book]").addEventListener("click", async (e) => {
+        if (BOOKING_PAGE && cal?.showModal) return openCalendly(source + "-result", lead);
         const button = e.currentTarget, note = quiz.querySelector(".qz-status");
         button.disabled = true;
         note.textContent = "Sending";

@@ -76,6 +76,7 @@ def page(name, title, desc, search, main, band=None, cta=None, noindex=False):
 <p>&copy; 2026 MAVROM</p>
 </footer>
 {DIALOG}
+{CAL}
 {"" if name == "quiz" else INVITE}
 <script src="js/site.js"></script>
 </body>
@@ -124,6 +125,12 @@ DIALOG = f'''<dialog id="book-dialog" aria-labelledby="bk-title">
 </form>
 </div>
 <div id="bk-done" hidden><h2 tabindex="-1">Thanks, <span id="bk-who"></span>.</h2><p>We'll reach out soon to set a time.</p><button class="btn" type="button" data-close>Close</button></div>
+</dialog>'''
+
+# Calendly scheduling, opened by every booking button (js/site.js loads the page inside on open)
+CAL = f'''<dialog id="cal-dialog" aria-labelledby="cal-title">
+<div class="cal-bar"><h2 id="cal-title">Book a free discovery call</h2><button class="x" type="button" data-close aria-label="Close">{CLOSE}</button></div>
+<div class="cal-frame"><p class="cal-wait">Loading times</p></div>
 </dialog>'''
 
 # Invitation to the risk assessment, shown once per visit after 10 seconds (js/site.js)
