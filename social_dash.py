@@ -52,8 +52,8 @@ MAIN = f'''<section class="band sd-hero">
 <div class="sd-go"><a class="btn" href="#access" data-book="social-dash-hero">{CTA}</a><a class="sd-more" href="#how">See how it works</a></div>
 </div>
 <div class="sd-stage">
-{browser("review", "Social Dash on a laptop: the team Review screen, playing a client video with Approve and Revise buttons", "(max-width: 760px) 92vw, (max-width: 1240px) 52vw, 640px", lazy=False)}
-{phone("player", "Social Dash on a phone: a client watching a cut, with Approve and Request changes buttons", lazy=False)}
+{browser("review-matt", "Social Dash on a laptop: the team Review screen playing Matt Graham's video, with his notes and Approve and Revise buttons", "(max-width: 760px) 92vw, (max-width: 1240px) 52vw, 640px", lazy=False)}
+{phone("player-matt", "Social Dash on a phone: Matt Graham watching a cut of his video, with Approve and Request changes buttons", lazy=False)}
 </div>
 </section>
 <section class="band sd-brand" id="white-label">
