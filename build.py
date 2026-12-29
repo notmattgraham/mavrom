@@ -82,14 +82,22 @@ SIGNUP = f'''<section class="band signup" id="signup">
 
 days = ''.join(f'<div><dt>"{a}"</dt><dd>{b}</dd></div>' for a, b in DAYS)
 
-page('index', 'MAVROM', "A future that still values you. Describe your work and find out where to start as AI changes it.",
+page('index', 'MAVROM', "A future that still values you. We show you how to put AI to work in the job you have, so you stay the one your company can't do without.",
  'Home page of a company that helps working people stay valuable as AI changes jobs. Visitors describe their own work in a sentence or two, and see examples of first steps for very different jobs. Black, white and electric blue. Landing page, marketing website.',
 f'''<section class="band hero">
 <h1>A future that still values you.</h1>
-<div><p>AI is changing what people get paid for. We help you become someone your company, your clients and your industry still want in the room ten years from now.</p>
+<div><p>AI is changing what people get paid for. We help you put it to work in the job you already have, so you're the person your company can't do without.</p>
 <a class="btn" href="#day">Find your starting point</a></div>
 </section>
 {WEDGE}
+<section class="band what">
+<h2>AI that works for you, not instead of you.</h2>
+<ol>
+<li><h3>Start with your real job</h3><p>Tell us what fills your week. We find the parts AI can do and the parts only you can.</p></li>
+<li><h3>Hand off the busywork</h3><p>We show you how to set AI up for the drafts, notes, schedules and follow-ups. You get hours back every week.</p></li>
+<li><h3>Become the one they rely on</h3><p>You get more done, the work gets better, and your team starts asking how you do it. Nobody swaps that person for software.</p></li>
+</ol>
+</section>
 <section class="band day" id="day">
 <h2>What does your day look like?</h2>
 <p>Say it the way you'd tell a friend. We'll find what AI can take off your hands, and what to build your name on.</p>
