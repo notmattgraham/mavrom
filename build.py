@@ -111,7 +111,7 @@ f'''<section class="band hero">
 <section class="band light how">
 <h2>What it's like to be ready</h2>
 <dl>
-<div><dt>The headlines get quieter</dt><dd>Another AI story breaks. You already know what it means for you, and you get on with your day.</dd></div>
+<div><dt>The next release is good news</dt><dd>Another AI announcement lands. Instead of a knot in your stomach, you're asking what it lets you take on next.</dd></div>
 <div><dt>You're the one they ask</dt><dd>When your company works out what to do about AI, you're helping decide.</dd></div>
 <div><dt>You have options</dt><dd>If things change where you are, what you can do is wanted somewhere else.</dd></div>
 <div><dt>You can make plans</dt><dd>The house, the kids, the next ten years. You can think about them again.</dd></div>
