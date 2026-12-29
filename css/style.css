@@ -26,6 +26,7 @@ img{max-width:100%;height:auto;display:block}
 .hero,.lede{display:grid;grid-template-columns:1.35fr 1fr;gap:32px 64px;align-items:end;padding-block:clamp(44px,5.5vw,80px) clamp(32px,3.5vw,48px)}
 .hero p,.lede p{color:var(--steel);font-size:18px;max-width:46ch}.lede p+p{margin-top:12px}
 .hero .btn{margin-top:24px}
+.home-hero p{font-size:17px;max-width:50ch}.home-hero p+p{margin-top:12px}
 main>.wedge{width:calc(100% - max(20px,(100% - 1240px)/2,4vw));margin-left:max(20px,calc((100% - 1240px)/2),4vw);height:clamp(18px,2.8vw,40px)}
 
 .payoff{margin:-12px 0 24px;color:var(--steel);font-size:18px;max-width:60ch}.story .btn{margin-top:28px}

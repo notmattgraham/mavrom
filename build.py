@@ -111,9 +111,10 @@ days = ''.join(f'<div><dt>"{a}"</dt><dd>{b}</dd></div>' for a, b in DAYS)
 
 page('index', 'MAVROM', "A future that still values you. We teach you to use AI in the job you have, so you stay the one your company can't do without.",
  'Home page of a company that helps working people stay valuable as AI changes jobs. Visitors describe their own work in a sentence or two, and see examples of first steps for very different jobs. Black, white and electric blue. Landing page, marketing website.',
-f'''<section class="band hero">
+f'''<section class="band hero home-hero">
 <h1>A future that still values you.</h1>
-<div><p>AI is changing what people get paid for. We teach you to use it in the job you already have, so you're the person your company can't do without.</p>
+<div><p>MAVROM exists to preserve and expand humanity's ability to create value, pursue opportunity, and determine its own future in a world increasingly shaped by technology.</p>
+<p>Our mission is to ensure that technological progress strengthens, rather than diminishes, the ability of human beings to earn a living, provide for their families, and build meaningful lives.</p>
 <a class="btn" href="#book" data-book="hero">Find your starting point</a></div>
 </section>
 {WEDGE}
