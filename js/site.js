@@ -270,9 +270,9 @@
       show(`<p class="qz-count">Done</p><${tag} class="qz-q">Your answers are in.</${tag}>
         <p class="qz-sub">Add your details and we’ll write your assessment.</p>
         <form class="qz-lead" novalidate>
-        <label for="qz-${source}-name">Name</label><input id="qz-${source}-name" name="name" autocomplete="name" maxlength="120" required value="${escape(lead?.name || "")}">
-        <label for="qz-${source}-email">Email</label><input id="qz-${source}-email" name="email" type="email" autocomplete="email" maxlength="200" required value="${escape(lead?.email || "")}">
-        <label for="qz-${source}-phone">Phone</label><input id="qz-${source}-phone" name="phone" type="tel" autocomplete="tel" maxlength="40" required value="${escape(lead?.phone || "")}">
+        <label for="qz-${source}-name">Name</label><input id="qz-${source}-name" name="name" autocomplete="name" maxlength="120" placeholder="John Smith" required value="${escape(lead?.name || "")}">
+        <label for="qz-${source}-email">Email</label><input id="qz-${source}-email" name="email" type="email" autocomplete="email" maxlength="200" placeholder="name@email.com" required value="${escape(lead?.email || "")}">
+        <label for="qz-${source}-phone">Phone</label><input id="qz-${source}-phone" name="phone" type="tel" autocomplete="tel" maxlength="40" placeholder="(555) 010-2030" required value="${escape(lead?.phone || "")}">
         <div class="hp" aria-hidden="true"><label for="qz-${source}-co">Company</label><input id="qz-${source}-co" name="company" tabindex="-1" autocomplete="off"></div>
         <div class="qz-row"><button class="btn" type="submit">Get my assessment</button>${back(QUESTIONS.length - 1)}</div>
         <p class="qz-status" role="status"></p>
