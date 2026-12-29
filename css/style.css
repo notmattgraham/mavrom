@@ -30,7 +30,8 @@ img{max-width:100%;height:auto;display:block}
 main>.wedge{width:calc(100% - max(20px,(100% - 1240px)/2,4vw));margin-left:max(20px,calc((100% - 1240px)/2),4vw);height:clamp(18px,2.8vw,40px)}
 
 .payoff{margin:-12px 0 24px;color:#fff;font-size:18px;max-width:60ch}.story .btn{margin-top:28px}
-main>.wedge+.light{margin-top:clamp(28px,4vw,56px)}
+/* The blue swoop sits centered in black space: same gap above (from the content) and below (to the next section) */
+main>section:has(+.wedge){padding-bottom:clamp(40px,5vw,72px)}main>.wedge{margin-bottom:clamp(40px,5vw,72px)}
 .what{display:grid;grid-template-columns:1fr 1.2fr;gap:24px 64px}.what h2{max-width:14em}
 .what p{font-size:18px;color:#000;max-width:52ch}.what p+p{margin-top:16px}
 .day{padding-top:clamp(40px,5vw,64px)}.day>p:not(.fine){margin-top:12px;color:#fff;font-size:18px;max-width:56ch}
@@ -192,3 +193,5 @@ main>.wedge{animation:swipe 1s cubic-bezier(.65,0,.15,1) .3s both}
 @media(hover:none){.qz-tip{display:none}}
 @media(max-width:600px){.top nav .wide{display:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}[data-field]>*,main>.wedge,.qz-step{animation:none}.qz-load span{animation-duration:3s}}
+/* /quiz start screen: keep the button the same distance above the swoop as the swoop is above the next section */
+.qz-hero .qz:has([data-qz-start]){justify-content:flex-end}
