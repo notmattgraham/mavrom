@@ -1,6 +1,6 @@
 """Copy for mavrom.com/start. Bracketed text is a placeholder Matt hasn't decided yet: keep it visible."""
 
-CTA = '[CTA, e.g. Join the waitlist / Book a free AI job audit]'
+CTA = 'Book your free discovery call'
 PROOF = '<p class="ph">[PROOF PLACEHOLDER]</p>'
 
 FEARS = [
