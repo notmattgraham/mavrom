@@ -215,9 +215,9 @@ main>.wedge{animation:swipe 1s cubic-bezier(.65,0,.15,1) .3s both}
 .menu-btn{display:none}
 /* Phones and tablets: logo left, hamburger right; the menu drops down under the header */
 @media(max-width:1023px){
-.top{grid-template-columns:1fr auto;min-height:74px;padding-block:0}
-.top .logo{grid-column:1;justify-self:start;margin-left:-8px}.top .logo img{width:184px}
-.menu-btn{display:grid;place-items:center;grid-column:2;grid-row:1;width:48px;height:48px;margin-right:-10px;padding:0;background:none;border:0;color:#fff;cursor:pointer}
+.top{grid-template-columns:1fr auto 1fr;min-height:74px;padding-block:0}
+.top .logo{grid-column:2;justify-self:center;margin:0}.top .logo img{width:184px}
+.menu-btn{display:grid;place-items:center;grid-column:3;justify-self:end;grid-row:1;width:48px;height:48px;margin-right:-10px;padding:0;background:none;border:0;color:#fff;cursor:pointer}
 .menu-btn .m-close,.top.open .menu-btn .m-open{display:none}.top.open .menu-btn .m-close{display:inline}
 .top nav{display:none}
 .top.open nav{display:flex;flex-direction:column;align-items:stretch;gap:0;position:fixed;z-index:50;left:0;right:0;top:var(--menu-top,74px);padding:8px max(20px,4vw) 28px;background:#000;border-bottom:1px solid var(--line)}
