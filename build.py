@@ -82,23 +82,23 @@ SIGNUP = f'''<section class="band signup" id="signup">
 
 days = ''.join(f'<div><dt>"{a}"</dt><dd>{b}</dd></div>' for a, b in DAYS)
 
-page('index', 'MAVROM', "A future that still values you. We show you how to put AI to work in the job you have, so you stay the one your company can't do without.",
+page('index', 'MAVROM', "A future that still values you. We teach you to use AI in the job you have, so you stay the one your company can't do without.",
  'Home page of a company that helps working people stay valuable as AI changes jobs. Visitors describe their own work in a sentence or two, and see examples of first steps for very different jobs. Black, white and electric blue. Landing page, marketing website.',
 f'''<section class="band hero">
 <h1>A future that still values you.</h1>
-<div><p>AI is changing what people get paid for. We help you put it to work in the job you already have, so you're the person your company can't do without.</p>
+<div><p>AI is changing what people get paid for. We teach you to use it in the job you already have, so you're the person your company can't do without.</p>
 <a class="btn" href="#day">Find your starting point</a></div>
 </section>
 {WEDGE}
 <section class="band light what">
 <h2>Learn how to make AI work for you, not instead of you.</h2>
-<div><p>We look at the job you already have and show you how to hand the routine parts to AI: the drafts, notes, schedules and follow-ups that eat your week.</p>
+<div><p>We look at what fills your week and teach you to hand the routine parts to AI: the drafts, notes, schedules and follow-ups.</p>
 <p>What took an afternoon takes twenty minutes. The time you win back goes to the parts of the job you actually enjoy.</p>
 <p>You get more done, your work gets better, and your team starts coming to you. Nobody swaps that person for software.</p></div>
 </section>
 <section class="band day" id="day">
 <h2>What does your day look like?</h2>
-<p>Say it the way you'd tell a friend. We'll find what AI can take off your hands, and what to build your name on.</p>
+<p>Say it the way you'd tell a friend. We'll show you what you can hand to AI, and what to build your name on.</p>
 <form id="day-form">
 <label class="vh" for="day-text">Describe your day at work</label>
 <textarea id="day-text" rows="3" maxlength="600" placeholder="I run the front desk at a dental office. Half my morning goes to insurance calls."></textarea>
