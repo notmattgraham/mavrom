@@ -361,8 +361,11 @@ main>section.qz-live:first-child{justify-content:flex-start;padding-top:20px}
 .sd-bar{display:flex;align-items:center;gap:6px;height:24px;padding:0 10px;background:#eef2f7;border-bottom:1px solid #dbe2ea}
 .sd-bar i{width:8px;height:8px;border-radius:50%;background:#c3ccd6}
 .sd-browser img{width:100%}
-.sd-phone{padding:7px;background:#050912;border-radius:30px;box-shadow:0 24px 60px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.14)}
-.sd-phone img{width:100%;border-radius:23px}
+/* iPhone frame: a thin black bezel around a true 19.5:9 screen (1320x2868), the screenshot filling it edge to edge */
+.sd-phone{position:relative;aspect-ratio:1000/2091;background:#000;border-radius:14%/6.7%;box-shadow:inset 0 0 0 1px rgba(255,255,255,.16),0 0 0 1.5px #2c2c2e,0 24px 60px rgba(0,0,0,.5)}
+.sd-screen{position:absolute;inset:1.674% 3.5%;overflow:hidden;border-radius:12.5%/5.75%;background:#08090b}
+.sd-screen img{width:100%;height:100%}
+.sd-screen::after{content:"";position:absolute;top:1.15%;left:50%;width:28.6%;height:3.87%;transform:translateX(-50%);border-radius:99px;background:#000}
 figure{margin:0}
 figcaption{margin-top:14px;font-size:14px;line-height:1.45}figcaption strong{font-weight:500}
 
@@ -377,7 +380,7 @@ figcaption{margin-top:14px;font-size:14px;line-height:1.45}figcaption strong{fon
 .sd-brand :focus-visible,.sd-how :focus-visible,.sd-feat :focus-visible,.sd-cta :focus-visible{outline-color:var(--sd-navy)}
 
 .sd-how{background:var(--sd-blue);color:var(--sd-navy);color-scheme:light}
-.sd-flow{list-style:none;padding:0;margin-top:40px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+.sd-flow{list-style:none;padding:0;margin-top:40px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
 .sd-flow li{position:relative;padding:30px 24px 0 0;border-top:2px solid var(--sd-navy)}
 .sd-flow li::before{content:"";position:absolute;left:0;top:-8px;width:14px;height:14px;border-radius:50%;background:var(--sd-navy);box-shadow:0 0 0 4px var(--sd-blue)}
 .sd-flow li:last-child{border-top-color:transparent;background:linear-gradient(var(--sd-navy),var(--sd-navy)) 0 -2px/14px 2px no-repeat}
@@ -391,6 +394,7 @@ figcaption{margin-top:14px;font-size:14px;line-height:1.45}figcaption strong{fon
 .sd-screens figcaption{color:#fff}
 .sd-phones{display:grid;grid-template-columns:repeat(3,minmax(0,250px));justify-content:center;gap:48px;margin-top:72px}
 .sd-phones figcaption{text-align:center}
+.sd-note{margin-top:28px;text-align:center;color:#fff;font-size:14px}
 
 .sd-feat{background:#fff;color:var(--sd-navy);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.4fr);gap:32px 64px}
 .sd-feat dl{display:grid;grid-template-columns:1fr 1fr;gap:0 40px}
