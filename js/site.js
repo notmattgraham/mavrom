@@ -43,6 +43,26 @@
     return true;
   }
 
+  // Phone and tablet menu: the hamburger opens About, Quiz and the booking button
+  const top = document.querySelector(".top"), menuBtn = top?.querySelector(".menu-btn"), menu = document.getElementById("site-menu");
+  function setMenu(open, refocus) {
+    top.classList.toggle("open", open);
+    menuBtn.setAttribute("aria-expanded", open);
+    menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+    document.documentElement.classList.toggle("menu-open", open);
+    if (open) {
+      top.style.setProperty("--menu-top", `${top.getBoundingClientRect().bottom}px`);
+      menu.querySelector("a").focus();
+    } else if (refocus) menuBtn.focus();
+  }
+  if (menuBtn && menu) {
+    menuBtn.addEventListener("click", () => setMenu(!top.classList.contains("open")));
+    menu.addEventListener("click", (e) => { if (e.target.closest("a")) setMenu(false); });
+    document.addEventListener("click", (e) => { if (top.classList.contains("open") && !top.contains(e.target)) setMenu(false); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && top.classList.contains("open")) setMenu(false, true); });
+    matchMedia("(min-width: 1024px)").addEventListener("change", (e) => { if (e.matches) setMenu(false); });
+  }
+
   // Every "Book" / "Find your starting point" button opens the pop-up
   for (const b of document.querySelectorAll("[data-book]")) {
     b.addEventListener("click", (e) => {
@@ -58,7 +78,7 @@
     const mark = () => { try { sessionStorage.setItem("mavrom-invite", "1"); } catch {} };
     document.addEventListener("click", (e) => { if (e.target.closest("[data-qz-start]")) mark(); });
     setTimeout(() => {
-      if (seen() || document.querySelector("dialog[open]")) return;
+      if (seen() || document.querySelector("dialog[open], .top.open")) return;
       mark();
       invite.showModal();
       invite.querySelector("[data-qi-go]").focus();

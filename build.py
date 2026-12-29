@@ -63,7 +63,8 @@ def page(name, title, desc, search, main, band=None, cta=None, noindex=False):
 <a class="skip" href="#main">Skip to content</a>
 <header class="band top">
 <a class="logo" href="/"><img src="assets/mavrom-logo.png" width="912" height="209" alt="MAVROM home"></a>
-<nav aria-label="Main"><a class="n-about" href="/about"{cur("about")}>About</a><span class="n-right"><a href="/quiz"{cur("quiz")}><span class="wide">Risk assessment</span><span class="narrow">Quiz</span></a>{header_btn}</span></nav>
+<button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Open menu">{MENU}</button>
+<nav id="site-menu" aria-label="Main"><a class="n-about" href="/about"{cur("about")}>About</a><span class="n-right"><a href="/quiz"{cur("quiz")}><span class="wide">Risk assessment</span><span class="narrow">Quiz</span></a>{header_btn}<a class="btn n-book" href="#book" data-book="menu">Book a free discovery call</a></span></nav>
 </header>
 <main id="main">
 {main}
@@ -84,6 +85,7 @@ def page(name, title, desc, search, main, band=None, cta=None, noindex=False):
 '''
     (ROOT / (name + '.html')).write_text(curly(out), encoding='utf-8')
 
+MENU = '<svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path class="m-open" d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2"/><path class="m-close" d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2.2"/></svg>'
 CLOSE = '<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2.5"/></svg>'
 
 def quiz(h, source):
