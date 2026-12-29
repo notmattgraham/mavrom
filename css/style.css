@@ -1,9 +1,10 @@
-:root{--black:#000;--white:#fff;--blue:#00AFF4;--graphite:#101418;--steel:#A9B4BD;--mist:#F0F3F6;--line:#2b3238;--slate:#48535c}
+:root{--head:"Helvetica Neue",Helvetica,Arial,sans-serif;--body:Inter,"Helvetica Neue",Helvetica,Arial,sans-serif;--black:#000;--white:#fff;--blue:#00AFF4;--graphite:#101418;--steel:#A9B4BD;--mist:#F0F3F6;--line:#2b3238;--slate:#48535c}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:24px;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--black);color:var(--white);color-scheme:dark;font:17px/1.55 "Helvetica Neue",Helvetica,Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--black);color:var(--white);color-scheme:dark;font:17px/1.55 var(--body);overflow-x:clip;-webkit-font-smoothing:antialiased}
 .band{padding-inline:max(20px,calc((100% - 1240px)/2),4vw);padding-block:clamp(56px,7vw,104px)}
 h1,h2,h3,h4,p,ul,ol,dl,dd,pre{margin:0}
+h1,h2,h3,h4,dt,.big{font-family:var(--head)}
 h1{font-size:clamp(40px,6.4vw,72px);line-height:1.02;letter-spacing:-.03em;text-wrap:balance}
 h2{font-size:clamp(26px,3vw,36px);line-height:1.12;letter-spacing:-.02em;text-wrap:balance}
 h3{font-size:14px;line-height:1.4;font-weight:700}
@@ -71,7 +72,7 @@ dialog .btn:hover{background:#000;color:#fff}
 .hp{position:absolute;left:-9999px}
 #bk-status{font-size:16px;margin-top:8px;min-height:1.5em}
 form{display:grid;gap:6px}label{font-weight:700;font-size:16px}label span{font-weight:400}
-input,textarea{width:100%;min-height:48px;border:0;border-radius:0;background:#fff;color:#000;padding:0 14px;font:16px "Helvetica Neue",Helvetica,Arial,sans-serif;margin-bottom:12px}
+input,textarea{width:100%;min-height:48px;border:0;border-radius:0;background:#fff;color:#000;padding:0 14px;font:16px var(--body);margin-bottom:12px}
 textarea{display:block;resize:vertical;padding-block:12px;line-height:1.4}textarea::placeholder{color:#5b6670;opacity:1}
 form .btn{justify-self:start;margin-top:4px}button:disabled{opacity:.6;cursor:wait}
 
