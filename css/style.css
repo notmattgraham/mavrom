@@ -214,5 +214,10 @@ main>.wedge{animation:swipe 1s cubic-bezier(.65,0,.15,1) .3s both}
 .top .narrow{display:none}
 @media(max-width:1023px){.top .btn{display:none}}
 @media(max-width:600px){.top .wide{display:none}.top .narrow{display:inline}.top .logo img{width:168px}}
-/* Phones: the hero's words come first, right under the header */
-@media(max-width:760px){.qz-hero .qz:has([data-qz-start]){min-height:0;justify-content:flex-start}}
+/* Phones: each page's hero fills the screen under the header, its words centered in it */
+@media(max-width:760px){
+main>section:first-child{min-height:calc(100vh - 74px);min-height:calc(100svh - 74px);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+main>section:first-child p{margin-inline:auto}
+.vsl-hero .btn{justify-self:auto}.vsl-hero .vsl{align-self:stretch}
+.qz-hero .qz{min-height:0}.qz-hero .qz:has([data-qz-start]){align-items:center}
+.qz-hero .qz:not(:has([data-qz-start])){text-align:left}}
