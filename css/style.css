@@ -181,6 +181,12 @@ main>.wedge{animation:swipe 1s cubic-bezier(.65,0,.15,1) .3s both}
 .qz-two{display:grid;grid-template-columns:1fr 1fr;gap:0 40px}.qz-list{list-style:none;padding:0;margin-top:12px}.qz-list li{padding:12px 0;border-top:1px solid var(--line);font-size:16px}.qz-list li:last-child{border-bottom:1px solid var(--line)}.qz-list strong{display:block;font-size:17px;margin-bottom:2px}
 .qz-hero .qz,.day .qz{max-width:880px}
 @media(max-width:760px){.qz-two{grid-template-columns:1fr}}
+#quiz-invite{text-align:left}#quiz-invite .kicker{color:#000;margin-bottom:10px}#quiz-invite>p:not(.kicker){margin:10px 0 24px;font-size:17px}#quiz-invite h2{font-size:clamp(28px,4vw,36px)}.qi-row{display:flex;align-items:center;flex-wrap:wrap;gap:12px 24px}#quiz-invite .qz-back{color:#000}
+#quiz-invite[open]{animation:qi-pop .55s cubic-bezier(.2,.9,.3,1.25),qi-flash 1.6s ease-out .35s}#quiz-invite[open]::backdrop{animation:qi-dim .4s ease-out}
+@keyframes qi-pop{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:none}}
+@keyframes qi-flash{0%{box-shadow:0 0 0 0 rgba(0,175,244,.9)}100%{box-shadow:0 0 0 28px rgba(0,175,244,0)}}
+@keyframes qi-dim{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){#quiz-invite[open],#quiz-invite[open]::backdrop{animation:none}}
 .qz-lead input::placeholder{color:#fff;opacity:.45}
 .qz-sent{font-family:var(--head);font-weight:700;font-size:20px;color:inherit;margin-right:8px}
 @media(hover:none){.qz-tip{display:none}}

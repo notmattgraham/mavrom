@@ -76,6 +76,7 @@ def page(name, title, desc, search, main, band=None, cta=None, noindex=False):
 <p>&copy; 2026 MAVROM</p>
 </footer>
 {DIALOG}
+{"" if name == "quiz" else INVITE}
 <script src="js/site.js"></script>
 </body>
 </html>
@@ -87,7 +88,6 @@ CLOSE = '<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><pat
 def quiz(h, source):
     return f'''<div class="qz" data-quiz="{source}">
 <div class="qz-step">
-<p class="kicker">Free AI risk assessment. Two minutes.</p>
 <{h} class="qz-q">How exposed is your job to AI?</{h}>
 <p class="qz-sub">Eight quick questions about your work. Get your risk score and what to do about it.</p>
 <button class="btn" type="button" data-qz-start>Start the assessment</button>
@@ -124,6 +124,14 @@ DIALOG = f'''<dialog id="book-dialog" aria-labelledby="bk-title">
 </form>
 </div>
 <div id="bk-done" hidden><h2 tabindex="-1">Thanks, <span id="bk-who"></span>.</h2><p>We'll reach out soon to set a time.</p><button class="btn" type="button" data-close>Close</button></div>
+</dialog>'''
+
+# Invitation to the risk assessment, shown once per visit after 10 seconds (js/site.js)
+INVITE = f'''<dialog id="quiz-invite" aria-labelledby="qi-title">
+<button class="x" type="button" data-close aria-label="Close">{CLOSE}</button>
+<h2 id="qi-title">Is your job at risk?</h2>
+<p>Get your free AI risk assessment.</p>
+<div class="qi-row"><a class="btn" href="/quiz" data-qi-go>Take the assessment</a><button class="qz-back" type="button" data-close>Not now</button></div>
 </dialog>'''
 
 page('index', 'MAVROM', "A future that still values you. Learn to use AI in the job you have.",
@@ -187,15 +195,7 @@ page('quiz', "How exposed is your job to AI? | MAVROM", "A free two-minute AI ri
 f'''<section class="band qz-hero" data-field>
 {quiz("h1", "quiz-page")}
 </section>
-{WEDGE}
-<section class="band light how">
-<h2>What you get</h2>
-<dl>
-<div><dt>Your risk score</dt><dd>From 0 to 100: how exposed your job is to AI.</dd></div>
-<div><dt>Hours at stake</dt><dd>How much of your week AI could already do.</dd></div>
-<div><dt>What to do about it</dt><dd>Three first moves for the job you have.</dd></div>
-</dl>
-</section>''')
+{WEDGE}''')
 page('start', 'Building a future that values you', "Worried AI is coming for your job? Learn to hand AI the routine parts of the job you already have, and keep the work only you can do.",
  'Landing page for a done-with-you program that helps working people add AI to the job they already have.',
  start.MAIN.replace('{WEDGE}', WEDGE).replace('{VSL}', vsl(VSL_URL)), band=start.BAND, cta=('#join', 'Get started'), noindex=True)

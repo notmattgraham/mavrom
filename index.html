@@ -38,7 +38,6 @@
 <section class="band day" id="score">
 <div class="qz" data-quiz="quiz-home">
 <div class="qz-step">
-<p class="kicker">Free AI risk assessment. Two minutes.</p>
 <h2 class="qz-q">How exposed is your job to AI?</h2>
 <p class="qz-sub">Eight quick questions about your work. Get your risk score and what to do about it.</p>
 <button class="btn" type="button" data-qz-start>Start the assessment</button>
@@ -89,6 +88,12 @@
 </form>
 </div>
 <div id="bk-done" hidden><h2 tabindex="-1">Thanks, <span id="bk-who"></span>.</h2><p>We’ll reach out soon to set a time.</p><button class="btn" type="button" data-close>Close</button></div>
+</dialog>
+<dialog id="quiz-invite" aria-labelledby="qi-title">
+<button class="x" type="button" data-close aria-label="Close"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2.5"/></svg></button>
+<h2 id="qi-title">Is your job at risk?</h2>
+<p>Get your free AI risk assessment.</p>
+<div class="qi-row"><a class="btn" href="/quiz" data-qi-go>Take the assessment</a><button class="qz-back" type="button" data-close>Not now</button></div>
 </dialog>
 <script src="js/site.js"></script>
 </body>

@@ -31,6 +31,30 @@
   }
 
 
+  // After 10 seconds, invite visitors who haven't started the risk assessment. Once per visit.
+  const invite = document.getElementById("quiz-invite");
+  if (invite?.showModal) {
+    const seen = () => { try { return sessionStorage.getItem("mavrom-invite"); } catch { return "1"; } };
+    const mark = () => { try { sessionStorage.setItem("mavrom-invite", "1"); } catch {} };
+    document.addEventListener("click", (e) => { if (e.target.closest("[data-qz-start]")) mark(); });
+    setTimeout(() => {
+      if (seen() || document.querySelector("dialog[open]")) return;
+      mark();
+      invite.showModal();
+      invite.querySelector("[data-qi-go]").focus();
+    }, 10000);
+    invite.addEventListener("click", (e) => {
+      if (e.target === invite || e.target.closest("[data-close]")) return invite.close();
+      const quiz = document.querySelector("[data-quiz] [data-qz-start]");
+      if (e.target.closest("[data-qi-go]") && quiz) {
+        // Home page: start the assessment right here
+        e.preventDefault();
+        invite.close();
+        quiz.click();
+      }
+    });
+  }
+
   // Close: the X, the Close button, or a click on the dimmed backdrop
   dialog?.addEventListener("click", (e) => {
     if (e.target === dialog || e.target.closest("[data-close]")) dialog.close();
