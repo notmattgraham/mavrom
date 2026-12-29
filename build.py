@@ -88,8 +88,8 @@ CLOSE = '<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><pat
 def quiz(h, source):
     return f'''<div class="qz" data-quiz="{source}">
 <div class="qz-step">
-<{h} class="qz-q">How exposed is your job to AI?</{h}>
-<p class="qz-sub">Eight quick questions about your work. Get your risk score and what to do about it.</p>
+<{h} class="qz-q">Is your job at risk?</{h}>
+<p class="qz-sub">Get your free AI risk assessment.</p>
 <button class="btn" type="button" data-qz-start>Start the assessment</button>
 </div>
 </div>'''
@@ -190,7 +190,7 @@ f'''<section class="band mission" data-field>
 <div><dt>We stay with you</dt><dd>The tools keep changing. We keep watching, so you always know your next move.</dd></div>
 </dl>
 </section>''', band=ABOUT_START)
-page('quiz', "How exposed is your job to AI? | MAVROM", "A free two-minute AI risk assessment. Eight quick questions about your work, then your risk score and what to do about it.",
+page('quiz', "Is your job at risk? | MAVROM", "A free two-minute AI risk assessment. Eight quick questions about your work, then your risk score and what to do about it.",
  'AI risk assessment landing page: answer eight short questions about your work, one at a time, and get a 0 to 100 score for how exposed the job is to AI, the hours of work AI could already do, and three first moves.',
 f'''<section class="band qz-hero" data-field>
 {quiz("h1", "quiz-page")}
