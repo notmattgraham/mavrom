@@ -277,18 +277,52 @@
   ];
   const escape = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 
+  const phone = matchMedia("(max-width:760px)");
+  // Scroll without the page's smooth scrolling, so the quiz never slides around under a keyboard
+  const jump = (y) => {
+    const root = document.documentElement, was = root.style.scrollBehavior;
+    root.style.scrollBehavior = "auto";
+    scrollTo(0, Math.max(0, y));
+    root.style.scrollBehavior = was;
+  };
   for (const quiz of document.querySelectorAll("[data-quiz]")) {
     const source = quiz.dataset.quiz;
     const tag = quiz.querySelector(".qz-q").tagName.toLowerCase();
     const answers = {};
+    const section = quiz.closest("section") || quiz;
     let lead = null;
+
+    // Keep the field being typed in, and the button under it, above the phone keyboard.
+    // Only scrolls when something is hidden, so the page doesn't move while you type.
+    let settle = 0;
+    function keepVisible() {
+      const el = document.activeElement, vv = window.visualViewport;
+      if (!phone.matches || !el || !quiz.contains(el) || !el.matches("input,textarea")) return;
+      const pad = 12, viewTop = (vv ? vv.offsetTop : 0) + pad, viewBottom = (vv ? vv.offsetTop + vv.height : innerHeight) - pad;
+      const label = el.labels && el.labels[0] && !el.labels[0].classList.contains("vh") ? el.labels[0] : el;
+      const fieldTop = label.getBoundingClientRect().top;
+      const bottom = (el.closest("form")?.querySelector(".qz-row") || el).getBoundingClientRect().bottom;
+      const stepTop = quiz.getBoundingClientRect().top;
+      let delta = 0;
+      if (bottom > viewBottom) delta = bottom - viewBottom;
+      // If the whole step fits, keep it all in view; if not, the field itself wins over the button
+      if (bottom - stepTop <= viewBottom - viewTop) { if (stepTop - delta < viewTop) delta = stepTop - viewTop; }
+      else if (fieldTop - delta < viewTop) delta = fieldTop - viewTop;
+      if (Math.abs(delta) > 1) jump(scrollY + delta);
+    }
+    const soon = () => { clearTimeout(settle); settle = setTimeout(keepVisible, 120); };
+    quiz.addEventListener("focusin", soon);
+    window.visualViewport?.addEventListener("resize", soon);
 
     function show(html, step) {
       const total = QUESTIONS.length + 1;
       const bar = step == null ? "" : `<div class="qz-bar" aria-hidden="true"><span style="width:${(step / total) * 100}%"></span></div>`;
       quiz.innerHTML = `${bar}<div class="qz-step">${html}</div>`;
+      section.classList.add("qz-live");
       const top = quiz.getBoundingClientRect().top;
-      if (top < 0 || top > innerHeight * 0.6) quiz.scrollIntoView({ block: "start", behavior: still ? "auto" : "smooth" });
+      // Phones: once started, the quiz sits at the top of the screen so the keyboard can't cover it
+      if (phone.matches) { if (top < 0 || top > 96) jump(scrollY + top - 12); }
+      else if (top < 0 || top > innerHeight * 0.6) quiz.scrollIntoView({ block: "start", behavior: still ? "auto" : "smooth" });
       const head = quiz.querySelector(".qz-q");
       head.tabIndex = -1;
       (quiz.querySelector("input:not([tabindex])") || head).focus({ preventScroll: true });
@@ -304,8 +338,8 @@
         quiz.onkeydown = null;
         show(`${count}<${tag} class="qz-q">${q.text}</${tag}>${hint}
           <form class="qz-text"><label class="vh" for="qz-${source}-job">${q.text}</label>
-          <input id="qz-${source}-job" maxlength="120" autocomplete="organization-title" value="${escape(answers.job || "")}">
-          <div class="qz-row"><button class="btn" type="submit">OK</button>${n ? back(n - 1) : ""}</div></form>`, n);
+          <input id="qz-${source}-job" maxlength="120" autocomplete="organization-title" enterkeyhint="next" value="${escape(answers.job || "")}">
+          <div class="qz-row"><button class="btn" type="submit">Next</button>${n ? back(n - 1) : ""}</div></form>`, n);
         const form = quiz.querySelector("form");
         form.addEventListener("submit", (e) => {
           e.preventDefault();
@@ -335,14 +369,19 @@
       show(`<p class="qz-count">Done</p><${tag} class="qz-q">Your answers are in.</${tag}>
         <p class="qz-sub">Add your details and we’ll write your assessment.</p>
         <form class="qz-lead" novalidate>
-        <label for="qz-${source}-name">Name</label><input id="qz-${source}-name" name="name" autocomplete="name" maxlength="120" placeholder="John Smith" required value="${escape(lead?.name || "")}">
-        <label for="qz-${source}-email">Email</label><input id="qz-${source}-email" name="email" type="email" autocomplete="email" maxlength="200" placeholder="name@email.com" required value="${escape(lead?.email || "")}">
-        <label for="qz-${source}-phone">Phone</label><input id="qz-${source}-phone" name="phone" type="tel" autocomplete="tel" maxlength="40" placeholder="(555) 010-2030" required value="${escape(lead?.phone || "")}">
+        <label for="qz-${source}-name">Name</label><input id="qz-${source}-name" name="name" autocomplete="name" autocapitalize="words" autocorrect="off" spellcheck="false" enterkeyhint="next" maxlength="120" placeholder="John Smith" required value="${escape(lead?.name || "")}">
+        <label for="qz-${source}-email">Email</label><input id="qz-${source}-email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="next" maxlength="200" placeholder="name@email.com" required value="${escape(lead?.email || "")}">
+        <label for="qz-${source}-phone">Phone</label><input id="qz-${source}-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" enterkeyhint="go" maxlength="40" placeholder="(555) 010-2030" required value="${escape(lead?.phone || "")}">
         <div class="hp" aria-hidden="true"><label for="qz-${source}-co">Company</label><input id="qz-${source}-co" name="company" tabindex="-1" autocomplete="off"></div>
         <div class="qz-row"><button class="btn" type="submit">Get my assessment</button>${back(QUESTIONS.length - 1)}</div>
         <p class="qz-status" role="status"></p>
         <p class="qz-fine">We only use these to follow up about your results.</p></form>`, QUESTIONS.length);
       const form = quiz.querySelector("form"), f = form.elements, status = quiz.querySelector(".qz-status");
+      // Return on the keyboard moves name -> email -> phone, then sends
+      form.addEventListener("keydown", (e) => {
+        const next = { name: f.email, email: f.phone }[e.target.name];
+        if (e.key === "Enter" && next && !e.isComposing) { e.preventDefault(); next.focus(); }
+      });
       form.addEventListener("submit", async (e) => {
         e.preventDefault();
         if (!f.name.value.trim()) { status.textContent = "Add your name."; return f.name.focus(); }

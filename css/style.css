@@ -318,3 +318,16 @@ input,textarea{min-height:44px;font-size:15px;border-radius:2px}
 @media(max-width:760px){.qz-hero .qz:not(:has([data-qz-start])) p{margin-inline:0}}
 .qz-list b,.qz-list strong,.qz-hours b,.qz-hours strong{font-weight:600}
 .cal-wait{font-weight:500;font-size:14px}.cal-bar{border-bottom-color:var(--hair-dark)}
+/* Phones: once the quiz starts it sits at the top of the screen, so the keyboard never covers the question, the field or Next */
+@media(max-width:760px){
+input,textarea,select{font-size:16px}
+main>section.qz-live:first-child{justify-content:flex-start;padding-top:20px}
+.qz-live .qz{min-height:0;justify-content:flex-start}
+.qz-live .qz-bar{margin-bottom:22px}
+.qz-live .qz-count{margin-bottom:10px}
+.qz-live .qz-sub{margin-top:10px}
+.qz-live .qz-text input{margin-top:14px}
+.qz-live .qz-opts{margin-top:20px}
+.qz-live .qz-row{margin-top:16px}
+.qz-live .qz-lead{margin-top:6px}.qz-live .qz-lead label{margin-top:10px}
+.qz-live .qz-lead input{font-size:17px}}
