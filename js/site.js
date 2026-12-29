@@ -152,4 +152,30 @@
     });
     band.addEventListener("pointerleave", () => (pointer = null));
   }
+
+  // Below the top section, text and list items fade up as they scroll into view, a few at a time.
+  // Anything already on screen at load stays put. Skipped for people who ask for reduced motion.
+  if (!still && "IntersectionObserver" in window) {
+    const sel = "h1,h2,h3,p,dl>div,li,tr,form,.btn,.vsl,.terms";
+    const items = [];
+    for (const sec of document.querySelectorAll("main section:not([data-field])")) {
+      const found = [...sec.querySelectorAll(sel)];
+      items.push(...found.filter((el) => !found.some((o) => o !== el && o.contains(el))));
+    }
+    const fold = innerHeight;
+    const io = new IntersectionObserver((entries) => {
+      const shown = entries.filter((e) => e.isIntersecting).map((e) => e.target);
+      shown.sort((a, b) => a.getBoundingClientRect().top - b.getBoundingClientRect().top);
+      shown.forEach((el, i) => {
+        el.style.transitionDelay = `${Math.min(i, 6) * 70}ms`;
+        el.classList.add("in");
+        io.unobserve(el);
+      });
+    }, { rootMargin: "0px 0px -8% 0px" });
+    for (const el of items) {
+      if (el.getBoundingClientRect().top < fold) continue;
+      el.classList.add("reveal");
+      io.observe(el);
+    }
+  }
 }
