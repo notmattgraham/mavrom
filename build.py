@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Builds index.html, about.html, quiz.html and start.html. Run: python3 build.py"""
+"""Builds index.html, about.html, quiz.html, start.html and social-dash.html. Run: python3 build.py"""
 import re, html, pathlib, hashlib
-import start
+import start, social_dash
 ROOT = pathlib.Path(__file__).parent
 esc = html.escape
 WEDGE = '<svg class="wedge" viewBox="0 0 657 22" preserveAspectRatio="none" aria-hidden="true"><path d="M0 22 23 0H657z"/></svg>'
@@ -44,10 +44,13 @@ def ver(path):
 # /quiz?start=1 opens straight on question 1: hide the start screen before the first paint
 QUIZ_GO = '<script>if(/[?&]start=1/.test(location.search))document.documentElement.classList.add(/qz-go/.source)</script>'
 
-def page(name, title, desc, search, main, band=None, cta=None, noindex=False):
+def page(name, title, desc, search, main, band=None, cta=None, noindex=False, book=None):
     cur = lambda n: ' aria-current="page"' if n == name else ''
     robots = '<meta name="robots" content="noindex">\n' if noindex else ''
-    header_btn = f'<a class="btn" href="{cta[0]}">{cta[1]}</a>' if cta else '<a class="btn" href="#book" data-book="header">Book a free call</a>'
+    # book=(label, source): this page's booking buttons in the header and menu, e.g. Social Dash early access
+    label, src = book or ('Book a free call', '')
+    header_btn = f'<a class="btn" href="{cta[0]}">{cta[1]}</a>' if cta else f'<a class="btn" href="{"#access" if book else "#book"}" data-book="{src + "-" if src else ""}header">{label}</a>'
+    menu_btn = f'<a class="btn n-book" href="#access" data-book="{src}-menu">{label}</a>' if book else '<a class="btn n-book" href="#book" data-book="menu">Book a free discovery call</a>'
     out = f'''<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -72,7 +75,7 @@ def page(name, title, desc, search, main, band=None, cta=None, noindex=False):
 <header class="band top">
 <a class="logo" href="/"><img src="assets/mavrom-logo.png" width="912" height="209" alt="Mavrom home"></a>
 <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Open menu">{MENU}</button>
-<nav id="site-menu" aria-label="Main"><button class="menu-x" type="button" aria-label="Close menu">{CLOSE}</button><a class="n-about" href="/about"{cur("about")}>About</a><span class="n-right"><a href="/quiz"{cur("quiz")}><span class="wide">Risk assessment</span><span class="narrow">Quiz</span></a>{header_btn}<a class="btn n-book" href="#book" data-book="menu">Book a free discovery call</a></span></nav>
+<nav id="site-menu" aria-label="Main"><button class="menu-x" type="button" aria-label="Close menu">{CLOSE}</button><span class="n-left"><a href="/about"{cur("about")}>About</a><a href="/social-dash"{cur("social-dash")}>Social Dash</a></span><span class="n-right"><a href="/quiz"{cur("quiz")}><span class="wide">Risk assessment</span><span class="narrow">Quiz</span></a>{header_btn}{menu_btn}</span></nav>
 <div class="menu-scrim" aria-hidden="true"></div>
 </header>
 <main id="main">
@@ -82,12 +85,12 @@ def page(name, title, desc, search, main, band=None, cta=None, noindex=False):
 <footer class="band foot">
 <img src="assets/mavrom-logo.png" width="912" height="209" alt="Mavrom">
 <p class="tag">A future that still values you.</p>
-<nav aria-label="Footer"><a href="/">Home</a><a href="/quiz">AI risk assessment</a><a href="/about">About</a></nav>
+<nav aria-label="Footer"><a href="/">Home</a><a href="/quiz">AI risk assessment</a><a href="/about">About</a><a href="/social-dash">Social Dash</a></nav>
 <p>&copy; 2026 Mavrom</p>
 </footer>
 {DIALOG}
 {CAL}
-{"" if name == "quiz" else INVITE}
+{"" if name in ("quiz", "social-dash") else INVITE}
 <script src="js/site.js?v={ver("js/site.js")}"></script>
 </body>
 </html>
@@ -219,4 +222,7 @@ f'''<section class="band qz-hero" data-field>
 page('start', 'Building a future that values you', "Worried AI is coming for your job? Learn to hand AI the routine parts of the job you already have, and keep the work only you can do.",
  'Landing page for a done-with-you program that helps working people add AI to the job they already have.',
  start.MAIN.replace('{WEDGE}', WEDGE).replace('{VSL}', vsl(VSL_URL)), band=start.BAND, cta=('#join', 'Get started'), noindex=True)
+page('social-dash', 'Social Dash by Mavrom', "Social Dash by Mavrom: a white-label video editing hub for agencies. Clients send raw videos to your branded portal, an AI editor cuts them, and your team and client approve. In early access.",
+ 'Product page for Social Dash, a white-label video editing hub for agencies, built by Mavrom and in early access. Screens on a laptop and a phone, how a video moves from client to approval, and the features.',
+ social_dash.MAIN, band=social_dash.BAND, book=(social_dash.CTA, 'social-dash'))
 print('built')
