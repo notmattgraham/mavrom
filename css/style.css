@@ -181,6 +181,7 @@ main>.wedge{animation:swipe 1s cubic-bezier(.65,0,.15,1) .3s both}
 .qz-two{display:grid;grid-template-columns:1fr 1fr;gap:0 40px}.qz-list{list-style:none;padding:0;margin-top:12px}.qz-list li{padding:12px 0;border-top:1px solid var(--line);font-size:16px}.qz-list li:last-child{border-bottom:1px solid var(--line)}.qz-list strong{display:block;font-size:17px;margin-bottom:2px}
 .qz-hero .qz,.day .qz{max-width:880px}
 @media(max-width:760px){.qz-two{grid-template-columns:1fr}}
+.qz-sent{font-family:var(--head);font-weight:700;font-size:20px;color:inherit;margin-right:8px}
 @media(hover:none){.qz-tip{display:none}}
 @media(max-width:600px){.top nav .wide{display:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}[data-field]>*,main>.wedge,.qz-step{animation:none}.qz-load span{animation-duration:3s}}

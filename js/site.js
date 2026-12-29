@@ -1,6 +1,9 @@
 {
   // Where bookings go: the Google Apps Script web app URL that logs each one to the MAVROM bookings sheet.
   const BOOKING_ENDPOINT = "https://script.google.com/macros/s/AKfycbwD8_gfexvZC7vLkhpvwj-BJZXrZMzkj0n5sCC_KURjeUtat8iZ6TsbC5Nn0JW9ag6x/exec";
+  // Scheduling page (Calendly or similar) for people who finished the risk assessment.
+  // Empty: the results button sends a call request with the details they already gave.
+  const BOOKING_PAGE = "";
 
   const dialog = document.getElementById("book-dialog");
   const form = document.getElementById("book-form");
@@ -264,21 +267,23 @@
 
     function gate() {
       quiz.onkeydown = null;
-      show(`<p class="qz-count">Done</p><${tag} class="qz-q">Your results are ready.</${tag}>
-        <p class="qz-sub">Enter your name and email to see them.</p>
+      show(`<p class="qz-count">Done</p><${tag} class="qz-q">Your answers are in.</${tag}>
+        <p class="qz-sub">Add your details and we’ll write your assessment.</p>
         <form class="qz-lead" novalidate>
         <label for="qz-${source}-name">Name</label><input id="qz-${source}-name" name="name" autocomplete="name" maxlength="120" required value="${escape(lead?.name || "")}">
         <label for="qz-${source}-email">Email</label><input id="qz-${source}-email" name="email" type="email" autocomplete="email" maxlength="200" required value="${escape(lead?.email || "")}">
+        <label for="qz-${source}-phone">Phone</label><input id="qz-${source}-phone" name="phone" type="tel" autocomplete="tel" maxlength="40" required value="${escape(lead?.phone || "")}">
         <div class="hp" aria-hidden="true"><label for="qz-${source}-co">Company</label><input id="qz-${source}-co" name="company" tabindex="-1" autocomplete="off"></div>
-        <div class="qz-row"><button class="btn" type="submit">Show my results</button>${back(QUESTIONS.length - 1)}</div>
+        <div class="qz-row"><button class="btn" type="submit">Get my assessment</button>${back(QUESTIONS.length - 1)}</div>
         <p class="qz-status" role="status"></p>
-        <p class="qz-fine">We only use this to follow up about your results.</p></form>`, QUESTIONS.length);
+        <p class="qz-fine">We only use these to follow up about your results.</p></form>`, QUESTIONS.length);
       const form = quiz.querySelector("form"), f = form.elements, status = quiz.querySelector(".qz-status");
       form.addEventListener("submit", async (e) => {
         e.preventDefault();
         if (!f.name.value.trim()) { status.textContent = "Add your name."; return f.name.focus(); }
         if (!f.email.value.trim() || !f.email.checkValidity()) { status.textContent = "Enter an email address, like name@example.com."; return f.email.focus(); }
-        lead = { name: f.name.value.trim(), email: f.email.value.trim() };
+        if ((f.phone.value.match(/\d/g) || []).length < 7) { status.textContent = "Add a phone number we can call."; return f.phone.focus(); }
+        lead = { name: f.name.value.trim(), email: f.email.value.trim(), phone: f.phone.value.trim() };
         const r = score();
         if (f.company.value || !BOOKING_ENDPOINT) return result(r);
         // Save the lead and ask for a written assessment. If it doesn't come back in time,
@@ -288,7 +293,7 @@
         const labels = Object.fromEntries(QUESTIONS.slice(1).map((q) => [q.id, q.options[answers[q.id]]]));
         const message = `Quick score from answers ${r.score}/100 (${r.band}), about ${r.hours} hours a week exposed. Job: ${answers.job || "not given"}. ` +
           Object.entries(labels).map(([k, v]) => `${k}: ${v}`).join("; ");
-        const body = new URLSearchParams({ ...lead, phone: "", message, source, company: "",
+        const body = new URLSearchParams({ ...lead, message, source, company: "",
           answers: JSON.stringify({ job: answers.job || "", ...labels, baseline: r.score }) });
         const stop = new AbortController(), timer = setTimeout(() => stop.abort(), 45000);
         try {
@@ -336,10 +341,27 @@
         <h3>Your first three moves</h3>
         <ul class="qz-moves">${r.moves.map((m) => `<li>${escape(m)}</li>`).join("")}</ul>
         <p class="qz-sub">${r.ready}</p>
-        <div class="qz-row"><button class="btn" type="button" data-qz-book>Book your free discovery call</button><button class="qz-back" type="button" data-qz-again>Take it again</button></div>
+        <div class="qz-row">${BOOKING_PAGE
+          ? `<a class="btn" href="${BOOKING_PAGE}" target="_blank" rel="noopener">Book your free discovery call</a>`
+          : `<button class="btn" type="button" data-qz-book>Book your free discovery call</button>`}<button class="qz-back" type="button" data-qz-again>Take it again</button></div>
+        <p class="qz-status" role="status"></p>
         <p class="qz-fine">${r.personal ? "Written for you from your answers, with help from AI. " : ""}An estimate, not a prediction.</p>`, null);
-      quiz.querySelector("[data-qz-book]").addEventListener("click", () =>
-        openBooking(source + "-result", `My AI risk score is ${r.score}/100 (${r.band}). I work as: ${answers.job || ""}`));
+      // No scheduling page yet: one click asks for a call, using the details they already gave
+      quiz.querySelector("[data-qz-book]")?.addEventListener("click", async (e) => {
+        const button = e.currentTarget, note = quiz.querySelector(".qz-status");
+        button.disabled = true;
+        note.textContent = "Sending";
+        try {
+          const res = await fetch(BOOKING_ENDPOINT, { method: "POST", body: new URLSearchParams({ ...lead, source: source + "-call", company: "",
+            message: `Wants a discovery call after the AI risk assessment. Score ${r.score}/100 (${r.band}). Job: ${answers.job || "not given"}.` }) }).then((x) => x.json());
+          if (!res.ok) throw new Error();
+          button.replaceWith(Object.assign(document.createElement("p"), { className: "qz-sent", textContent: `Request sent. We’ll call you at ${lead.phone} to set a time.` }));
+          note.textContent = "";
+        } catch {
+          button.disabled = false;
+          note.textContent = "That didn’t go through. Please try again.";
+        }
+      });
       quiz.querySelector("[data-qz-again]").addEventListener("click", () => ask(0));
       if (still) return;
       const num = quiz.querySelector(".qz-num"), meter = quiz.querySelector(".qz-meter span"), t0 = performance.now();
