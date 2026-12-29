@@ -234,8 +234,87 @@ html.menu-open{overflow:hidden}html.menu-open body{overflow:hidden}}
 @media(min-width:1024px){.top .n-book{display:none}}
 /* Phones: each page's hero fills the screen under the header, its words centered in it */
 @media(max-width:760px){
-main>section:first-child{min-height:calc(100vh - 74px);min-height:calc(100svh - 74px);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+main>section:first-child{min-height:calc(100vh - 56px);min-height:calc(100svh - 56px);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
 main>section:first-child p{margin-inline:auto}
 .vsl-hero .btn{justify-self:auto}.vsl-hero .vsl{align-self:stretch}
 .qz-hero .qz{min-height:0}.qz-hero .qz:has([data-qz-start]){align-items:center}
 .qz-hero .qz:not(:has([data-qz-start])){text-align:left}}
+
+/* ===== Refined layer: lighter type, smaller sizes, hairline details ===== */
+:root{--copy:16px;--hair:rgba(255,255,255,.22);--hair-dark:rgba(0,0,0,.18)}
+@media(min-width:1024px){:root{--copy:17px}}
+body{font-size:var(--copy);line-height:1.55}
+h1,h2,h3,h4,dt,.big{font-weight:500}
+h1{font-size:clamp(36px,5vw,60px);line-height:1.04;letter-spacing:-.025em}
+h2{font-size:clamp(24px,2.6vw,32px);line-height:1.15;letter-spacing:-.02em}
+h3{font-size:14px;font-weight:600}
+.band{padding-block:clamp(48px,6vw,88px)}
+.kicker{font-size:12px;font-weight:500;letter-spacing:.12em;margin-bottom:14px}
+.fine,.qz-fine,.qz-tip,.foot p{font-size:13px}
+
+/* Body copy */
+.hero p,.lede p,.payoff,.what p,.day>p:not(.fine),.day dd,.book p,.story div p,.mission>p,.pain p,.steps-intro>p,.fit li,.change td,.join>div>p,.how .lead,.qz-sub,.qz-moves li,.qz-hours,dd,pre,.notes{font-size:var(--copy)}
+.believe p{font-size:clamp(18px,1.8vw,22px);line-height:1.4;font-weight:500}.believe p+p{font-size:var(--copy);font-weight:400}
+.keep p{font-size:17px;font-weight:500}
+.fears li{font-size:clamp(18px,1.9vw,22px);font-weight:500;border-color:var(--hair-dark)}.fears li:last-child{border-color:var(--hair-dark)}
+.story .big{font-size:clamp(24px,2.8vw,30px);font-weight:500}
+.mission h1{font-size:clamp(26px,3vw,40px);line-height:1.15;font-weight:500}
+.join h2{font-size:clamp(26px,3vw,36px)}
+dt{font-size:18px;font-weight:500}.day dt{font-size:20px}.faq dt{font-size:17px}.doc h4,.steps h3,.qz h3{font-size:17px;font-weight:500}
+.terms{border-top-width:1px}.terms dd,.change td+td{font-weight:500}
+.change thead th,.change tbody th{font-size:12px;font-weight:500;letter-spacing:.1em}
+label,.qz-lead label{font-size:14px;font-weight:500}
+.ph{border-width:1px;font-weight:500;font-size:14px}
+.vsl-ph{font-weight:500;font-size:13px;letter-spacing:.1em}
+.how dl>div,.fit li,.fit li:last-child,.terms>div,.steps li{border-color:var(--hair-dark)}
+
+/* Buttons: shorter, lighter, barely rounded */
+.btn,.book .btn,.join .btn,.vsl-hero .btn,#day-form .btn{min-height:44px;padding:0 20px;font:500 15px/1.2 var(--body);letter-spacing:-.005em;border-radius:2px}
+.join .btn{padding-block:10px}
+.copy{min-height:36px;font:500 13px var(--body);border-radius:2px}
+.qz-back{font-size:15px;font-weight:400}
+
+/* Header */
+.top{min-height:60px;padding-block:0}
+.top nav{font-size:14px}.top nav a:not(.btn){padding:8px 0}
+.top .btn{min-height:36px;padding-inline:16px;font-size:14px}
+.top .logo img{width:168px}
+.foot img{width:150px}.foot .tag{font-size:15px;font-weight:500}.foot nav{font-size:14px}
+
+/* Risk assessment */
+.qz-count{font-size:12px;font-weight:500;letter-spacing:.12em}
+.qz-q{font-size:clamp(26px,3.4vw,40px);line-height:1.1;letter-spacing:-.02em;font-weight:500}
+.qz:has([data-qz-start]) .qz-q{font-size:clamp(36px,5vw,60px);line-height:1.04;letter-spacing:-.025em}
+.qz-opts{gap:8px}
+.qz-opts button{min-height:48px;padding:10px 14px;gap:12px;font:400 16px/1.35 var(--body);border-color:var(--hair);border-radius:2px}
+.qz-opts button:hover{border-color:#fff}
+.qz-key{width:22px;height:22px;font-size:11px;font-weight:500;border-radius:2px}
+.qz-text input{font-size:clamp(18px,2vw,22px);min-height:52px;border-bottom-width:1px}
+.qz-lead input{font-size:17px;border-bottom-width:1px}
+.qz-status,.qz-sent{font-weight:500}.qz-sent{font-size:17px}
+.qz-score{font-weight:500}.qz-num{font-size:clamp(72px,10vw,120px)}.qz-of{font-size:clamp(20px,2.4vw,28px)}
+.qz-meter{height:4px}.qz-bar{height:2px}
+.qz-moves li,.qz-list li{border-color:var(--hair)}.qz-moves li:last-child,.qz-list li:last-child{border-color:var(--hair)}.qz-list li{font-size:15px}
+
+/* Pop-ups */
+dialog{padding:28px 24px 24px;border:1px solid #000;border-top:2px solid var(--blue)}
+dialog h2,#quiz-invite h2{font-size:clamp(22px,3vw,26px);font-weight:500}
+dialog>div>p,#quiz-invite>p:not(.kicker){font-size:15px}
+.x{width:40px;height:40px;top:10px;right:10px}.x svg{width:18px;height:18px}.x path{stroke-width:1.5}
+input,textarea{min-height:44px;font-size:15px;border-radius:2px}
+#cal-dialog{border:0;border-top:2px solid var(--blue)}
+.cal-bar{padding:4px 4px 4px 20px}#cal-dialog .cal-bar h2{font-size:15px;font-weight:500;letter-spacing:0}
+
+/* Phones and tablets: thinner header, smaller sidebar */
+@media(max-width:1023px){
+.top{min-height:56px}
+.top .logo img{width:150px}
+.menu-btn{width:44px;height:44px}.menu-btn svg{width:22px;height:22px}.menu-btn path{stroke-width:1.5}
+.top nav{width:min(72vw,300px);padding:6px 20px 24px}
+.menu-x{width:40px;height:40px;margin:2px -8px 8px 0}.menu-x svg{width:18px;height:18px}.menu-x path{stroke-width:1.5}
+.top nav a:not(.btn){padding:13px 0;font:500 17px var(--head);letter-spacing:-.01em;border-bottom:1px solid var(--hair)}
+.top .n-book{min-height:44px;margin-top:20px;font-size:14px}}
+@media(max-width:600px){:root{--copy:15.5px}.foot img{width:140px}}
+@media(max-width:760px){.qz-hero .qz:not(:has([data-qz-start])) p{margin-inline:0}}
+.qz-list b,.qz-list strong,.qz-hours b,.qz-hours strong{font-weight:600}
+.cal-wait{font-weight:500;font-size:14px}.cal-bar{border-bottom-color:var(--hair-dark)}
