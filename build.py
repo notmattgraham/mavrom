@@ -148,7 +148,7 @@ f'''<section class="band hero" data-field>
 <p>What took an afternoon takes twenty minutes. You spend the time you save on the work you enjoy.</p>
 <p>You do more and better work, and your team comes to you. Nobody replaces that person with software.</p></div>
 </section>
-<section class="band day" id="score">
+<section class="band day" id="score" data-field>
 {quiz("h2", "quiz-home")}
 </section>
 <section class="band light how">
