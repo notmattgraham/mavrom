@@ -50,8 +50,8 @@ def page(name, title, desc, search, main):
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="band top">
-<a class="logo" href="index.html"><img src="assets/mavrom-logo.png" width="912" height="209" alt="MAVROM home"></a>
-<nav aria-label="Main"><a href="learn.html"{cur("learn")}>Get ahead</a><a href="about.html"{cur("about")}>About</a><a class="btn" href="#signup">Get started</a></nav>
+<a class="logo" href="/"><img src="assets/mavrom-logo.png" width="912" height="209" alt="MAVROM home"></a>
+<nav aria-label="Main"><a href="/learn"{cur("learn")}>Get ahead</a><a href="/about"{cur("about")}>About</a><a class="btn" href="#signup">Get started</a></nav>
 </header>
 <main id="main">
 {main}
@@ -60,7 +60,7 @@ def page(name, title, desc, search, main):
 <footer class="band foot">
 <img src="assets/mavrom-logo.png" width="912" height="209" alt="MAVROM">
 <p class="tag">A future that still values you.</p>
-<nav aria-label="Footer"><a href="index.html">Home</a><a href="learn.html">Get ahead</a><a href="about.html">About</a></nav>
+<nav aria-label="Footer"><a href="/">Home</a><a href="/learn">Get ahead</a><a href="/about">About</a></nav>
 <p>&copy; 2026 MAVROM</p>
 </footer>
 <script src="js/site.js"></script>
@@ -122,7 +122,7 @@ f'''<section class="band hero">
 <div><p>Companies tend to cut tasks first. Then they look at who's left doing only those tasks. The people they fight to keep are the ones who bring judgment, get more done with the new tools, and are trusted by everyone around them.</p>
 <p>That's a position you can put yourself in, and you don't have to start over to get there. You need to know which parts of your job are exposed, move your time to the parts that aren't, and keep doing it as things change.</p>
 <p>That last part is why we're here. The tools will be different next year. We'll be watching, so you always know your next move.</p>
-<a class="btn" href="learn.html">Make your first move</a></div>
+<a class="btn" href="/learn">Make your first move</a></div>
 </section>''')
 
 idx = ''.join(f'<a href="#{l["id"]}">{SHORT[l["id"]]}</a>' for l in LESSONS)
