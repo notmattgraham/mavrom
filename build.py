@@ -1,27 +1,10 @@
 #!/usr/bin/env python3
-"""Builds index.html, learn.html and about.html. Run: python3 build.py"""
+"""Builds index.html and about.html. Run: python3 build.py"""
 import re, html, pathlib
-from lessons import LESSONS
-from jobs import DAYS, PAYOFF, SHORT
+from jobs import DAYS
 ROOT = pathlib.Path(__file__).parent
 esc = html.escape
 WEDGE = '<svg class="wedge" viewBox="0 0 657 22" preserveAspectRatio="none" aria-hidden="true"><path d="M0 22 23 0H657z"/></svg>'
-
-def marks(s):
-    n = [0]
-    def f(m):
-        n[0] += 1
-        return '<mark>%s<sup>%d</sup></mark>' % (m.group(1), n[0])
-    return re.sub(r'\[\[(.+?)\]\]', f, s)
-
-def desk(l, h='h3'):
-    raw = '\n'.join(esc(x, quote=False) for x in l['raw'])
-    checks = ''.join('<li>%s</li>' % c for c in l['checks'])
-    return f'''<div class="desk">
-<section class="raw"><{h}>{l["raw_label"]}</{h}><p class="notes">{raw}</p></section>
-<section class="sheet"><{h}>{l["out_label"]}</{h}><div class="doc">{marks(l["out"])}</div></section>
-<section class="checks"><{h}>Before you send it</{h}><ol>{checks}</ol></section>
-</div>'''
 
 def curly(doc):
     # Typographic quotes in visible text only, never inside tags
@@ -51,7 +34,7 @@ def page(name, title, desc, search, main):
 <a class="skip" href="#main">Skip to content</a>
 <header class="band top">
 <a class="logo" href="/"><img src="assets/mavrom-logo.png" width="912" height="209" alt="MAVROM home"></a>
-<nav aria-label="Main"><a href="/learn"{cur("learn")}>Get ahead</a><a href="/about"{cur("about")}>About</a><a class="btn" href="#signup">Get started</a></nav>
+<nav aria-label="Main"><a href="/about"{cur("about")}>About</a><a class="btn" href="#signup">Get started</a></nav>
 </header>
 <main id="main">
 {main}
@@ -60,7 +43,7 @@ def page(name, title, desc, search, main):
 <footer class="band foot">
 <img src="assets/mavrom-logo.png" width="912" height="209" alt="MAVROM">
 <p class="tag">A future that still values you.</p>
-<nav aria-label="Footer"><a href="/">Home</a><a href="/learn">Get ahead</a><a href="/about">About</a></nav>
+<nav aria-label="Footer"><a href="/">Home</a><a href="/about">About</a></nav>
 <p>&copy; 2026 MAVROM</p>
 </footer>
 <script src="js/site.js"></script>
@@ -121,27 +104,8 @@ f'''<section class="band hero">
 <p class="big">Nobody can promise you a job for life. You can still be very hard to lose.</p>
 <div><p>Companies tend to cut tasks first. Then they look at who's left doing only those tasks. The people they fight to keep are the ones who bring judgment, get more done with the new tools, and are trusted by everyone around them.</p>
 <p>That's a position you can put yourself in, and you don't have to start over to get there. You need to know which parts of your job are exposed, move your time to the parts that aren't, and keep doing it as things change.</p>
-<p>That last part is why we're here. The tools will be different next year. We'll be watching, so you always know your next move.</p>
-<a class="btn" href="/learn">Make your first move</a></div>
+<p>That last part is why we're here. The tools will be different next year. We'll be watching, so you always know your next move.</p></div>
 </section>''')
-
-idx = ''.join(f'<a href="#{l["id"]}">{SHORT[l["id"]]}</a>' for l in LESSONS)
-arts = ''.join(f'''<article id="{l["id"]}">
-<h2>{l["title"]}</h2><p class="payoff">{PAYOFF[l["id"]]}</p>
-{desk(l)}
-<div class="more2"><section class="brief"><div><h3>What to tell the AI</h3><button type="button" class="copy" data-copy="b-{l["id"]}">Copy</button></div><pre id="b-{l["id"]}">{esc(l["brief"], quote=False)}</pre></section>
-<section class="keep"><h3>Why they need you</h3><p>{l["keep"]}</p></section></div>
-</article>''' for l in LESSONS)
-page('learn', 'Get ahead | MAVROM', 'Practical moves that make you harder to replace, worked through from start to finish.',
- 'Practical moves for staying valuable at work as AI changes jobs. Each shows rough notes, the AI result with risky parts marked, instructions to copy and the judgment left to the person. Guide, how-to library.',
-f'''<section class="band lede">
-<h1>Become harder to replace</h1>
-<div><p>Here are eight everyday jobs, done start to finish. Yours may look nothing like these. The approach carries over: AI does the routine part, and you own the part it can't.</p>
-<p>Any AI assistant will do. Take out private details first, and find out what your employer allows.</p></div>
-</section>
-{WEDGE}
-<nav class="band jump" aria-label="On this page">{idx}</nav>
-<div class="band lessons">{arts}<p class="fine">People and figures in these samples are made up. AI answers vary, so yours will read differently.</p></div>''')
 
 page('about', 'About | MAVROM', 'A future that still values you. Why MAVROM exists, and what you can count on from us.',
  'About page of a company that helps working people stay valuable as AI changes jobs. Explains why it exists and what it promises. Black, white and electric blue, large plain type. Company story, mission page.',

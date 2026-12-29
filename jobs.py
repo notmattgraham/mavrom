@@ -9,15 +9,3 @@ DAYS = [
 ("I work in a warehouse.", "We'd start with the systems that run the floor, so you're who they call when one stops."),
 ("I've been home with my kids and I'm going back to work.", "We'd look at what employers ask for now, how much of it you can already do, and teach you the rest."),
 ]
-# Short link names for the Get ahead page.
-SHORT = {"sales":"Follow up","management":"Run a meeting","finance":"Explain numbers","marketing":"Tell a story","hiring":"Hire someone","trades":"Scope a job","support":"Fix a complaint","office":"Compare bids"}
-PAYOFF = {
-"sales": "The rep who replies first, and gets the details right, is the one customers ask for by name.",
-"management": "Teams hold on to the manager who keeps things moving.",
-"finance": "Anyone can send a spreadsheet. Be the one who can say what happened.",
-"marketing": "Stay close to real customers and your work won't sound like everyone else's.",
-"hiring": "Bring in people who stay, and nobody questions what you're there for.",
-"trades": "A clear scope wins the job, and saves the argument later.",
-"support": "Turning an angry customer around is worth more every year.",
-"office": "Give your boss a decision they can make in a minute and they'll keep coming to you.",
-}
