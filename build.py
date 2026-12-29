@@ -111,10 +111,9 @@ days = ''.join(f'<div><dt>"{a}"</dt><dd>{b}</dd></div>' for a, b in DAYS)
 
 page('index', 'MAVROM', "A future that still values you. We teach you to use AI in the job you have, so you stay the one your company can't do without.",
  'Home page of a company that helps working people stay valuable as AI changes jobs. Visitors describe their own work in a sentence or two, and see examples of first steps for very different jobs. Black, white and electric blue. Landing page, marketing website.',
-f'''<section class="band hero home-hero">
+f'''<section class="band hero">
 <h1>A future that still values you.</h1>
-<div><p>MAVROM exists to preserve and expand humanity's ability to create value, pursue opportunity, and determine its own future in a world increasingly shaped by technology.</p>
-<p>Our mission is to ensure that technological progress strengthens, rather than diminishes, the ability of human beings to earn a living, provide for their families, and build meaningful lives.</p>
+<div><p>We work to build a world where technological advancement expands, rather than diminishes, humanity's ability to create value, provide for their families, and live a purposeful life.</p>
 <a class="btn" href="#book" data-book="hero">Find your starting point</a></div>
 </section>
 {WEDGE}
@@ -154,18 +153,24 @@ f'''<section class="band hero home-hero">
 
 page('about', 'About | MAVROM', 'A future that still values you. Why MAVROM exists, and what you can count on from us.',
  'About page of a company that helps working people stay valuable as AI changes jobs. Explains why it exists and what it promises. Black, white and electric blue, large plain type. Company story, mission page.',
-f'''<section class="band lede">
-<h1>You belong in what comes next</h1>
-<div><p>You spent years getting good at something. A new piece of software shouldn't be able to take that from you overnight.</p></div>
+f'''<section class="band mission">
+<h2 class="kicker">Our mission</h2>
+<h1>MAVROM exists to preserve and expand humanity's ability to create value, pursue opportunity, and determine its own future in a world increasingly shaped by technology.</h1>
+<p>Our mission is to ensure that technological progress strengthens, rather than diminishes, the ability of human beings to earn a living, provide for their families, and build meaningful lives.</p>
 </section>
 {WEDGE}
-<section class="band light story">
+<section class="band light believe">
+<h2>What we believe</h2>
+<div><p>The advancement of technology should never come at the expense of human agency, dignity, or opportunity.</p>
+<p>We believe the true measure of progress is not simply what technology becomes capable of doing, but what humanity becomes capable of achieving because of it.</p></div>
+</section>
+<section class="band story">
 <p class="big">The real worry isn't the job. It's whether you can still provide.</p>
 <div><p>Every week there's another story about AI and jobs, and almost none of them say what it means for yours. So you lie awake doing the math: the mortgage, the kids, retirement, how long you'd last if the work dried up.</p>
 <p>AI isn't going back in the box. Fighting it won't work, and ignoring it is how people fall behind, passed by the coworker who learned it first or the competitor who moved faster.</p>
 <p>The safest place to be is out in front. We cut through the noise and teach you to use AI in the job you already have, so you're the one leading the change at work, not the one it leaves behind.</p></div>
 </section>
-<section class="band how">
+<section class="band light how">
 <h2>What you can count on</h2>
 <dl>
 <div><dt>The truth</dt><dd>If part of your job is in trouble, we'll tell you while there's time to act.</dd></div>

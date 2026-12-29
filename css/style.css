@@ -26,7 +26,6 @@ img{max-width:100%;height:auto;display:block}
 .hero,.lede{display:grid;grid-template-columns:1.35fr 1fr;gap:32px 64px;align-items:end;padding-block:clamp(44px,5.5vw,80px) clamp(32px,3.5vw,48px)}
 .hero p,.lede p{color:var(--steel);font-size:18px;max-width:46ch}.lede p+p{margin-top:12px}
 .hero .btn{margin-top:24px}
-.home-hero p{font-size:17px;max-width:50ch}.home-hero p+p{margin-top:12px}
 main>.wedge{width:calc(100% - max(20px,(100% - 1240px)/2,4vw));margin-left:max(20px,calc((100% - 1240px)/2),4vw);height:clamp(18px,2.8vw,40px)}
 
 .payoff{margin:-12px 0 24px;color:var(--steel);font-size:18px;max-width:60ch}.story .btn{margin-top:28px}
@@ -89,6 +88,11 @@ pre{font:inherit;font-size:16px;white-space:pre-wrap;overflow-wrap:anywhere;marg
 .story{display:grid;grid-template-columns:1fr 1.2fr;gap:32px 64px}.story .big{font-size:clamp(28px,3.4vw,36px);line-height:1.12;font-weight:700;letter-spacing:-.02em;max-width:12em;text-wrap:balance}
 .story div p{font-size:18px;color:#dfe5ea;max-width:60ch}.story div p+p{margin-top:20px}
 .light.story div p{color:#29323a}
+.mission{padding-block:clamp(48px,6vw,96px) clamp(32px,3.5vw,48px)}.mission .kicker{margin-bottom:20px}
+.mission h1{font-size:clamp(30px,3.6vw,48px);line-height:1.12;letter-spacing:-.02em;max-width:24em}
+.mission>p{margin-top:28px;font-size:clamp(18px,1.6vw,21px);color:var(--steel);max-width:56ch}
+.believe{display:grid;grid-template-columns:1fr 2fr;gap:24px 64px}
+.believe p{font-size:clamp(20px,2vw,26px);line-height:1.35;font-weight:700;letter-spacing:-.01em;max-width:34em}.believe p+p{margin-top:20px;font-weight:400;color:#29323a}
 .how:not(.light) dd{color:var(--steel)}.how:not(.light) dl>div,.how:not(.light) dl>div:last-child{border-color:var(--line)}
 
 .foot{display:flex;flex-wrap:wrap;align-items:center;gap:20px 40px;padding-block:40px}.foot img{width:204px;margin-left:-9px}
@@ -136,7 +140,7 @@ pre{font:inherit;font-size:16px;white-space:pre-wrap;overflow-wrap:anywhere;marg
 .change td::before{content:attr(data-h);display:block;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--steel);margin-top:8px}.change td+td::before{color:var(--blue)}}
 
 @media(max-width:960px){.desk{grid-template-columns:1fr 1.4fr}.checks{grid-column:1/-1;border:1px solid var(--line);border-top:0}.more2{grid-template-columns:1fr}.keep{border-left:1px solid var(--line)}}
-@media(max-width:760px){.hero,.lede,.how,.book,.story,.what{grid-template-columns:1fr}}
+@media(max-width:760px){.believe,.hero,.lede,.how,.book,.story,.what{grid-template-columns:1fr}}
 @media(max-width:600px){.desk{grid-template-columns:1fr}.desk>section,.brief,.keep{padding:22px 20px}.how dl>div,.day dl>div{grid-template-columns:1fr}
 .top{gap:12px}.top nav{gap:18px}.top .btn{display:none}.logo img,.foot img{width:184px}.logo,.foot img{margin-left:-8px}.jump{gap:0 22px}.foot nav{margin-left:0}.foot .tag{width:100%}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
