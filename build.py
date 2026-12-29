@@ -88,6 +88,13 @@ BOOK = '''<section class="band book" id="book">
 <div><a class="btn dark" href="#book" data-book="footer-cta">Book your free discovery call</a></div>
 </section>'''
 
+ABOUT_START = '''<section class="band book" id="book">
+<div><h2>How to get started</h2>
+<p>It starts with a free discovery call. Tell us about the work you do now and where your week goes.</p>
+<p>You'll leave knowing which parts of your job to hand to AI first, and what to build your name on.</p></div>
+<div><a class="btn dark" href="#book" data-book="about-start">Book your free discovery call</a></div>
+</section>'''
+
 DIALOG = f'''<dialog id="book-dialog" aria-labelledby="bk-title">
 <button class="x" type="button" data-close aria-label="Close">{CLOSE}</button>
 <div id="bk-body">
@@ -151,8 +158,8 @@ f'''<section class="band hero">
 <p>That last part is why we're here. The tools will be different next year. We'll be watching, so you always know your next move.</p></div>
 </section>''')
 
-page('about', 'About | MAVROM', 'A future that still values you. Why MAVROM exists, and what you can count on from us.',
- 'About page of a company that helps working people stay valuable as AI changes jobs. Explains why it exists and what it promises. Black, white and electric blue, large plain type. Company story, mission page.',
+page('about', 'About | MAVROM', 'A future that still values you. Our mission, our vision, what we do, and how to get started.',
+ 'About page of a company that helps working people stay valuable as AI changes jobs. Mission, vision, what it does, and how to start. Black, white and electric blue, large plain type.',
 f'''<section class="band mission">
 <h2 class="kicker">Our mission</h2>
 <h1>MAVROM exists to preserve and expand humanity's ability to create value, pursue opportunity, and determine its own future in a world increasingly shaped by technology.</h1>
@@ -160,25 +167,21 @@ f'''<section class="band mission">
 </section>
 {WEDGE}
 <section class="band light believe">
-<h2>What we believe</h2>
-<div><p>The advancement of technology should never come at the expense of human agency, dignity, or opportunity.</p>
-<p>We believe the true measure of progress is not simply what technology becomes capable of doing, but what humanity becomes capable of achieving because of it.</p></div>
+<h2>Our vision</h2>
+<div><p>We work to build a world where technological advancement expands, rather than diminishes, humanity's ability to create value, provide for their families, and live a purposeful life.</p>
+<p>The advancement of technology should never come at the expense of human agency, dignity, or opportunity. We believe the true measure of progress is not simply what technology becomes capable of doing, but what humanity becomes capable of achieving because of it.</p></div>
 </section>
-<section class="band story">
-<p class="big">The real worry isn't the job. It's whether you can still provide.</p>
-<div><p>Every week there's another story about AI and jobs, and almost none of them say what it means for yours. So you lie awake doing the math: the mortgage, the kids, retirement, how long you'd last if the work dried up.</p>
-<p>AI isn't going back in the box. Fighting it won't work, and ignoring it is how people fall behind, passed by the coworker who learned it first or the competitor who moved faster.</p>
-<p>The safest place to be is out in front. We cut through the noise and teach you to use AI in the job you already have, so you're the one leading the change at work, not the one it leaves behind.</p></div>
-</section>
-<section class="band light how">
-<h2>What you can count on</h2>
+<section class="band how do">
+<div><h2>What we do</h2>
+<p class="lead">We teach working people to use AI in the job they already have.</p></div>
 <dl>
-<div><dt>The truth</dt><dd>If part of your job is in trouble, we'll tell you while there's time to act.</dd></div>
-<div><dt>A next step</dt><dd>We won't hand you bad news without something you can do about it.</dd></div>
-<div><dt>Respect for what you know</dt><dd>Your experience is the advantage. We build on it.</dd></div>
-<div><dt>The long view</dt><dd>This won't settle down in a year. We'll still be working on it with you.</dd></div>
+<div><dt>We start with your real week</dt><dd>We go through the work you actually do and sort it: what AI can take off your plate, and what only you can do or would rather keep.</dd></div>
+<div><dt>We build it with you</dt><dd>Step by step, on your own tasks. No tech background needed.</dd></div>
+<div><dt>You keep what we make</dt><dd>Every prompt and template we build together is yours, along with a simple way to check what AI hands you.</dd></div>
+<div><dt>We tell you the truth</dt><dd>If part of your job is exposed, you'll hear it from us while there's time to act, with a next step attached.</dd></div>
+<div><dt>We stay with you</dt><dd>The tools will keep changing. We keep watching them, so you always know your next move.</dd></div>
 </dl>
-</section>''')
+</section>''', band=ABOUT_START)
 page('start', 'Building a future that values you', "Worried AI is coming for your job? Learn to hand AI the routine parts of the job you already have, and keep the work only you can do.",
  'Landing page for a done-with-you program that helps working people add AI to the job they already have.',
  start.MAIN.replace('{WEDGE}', WEDGE).replace('{VSL}', vsl(VSL_URL)), band=start.BAND, cta=('#join', 'Get started'), noindex=True)
