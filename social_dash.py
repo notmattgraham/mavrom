@@ -46,7 +46,7 @@ also = ''.join(f'<li>{a}</li>' for a in ALSO)
 MAIN = f'''<section class="band sd-hero">
 <div class="sd-intro">
 <p class="sd-pill">Early access</p>
-<div class="sd-lock"><img src="{IMG}sd-wordmark.webp" width="720" height="205" alt="Social Dash"><span>by Mavrom</span></div>
+<div class="sd-lock"><img src="{IMG}sd-wordmark.webp" width="720" height="205" alt="Social Dash"><span class="sd-byline">by <img class="sd-mark" src="assets/mavrom-logo-white.webp" width="480" height="76" alt="Mavrom"></span></div>
 <h1>Client videos, edited and approved under your name.</h1>
 <p>A white-label video editing hub for agencies. Clients send raw videos to your own branded portal, an AI editor cuts them, and your team and your client approve.</p>
 <div class="sd-go"><a class="btn" href="#access" data-book="social-dash-hero">{CTA}</a><a class="sd-more" href="#how">See how it works</a></div>
@@ -103,5 +103,5 @@ BAND = f'''<section class="band sd-cta" id="access">
 <h2>Want it for your agency?</h2>
 <p>Social Dash isn't open to the public yet. Tell us about your agency and we'll walk you through it.</p></div>
 <div><a class="btn" href="#access" data-book="social-dash">{CTA}</a></div>
-<p class="sd-by">Social Dash is powered by Mavrom.</p>
+<p class="sd-by">Powered by <img class="sd-mark" src="assets/mavrom-logo-navy.webp" width="480" height="76" alt="Mavrom"></p>
 </section>'''
