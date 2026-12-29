@@ -2,8 +2,8 @@
   // Where bookings go: the Google Apps Script web app URL that logs each one to the MAVROM bookings sheet.
   const BOOKING_ENDPOINT = "https://script.google.com/macros/s/AKfycbwD8_gfexvZC7vLkhpvwj-BJZXrZMzkj0n5sCC_KURjeUtat8iZ6TsbC5Nn0JW9ag6x/exec";
   // Scheduling page (Calendly or similar) for people who finished the risk assessment.
-  // Empty: the results button sends a call request with the details they already gave.
-  const BOOKING_PAGE = "";
+  // Their name and email are filled in for them there. Empty: the results button sends a call request instead.
+  const BOOKING_PAGE = "https://calendly.com/notmattgraham/mavrom";
 
   const dialog = document.getElementById("book-dialog");
   const form = document.getElementById("book-form");
@@ -366,7 +366,7 @@
         <ul class="qz-moves">${r.moves.map((m) => `<li>${escape(m)}</li>`).join("")}</ul>
         <p class="qz-sub">${r.ready}</p>
         <div class="qz-row">${BOOKING_PAGE
-          ? `<a class="btn" href="${BOOKING_PAGE}" target="_blank" rel="noopener">Book a free discovery call</a>`
+          ? `<a class="btn" href="${escape(BOOKING_PAGE + "?" + new URLSearchParams({ name: lead?.name || "", email: lead?.email || "" }))}" target="_blank" rel="noopener">Book a free discovery call</a>`
           : `<button class="btn" type="button" data-qz-book>Book a free discovery call</button>`}<button class="qz-back" type="button" data-qz-again>Take it again</button></div>
         <p class="qz-status" role="status"></p>`, null);
       // No scheduling page yet: one click asks for a call, using the details they already gave
