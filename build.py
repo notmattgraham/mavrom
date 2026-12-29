@@ -63,7 +63,7 @@ def page(name, title, desc, search, main, band=None, cta=None, noindex=False):
 <a class="skip" href="#main">Skip to content</a>
 <header class="band top">
 <a class="logo" href="/"><img src="assets/mavrom-logo.png" width="912" height="209" alt="MAVROM home"></a>
-<nav aria-label="Main"><a href="/quiz"{cur("quiz")}>AI risk<span class="wide"> assessment</span></a><a href="/about"{cur("about")}>About</a>{header_btn}</nav>
+<nav aria-label="Main"><a class="n-about" href="/about"{cur("about")}>About</a><span class="n-right"><a href="/quiz"{cur("quiz")}><span class="wide">Risk assessment</span><span class="narrow">Quiz</span></a>{header_btn}</span></nav>
 </header>
 <main id="main">
 {main}
