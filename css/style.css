@@ -29,11 +29,8 @@ img{max-width:100%;height:auto;display:block}
 main>.wedge{width:calc(100% - max(20px,(100% - 1240px)/2,4vw));margin-left:max(20px,calc((100% - 1240px)/2),4vw);height:clamp(18px,2.8vw,40px)}
 
 .payoff{margin:-12px 0 24px;color:var(--steel);font-size:18px;max-width:60ch}.story .btn{margin-top:28px}
-.what{padding-block:clamp(40px,5vw,64px) 0}.what h2{max-width:20ch}
-.what ol{list-style:none;padding:0;margin-top:36px;display:grid;grid-template-columns:repeat(3,1fr);gap:0 40px;counter-reset:w}
-.what li{counter-increment:w;border-top:1px solid var(--line);padding-top:20px}
-.what li::before{content:"0" counter(w);display:block;color:var(--blue);font-weight:700;font-size:16px;margin-bottom:14px}
-.what h3{font-size:22px;line-height:1.25;letter-spacing:-.01em}.what p{margin-top:8px;color:var(--steel);font-size:18px;max-width:36ch}
+.what{display:grid;grid-template-columns:1fr 1.2fr;gap:24px 64px}.what h2{max-width:14em}
+.what p{font-size:18px;color:#29323a;max-width:52ch}.what p+p{margin-top:16px}
 .day{padding-top:clamp(40px,5vw,64px)}.day>p:not(.fine){margin-top:12px;color:var(--steel);font-size:18px;max-width:56ch}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 #day-form{margin-top:28px;gap:0}#day-text{font-size:clamp(20px,2.4vw,28px);line-height:1.35;padding:24px;margin:0}#day-form .btn{margin:0;min-height:60px;padding-inline:32px;font-size:18px}
@@ -86,7 +83,7 @@ pre{font:inherit;font-size:16px;white-space:pre-wrap;overflow-wrap:anywhere;marg
 .foot nav{display:flex;gap:28px}.foot nav a{text-decoration:none;color:var(--steel);padding:12px 0}.foot nav a:hover{color:#fff}.foot p{margin-left:auto;font-size:14px;color:var(--steel)}.foot .tag{margin:0;font-size:18px;font-weight:700;color:#fff}.foot nav{margin-left:auto}.foot nav+p{margin-left:0}
 
 @media(max-width:960px){.desk{grid-template-columns:1fr 1.4fr}.checks{grid-column:1/-1;border:1px solid var(--line);border-top:0}.more2{grid-template-columns:1fr}.keep{border-left:1px solid var(--line)}}
-@media(max-width:760px){.hero,.lede,.how,.signup,.story,.what ol{grid-template-columns:1fr}.what li+li{margin-top:28px}}
+@media(max-width:760px){.hero,.lede,.how,.signup,.story,.what{grid-template-columns:1fr}}
 @media(max-width:600px){.desk{grid-template-columns:1fr}.desk>section,.brief,.keep{padding:22px 20px}.how dl>div,.day dl>div{grid-template-columns:1fr}
 .top{gap:12px}.top nav{gap:18px}.top .btn{display:none}.logo img,.foot img{width:184px}.logo,.foot img{margin-left:-8px}.jump{gap:0 22px}.foot nav{margin-left:0}.foot .tag{width:100%}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}

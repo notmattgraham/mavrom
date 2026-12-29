@@ -90,13 +90,10 @@ f'''<section class="band hero">
 <a class="btn" href="#day">Find your starting point</a></div>
 </section>
 {WEDGE}
-<section class="band what">
+<section class="band light what">
 <h2>AI that works for you, not instead of you.</h2>
-<ol>
-<li><h3>Start with your real job</h3><p>Tell us what fills your week. We find the parts AI can do and the parts only you can.</p></li>
-<li><h3>Hand off the busywork</h3><p>We show you how to set AI up for the drafts, notes, schedules and follow-ups. You get hours back every week.</p></li>
-<li><h3>Become the one they rely on</h3><p>You get more done, the work gets better, and your team starts asking how you do it. Nobody swaps that person for software.</p></li>
-</ol>
+<div><p>We look at the job you already have and show you how to hand the routine parts to AI: the drafts, notes, schedules and follow-ups that eat your week.</p>
+<p>You get hours back and do better work with them. Soon your team is asking how you do it. Nobody swaps that person for software.</p></div>
 </section>
 <section class="band day" id="day">
 <h2>What does your day look like?</h2>
