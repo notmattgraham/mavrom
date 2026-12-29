@@ -143,4 +143,11 @@ pre{font:inherit;font-size:16px;white-space:pre-wrap;overflow-wrap:anywhere;marg
 @media(max-width:760px){.believe,.hero,.lede,.how,.book,.story,.what{grid-template-columns:1fr}}
 @media(max-width:600px){.desk{grid-template-columns:1fr}.desk>section,.brief,.keep{padding:22px 20px}.how dl>div,.day dl>div{grid-template-columns:1fr}
 .top{gap:12px}.top nav{gap:18px}.top .btn{display:none}.logo img,.foot img{width:184px}.logo,.foot img{margin-left:-8px}.jump{gap:0 22px}.foot nav{margin-left:0}.foot .tag{width:100%}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+/* Top section: moving field behind the content, blue swipe drawn in on load */
+[data-field]{position:relative;overflow:hidden;isolation:isolate;background:radial-gradient(ellipse 60% 85% at 88% 0%,rgba(0,175,244,.17),transparent 70%),radial-gradient(ellipse 45% 60% at 0% 100%,rgba(0,175,244,.07),transparent 70%),#000}
+.field{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+[data-field]>:not(.field){animation:rise .8s cubic-bezier(.2,.7,.2,1) both}[data-field]>:nth-child(n+3){animation-delay:.12s}[data-field]>:nth-child(n+4){animation-delay:.22s}
+main>.wedge{animation:swipe 1s cubic-bezier(.65,0,.15,1) .3s both}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+@keyframes swipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}[data-field]>*,main>.wedge{animation:none}}

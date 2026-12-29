@@ -75,4 +75,81 @@
       button.disabled = false;
     }
   });
+
+  // The top section of each page: a slow field of points that link up when they drift close,
+  // and reach toward the pointer. Still (one frame) for people who ask for reduced motion.
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  for (const band of document.querySelectorAll("[data-field]")) {
+    const canvas = document.createElement("canvas");
+    canvas.className = "field";
+    canvas.setAttribute("aria-hidden", "true");
+    band.append(canvas);
+    const ctx = canvas.getContext("2d");
+    if (!ctx) continue;
+    let w = 0, h = 0, dots = [], pointer = null, running = false, visible = true;
+    const LINK = 130;
+
+    function size() {
+      const r = band.getBoundingClientRect(), dpr = Math.min(devicePixelRatio || 1, 2);
+      w = r.width; h = r.height;
+      canvas.width = w * dpr; canvas.height = h * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const n = Math.min(140, Math.round((w * h) / 7000));
+      dots = Array.from({ length: n }, () => ({
+        x: Math.random() * w, y: Math.random() * h,
+        vx: (Math.random() - 0.5) * 0.25, vy: (Math.random() - 0.5) * 0.25,
+        r: Math.random() * 1.4 + 0.4, a: Math.random() * 0.5 + 0.3,
+      }));
+    }
+
+    function draw() {
+      ctx.clearRect(0, 0, w, h);
+      for (const d of dots) {
+        d.x += d.vx; d.y += d.vy;
+        if (d.x < 0 || d.x > w) d.vx *= -1;
+        if (d.y < 0 || d.y > h) d.vy *= -1;
+      }
+      ctx.lineWidth = 1;
+      for (let i = 0; i < dots.length; i++) {
+        const a = dots[i];
+        for (let j = i + 1; j < dots.length; j++) {
+          const b = dots[j], dx = a.x - b.x, dy = a.y - b.y, d2 = dx * dx + dy * dy;
+          if (d2 < LINK * LINK) {
+            ctx.strokeStyle = `rgba(0,175,244,${0.22 * (1 - Math.sqrt(d2) / LINK)})`;
+            ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+          }
+        }
+        if (pointer) {
+          const dx = a.x - pointer.x, dy = a.y - pointer.y, d = Math.hypot(dx, dy);
+          if (d < LINK * 1.4) {
+            ctx.strokeStyle = `rgba(0,175,244,${0.45 * (1 - d / (LINK * 1.4))})`;
+            ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(pointer.x, pointer.y); ctx.stroke();
+          }
+        }
+        ctx.fillStyle = `rgba(220,240,255,${a.a})`;
+        ctx.beginPath(); ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2); ctx.fill();
+      }
+    }
+
+    function loop() {
+      if (!running) return;
+      draw();
+      requestAnimationFrame(loop);
+    }
+    function update() {
+      const go = !still && visible && !document.hidden;
+      if (go && !running) { running = true; requestAnimationFrame(loop); }
+      if (!go) running = false;
+    }
+
+    size(); draw(); update();
+    new ResizeObserver(() => { size(); draw(); }).observe(band);
+    new IntersectionObserver(([e]) => { visible = e.isIntersecting; update(); }).observe(band);
+    document.addEventListener("visibilitychange", update);
+    band.addEventListener("pointermove", (e) => {
+      const r = band.getBoundingClientRect();
+      pointer = { x: e.clientX - r.left, y: e.clientY - r.top };
+    });
+    band.addEventListener("pointerleave", () => (pointer = null));
+  }
 }

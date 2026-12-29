@@ -118,7 +118,7 @@ days = ''.join(f'<div><dt>"{a}"</dt><dd>{b}</dd></div>' for a, b in DAYS)
 
 page('index', 'MAVROM', "A future that still values you. We teach you to use AI in the job you have, so you stay the one your company can't do without.",
  'Home page of a company that helps working people stay valuable as AI changes jobs. Visitors describe their own work in a sentence or two, and see examples of first steps for very different jobs. Black, white and electric blue. Landing page, marketing website.',
-f'''<section class="band hero">
+f'''<section class="band hero" data-field>
 <h1>A future that still values you.</h1>
 <div><p>We work to build a world where technological advancement expands, rather than diminishes, humanity's ability to create value, provide for their families, and live a purposeful life.</p>
 <a class="btn" href="#book" data-book="hero">Find your starting point</a></div>
@@ -160,7 +160,7 @@ f'''<section class="band hero">
 
 page('about', 'About | MAVROM', 'A future that still values you. Our mission, our vision, what we do, and how to get started.',
  'About page of a company that helps working people stay valuable as AI changes jobs. Mission, vision, what it does, and how to start. Black, white and electric blue, large plain type.',
-f'''<section class="band mission">
+f'''<section class="band mission" data-field>
 <h2 class="kicker">Our mission</h2>
 <h1>MAVROM exists to preserve and expand humanity's ability to create value, pursue opportunity, and determine its own future in a world increasingly shaped by technology.</h1>
 <p>Our mission is to ensure that technological progress strengthens, rather than diminishes, the ability of human beings to earn a living, provide for their families, and build meaningful lives.</p>
