@@ -150,13 +150,13 @@ f'''<section class="band lede">
 <div><p>You spent years getting good at something. A new piece of software shouldn't be able to take that from you overnight.</p></div>
 </section>
 {WEDGE}
-<section class="band story">
+<section class="band light story">
 <p class="big">A paycheck holds up a lot more than a career.</p>
 <div><p>It's the house, the kids' shoes, the parent who needs help, the trip you keep putting off. When people ask what AI will do to their job, that's what they're really asking about.</p>
 <p>The answers they get are mostly bad. One side says everything will be fine. The other says it's already over. Neither one helps you decide what to do on Monday.</p>
 <p>We started MAVROM to give people a straight answer and a way forward. Some work is going away. Plenty of people will do well anyway, and we intend for you to be one of them.</p></div>
 </section>
-<section class="band light how">
+<section class="band how">
 <h2>What you can count on</h2>
 <dl>
 <div><dt>The truth</dt><dd>If part of your job is in trouble, we'll tell you while there's time to act.</dd></div>
