@@ -41,6 +41,9 @@ def curly(doc):
 def ver(path):
     return hashlib.sha1((pathlib.Path(__file__).parent / path).read_bytes()).hexdigest()[:10]
 
+# /quiz?start=1 opens straight on question 1: hide the start screen before the first paint
+QUIZ_GO = '<script>if(/[?&]start=1/.test(location.search))document.documentElement.classList.add(/qz-go/.source)</script>'
+
 def page(name, title, desc, search, main, band=None, cta=None, noindex=False):
     cur = lambda n: ' aria-current="page"' if n == name else ''
     robots = '<meta name="robots" content="noindex">\n' if noindex else ''
@@ -53,6 +56,7 @@ def page(name, title, desc, search, main, band=None, cta=None, noindex=False):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="{desc}">
 {robots}<meta name="theme-color" content="#000000">
+{QUIZ_GO if name == "quiz" else ""}
 <meta property="og:title" content="{title}">
 <meta name="twitter:title" content="{title}">
 <meta property="og:description" content="{desc}">
@@ -145,7 +149,7 @@ INVITE = f'''<dialog id="quiz-invite" aria-labelledby="qi-title">
 <button class="x" type="button" data-close aria-label="Close">{CLOSE}</button>
 <h2 id="qi-title">Is your job at risk?</h2>
 <p>Get your free AI risk assessment.</p>
-<div class="qi-row"><a class="btn" href="/quiz" data-qi-go>Take the assessment</a><button class="qz-back" type="button" data-close>Not now</button></div>
+<div class="qi-row"><a class="btn" href="/quiz?start=1&amp;from=invite" data-qz-link>Take the assessment</a><button class="qz-back" type="button" data-close>Not now</button></div>
 </dialog>'''
 
 page('index', 'Mavrom', "A future that still values you. Learn to use AI in the job you have.",
@@ -162,8 +166,10 @@ f'''<section class="band hero" data-field>
 <p>What took an afternoon takes twenty minutes. You spend the time you save on the work you enjoy.</p>
 <p>You do more and better work, and your team comes to you. Nobody replaces that person with software.</p></div>
 </section>
-<section class="band day" id="score" data-field>
-{quiz("h2", "quiz-home")}
+<section class="band score-band" id="score" data-field>
+<div><h2>Is your job at risk?</h2>
+<p>Get your free AI risk assessment.</p></div>
+<a class="btn" href="/quiz?start=1&amp;from=home" data-qz-link>Start the assessment</a>
 </section>
 <section class="band light how">
 <h2>What it's like to be ready</h2>

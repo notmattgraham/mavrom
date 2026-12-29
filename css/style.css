@@ -333,3 +333,11 @@ main>section.qz-live:first-child{justify-content:flex-start;padding-top:20px}
 .qz-live .qz-row{margin-top:16px}
 .qz-live .qz-lead{margin-top:6px}.qz-live .qz-lead label{margin-top:10px}
 .qz-live .qz-lead input{font-size:17px}}
+/* Home: a compact band that sends people to /quiz, straight onto question 1 */
+.score-band{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:20px 48px;padding-block:clamp(40px,4.5vw,64px)}
+.score-band h2{font-size:clamp(28px,3.4vw,40px);line-height:1.08;letter-spacing:-.02em}
+.score-band p{margin-top:8px;color:#fff;font-size:var(--copy)}
+.score-band .btn{flex:none}
+@media(max-width:760px){.score-band{flex-direction:column;align-items:flex-start}}
+.qz-go .qz:has([data-qz-start]) .qz-step{visibility:hidden}
+

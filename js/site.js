@@ -77,22 +77,15 @@
   if (invite?.showModal) {
     const seen = () => { try { return sessionStorage.getItem("mavrom-invite"); } catch { return "1"; } };
     const mark = () => { try { sessionStorage.setItem("mavrom-invite", "1"); } catch {} };
-    document.addEventListener("click", (e) => { if (e.target.closest("[data-qz-start]")) mark(); });
+    document.addEventListener("click", (e) => { if (e.target.closest("[data-qz-start], [data-qz-link]")) mark(); });
     setTimeout(() => {
       if (seen() || document.querySelector("dialog[open], .top.open")) return;
       mark();
       invite.showModal();
-      invite.querySelector("[data-qi-go]").focus();
+      invite.querySelector("[data-qz-link]").focus();
     }, 10000);
     invite.addEventListener("click", (e) => {
-      if (e.target === invite || e.target.closest("[data-close]")) return invite.close();
-      const quiz = document.querySelector("[data-quiz] [data-qz-start]");
-      if (e.target.closest("[data-qi-go]") && quiz) {
-        // Home page: start the assessment right here
-        e.preventDefault();
-        invite.close();
-        quiz.click();
-      }
+      if (e.target === invite || e.target.closest("[data-close]")) invite.close();
     });
   }
 
@@ -286,7 +279,10 @@
     root.style.scrollBehavior = was;
   };
   for (const quiz of document.querySelectorAll("[data-quiz]")) {
-    const source = quiz.dataset.quiz;
+    // /quiz?start=1 skips the start screen. "from" says which button sent them, for the sheet's "Started from".
+    const params = new URLSearchParams(location.search);
+    const direct = quiz.dataset.quiz === "quiz-page" && params.get("start") === "1";
+    const source = (direct && { home: "quiz-home", invite: "quiz-invite" }[params.get("from")]) || quiz.dataset.quiz;
     const tag = quiz.querySelector(".qz-q").tagName.toLowerCase();
     const answers = {};
     const section = quiz.closest("section") || quiz;
@@ -314,7 +310,7 @@
     quiz.addEventListener("focusin", soon);
     window.visualViewport?.addEventListener("resize", soon);
 
-    function show(html, step) {
+    function show(html, step, quiet) {
       const total = QUESTIONS.length + 1;
       const bar = step == null ? "" : `<div class="qz-bar" aria-hidden="true"><span style="width:${(step / total) * 100}%"></span></div>`;
       quiz.innerHTML = `${bar}<div class="qz-step">${html}</div>`;
@@ -325,11 +321,12 @@
       else if (top < 0 || top > innerHeight * 0.6) quiz.scrollIntoView({ block: "start", behavior: still ? "auto" : "smooth" });
       const head = quiz.querySelector(".qz-q");
       head.tabIndex = -1;
-      (quiz.querySelector("input:not([tabindex])") || head).focus({ preventScroll: true });
+      // Arriving straight on question 1, a phone keyboard shouldn't pop up before the first tap
+      ((quiet && phone.matches) ? head : quiz.querySelector("input:not([tabindex])") || head).focus({ preventScroll: true });
     }
     const back = (n) => `<button class="qz-back" type="button" data-back="${n}">Back</button>`;
 
-    function ask(n) {
+    function ask(n, quiet) {
       if (n >= QUESTIONS.length) return gate();
       const q = QUESTIONS[n];
       const count = `<p class="qz-count">Question ${n + 1} of ${QUESTIONS.length}</p>`;
@@ -339,7 +336,7 @@
         show(`${count}<${tag} class="qz-q">${q.text}</${tag}>${hint}
           <form class="qz-text"><label class="vh" for="qz-${source}-job">${q.text}</label>
           <input id="qz-${source}-job" maxlength="120" autocomplete="organization-title" enterkeyhint="next" value="${escape(answers.job || "")}">
-          <div class="qz-row"><button class="btn" type="submit">Next</button>${n ? back(n - 1) : ""}</div></form>`, n);
+          <div class="qz-row"><button class="btn" type="submit">Next</button>${n ? back(n - 1) : ""}</div></form>`, n, quiet);
         const form = quiz.querySelector("form");
         form.addEventListener("submit", (e) => {
           e.preventDefault();
@@ -480,5 +477,10 @@
       if (b) ask(+b.dataset.back);
       if (e.target.closest("[data-qz-start]")) ask(0);
     });
+    if (direct) {
+      ask(0, true);
+      history.replaceState(null, "", location.pathname);
+      document.documentElement.classList.remove("qz-go");
+    }
   }
 }
