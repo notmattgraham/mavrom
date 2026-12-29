@@ -77,7 +77,7 @@ pre{font:inherit;font-size:16px;white-space:pre-wrap;overflow-wrap:anywhere;marg
 .copy{min-height:44px;padding:0 18px;background:none;color:#fff;border:1px solid var(--steel);font:700 14px "Helvetica Neue",Helvetica,Arial,sans-serif;cursor:pointer}.copy:hover{background:#fff;color:#000}
 .keep p{margin-top:16px;font-size:20px;line-height:1.4;font-weight:700}
 
-.story{display:grid;grid-template-columns:1fr 1.2fr;gap:32px 64px}.story .big{font-size:clamp(28px,3.4vw,36px);line-height:1.12;font-weight:700;letter-spacing:-.02em;max-width:12em}
+.story{display:grid;grid-template-columns:1fr 1.2fr;gap:32px 64px}.story .big{font-size:clamp(28px,3.4vw,36px);line-height:1.12;font-weight:700;letter-spacing:-.02em;max-width:12em;text-wrap:balance}
 .story div p{font-size:18px;color:#dfe5ea;max-width:60ch}.story div p+p{margin-top:20px}
 .light.story div p{color:#29323a}
 .how:not(.light) dd{color:var(--steel)}.how:not(.light) dl>div,.how:not(.light) dl>div:last-child{border-color:var(--line)}
