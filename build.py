@@ -51,6 +51,7 @@ def page(name, title, desc, search, main, band=None, cta=None, noindex=False):
 <meta name="description" content="{desc}">
 {robots}<meta name="theme-color" content="#000000">
 <meta property="og:title" content="{title}">
+<meta name="twitter:title" content="{title}">
 <meta property="og:description" content="{desc}">
 <meta property="og:type" content="website">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
@@ -172,7 +173,7 @@ f'''<section class="band lede">
 <div><dt>The long view</dt><dd>This won't settle down in a year. We'll still be working on it with you.</dd></div>
 </dl>
 </section>''')
-page('start', 'Use AI in the job you have | MAVROM', "Worried AI is coming for your job? Learn to hand AI the routine parts of the job you already have, and keep the work only you can do.",
+page('start', 'Building a future that values you', "Worried AI is coming for your job? Learn to hand AI the routine parts of the job you already have, and keep the work only you can do.",
  'Landing page for a done-with-you program that helps working people add AI to the job they already have.',
  start.MAIN.replace('{WEDGE}', WEDGE).replace('{VSL}', vsl(VSL_URL)), band=start.BAND, cta=('#join', 'Get started'), noindex=True)
 print('built')
