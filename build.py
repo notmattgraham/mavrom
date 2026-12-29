@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""Builds index.html and about.html. Run: python3 build.py"""
+"""Builds index.html, about.html and start.html. Run: python3 build.py"""
 import re, html, pathlib
 from jobs import DAYS
+import start
 ROOT = pathlib.Path(__file__).parent
 esc = html.escape
 WEDGE = '<svg class="wedge" viewBox="0 0 657 22" preserveAspectRatio="none" aria-hidden="true"><path d="M0 22 23 0H657z"/></svg>'
@@ -14,8 +15,9 @@ def curly(doc):
         return t.replace('"', '\u201d')
     return ''.join(p if p.startswith('<') else text(p) for p in re.split(r'(<[^>]+>)', doc))
 
-def page(name, title, desc, search, main):
+def page(name, title, desc, search, main, band=None, cta=('#signup', 'Get started'), noindex=False):
     cur = lambda n: ' aria-current="page"' if n == name else ''
+    robots = '<meta name="robots" content="noindex">\n' if noindex else ''
     out = f'''<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -23,7 +25,7 @@ def page(name, title, desc, search, main):
 <title>{title}</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="{desc}">
-<meta name="theme-color" content="#000000">
+{robots}<meta name="theme-color" content="#000000">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
 <meta property="og:type" content="website">
@@ -34,11 +36,11 @@ def page(name, title, desc, search, main):
 <a class="skip" href="#main">Skip to content</a>
 <header class="band top">
 <a class="logo" href="/"><img src="assets/mavrom-logo.png" width="912" height="209" alt="MAVROM home"></a>
-<nav aria-label="Main"><a href="/about"{cur("about")}>About</a><a class="btn" href="#signup">Get started</a></nav>
+<nav aria-label="Main"><a href="/about"{cur("about")}>About</a><a class="btn" href="{cta[0]}">{cta[1]}</a></nav>
 </header>
 <main id="main">
 {main}
-{SIGNUP}
+{SIGNUP if band is None else band}
 </main>
 <footer class="band foot">
 <img src="assets/mavrom-logo.png" width="912" height="209" alt="MAVROM">
@@ -129,4 +131,7 @@ f'''<section class="band lede">
 <div><dt>The long view</dt><dd>This won't settle down in a year. We'll still be working on it with you.</dd></div>
 </dl>
 </section>''')
+page('start', 'Use AI in the job you have | MAVROM', "Worried AI is coming for your job? Learn to hand AI the routine parts of the job you already have, and keep the work only you can do.",
+ 'Landing page for a done-with-you program that helps working people add AI to the job they already have.',
+ start.MAIN.replace('{WEDGE}', WEDGE), band=start.BAND, cta=('#join', 'Get started'), noindex=True)
 print('built')
