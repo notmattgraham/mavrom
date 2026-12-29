@@ -87,14 +87,14 @@ CLOSE = '<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><pat
 
 BOOK = '''<section class="band book" id="book">
 <div><h2>Book your free discovery call</h2>
-<p>A short call about the work you do now. You'll come away knowing where to start.</p></div>
+<p>A short call about your work. You'll leave knowing where to start.</p></div>
 <div><a class="btn dark" href="#book" data-book="footer-cta">Book your free discovery call</a></div>
 </section>'''
 
 ABOUT_START = '''<section class="band book" id="book">
 <div><h2>How to get started</h2>
-<p>It starts with a free discovery call. Tell us about the work you do now and where your week goes.</p>
-<p>You'll leave knowing which parts of your job to hand to AI first, and what to build your name on.</p></div>
+<p>It starts with a free discovery call about your work and your week.</p>
+<p>You'll leave knowing what to hand to AI first, and what to build your name on.</p></div>
 <div><a class="btn dark" href="#book" data-book="about-start">Book your free discovery call</a></div>
 </section>'''
 
@@ -102,7 +102,7 @@ DIALOG = f'''<dialog id="book-dialog" aria-labelledby="bk-title">
 <button class="x" type="button" data-close aria-label="Close">{CLOSE}</button>
 <div id="bk-body">
 <h2 id="bk-title">Book your free discovery call</h2>
-<p>Leave your details and we'll be in touch to set a time.</p>
+<p>Leave your details. We'll reach out to set a time.</p>
 <form id="book-form" novalidate>
 <label for="bk-msg">About your work <span>(optional)</span></label><textarea id="bk-msg" name="message" rows="3" maxlength="1000"></textarea>
 <label for="bk-name">Name</label><input id="bk-name" name="name" autocomplete="name" maxlength="120" required>
@@ -114,12 +114,12 @@ DIALOG = f'''<dialog id="book-dialog" aria-labelledby="bk-title">
 <p id="bk-status" role="status"></p>
 </form>
 </div>
-<div id="bk-done" hidden><h2 tabindex="-1">Thanks, <span id="bk-who"></span>.</h2><p>We'll be in touch soon to set a time.</p><button class="btn" type="button" data-close>Close</button></div>
+<div id="bk-done" hidden><h2 tabindex="-1">Thanks, <span id="bk-who"></span>.</h2><p>We'll reach out soon to set a time.</p><button class="btn" type="button" data-close>Close</button></div>
 </dialog>'''
 
 days = ''.join(f'<div><dt>"{a}"</dt><dd>{b}</dd></div>' for a, b in DAYS)
 
-page('index', 'MAVROM', "A future that still values you. We teach you to use AI in the job you have, so you stay the one your company can't do without.",
+page('index', 'MAVROM', "A future that still values you. Learn to use AI in the job you have.",
  'Home page of a company that helps working people stay valuable as AI changes jobs. Visitors describe their own work in a sentence or two, and see examples of first steps for very different jobs. Black, white and electric blue. Landing page, marketing website.',
 f'''<section class="band hero" data-field>
 <h1>A future that still values you.</h1>
@@ -129,36 +129,36 @@ f'''<section class="band hero" data-field>
 {WEDGE}
 <section class="band light what">
 <h2>Learn how to make AI work for you, not instead of you.</h2>
-<div><p>We look at what fills your week and teach you to hand the routine parts to AI: the drafts, notes, schedules and follow-ups.</p>
-<p>What took an afternoon takes twenty minutes. The time you win back goes to the parts of the job you actually enjoy.</p>
-<p>You get more done, your work gets better, and your team starts coming to you. Nobody swaps that person for software.</p></div>
+<div><p>We look at your week and teach you to hand AI the routine work: drafts, notes, schedules, follow-ups.</p>
+<p>What took an afternoon takes twenty minutes. You spend the time you save on the work you enjoy.</p>
+<p>You do more and better work, and your team comes to you. Nobody replaces that person with software.</p></div>
 </section>
 <section class="band day" id="day">
 <h2>What does your day look like?</h2>
-<p>Say it the way you'd tell a friend. We'll show you what you can hand to AI, and what to build your name on.</p>
+<p>Tell us like you'd tell a friend. We'll show you what to hand to AI, and what to build your name on.</p>
 <form id="day-form">
 <label class="vh" for="day-text">Describe your day at work</label>
-<textarea id="day-text" rows="3" maxlength="600" placeholder="I run the front desk at a dental office. Half my morning goes to insurance calls."></textarea>
+<textarea id="day-text" rows="3" maxlength="600" placeholder="I run a dental front desk. Insurance calls eat half my morning."></textarea>
 <button class="btn" type="submit">Find my starting point</button>
 </form>
 <h3>Where we'd start if you said</h3>
 <dl>{days}</dl>
-<p class="fine">Examples of our thinking, not customer stories.</p>
+<p class="fine">Examples, not customer stories.</p>
 </section>
 <section class="band light how">
 <h2>What it's like to be ready</h2>
 <dl>
-<div><dt>The next release is good news</dt><dd>Another AI announcement lands. Instead of a knot in your stomach, you're asking what it lets you take on next.</dd></div>
-<div><dt>You're the one they ask</dt><dd>When your company works out what to do about AI, you're helping decide.</dd></div>
-<div><dt>You have options</dt><dd>If things change where you are, what you can do is wanted somewhere else.</dd></div>
-<div><dt>You can make plans</dt><dd>The house, the kids, the next ten years. You can think about them again.</dd></div>
+<div><dt>The next release is good news</dt><dd>A new AI announcement lands. Instead of dread, you ask what it lets you do next.</dd></div>
+<div><dt>You're the one they ask</dt><dd>When your company decides what to do about AI, you help decide.</dd></div>
+<div><dt>You have options</dt><dd>If things change where you are, your skills are wanted elsewhere.</dd></div>
+<div><dt>You can make plans</dt><dd>The house, the kids, the next ten years. You can plan again.</dd></div>
 </dl>
 </section>
 <section class="band story">
-<p class="big">Nobody can promise you a job for life. You can still be very hard to lose.</p>
-<div><p>Companies tend to cut tasks first. Then they look at who's left doing only those tasks. The people they fight to keep are the ones who bring judgment, get more done with the new tools, and are trusted by everyone around them.</p>
-<p>That's a position you can put yourself in, and you don't have to start over to get there. You need to know which parts of your job are exposed, move your time to the parts that aren't, and keep doing it as things change.</p>
-<p>That last part is why we're here. The tools will be different next year. We'll be watching, so you always know your next move.</p></div>
+<p class="big">No one can promise a job for life. You can still be hard to lose.</p>
+<div><p>Companies cut tasks first, then look at who only does those tasks. They fight to keep people with judgment, who get more done with new tools and whom everyone trusts.</p>
+<p>You can become that person without starting over. Know which parts of your job are exposed, move your time to the parts that aren't, and keep doing it as things change.</p>
+<p>That last part is why we're here. The tools will change next year. We'll be watching, so you always know your next move.</p></div>
 </section>''')
 
 page('about', 'About | MAVROM', 'A future that still values you. Our mission, our vision, what we do, and how to get started.',
@@ -176,13 +176,13 @@ f'''<section class="band mission" data-field>
 </section>
 <section class="band how do">
 <div><h2>What we do</h2>
-<p class="lead">We teach working people to use AI in the job they already have.</p></div>
+<p class="lead">We teach working people to use AI in the job they have.</p></div>
 <dl>
-<div><dt>We start with your real week</dt><dd>We go through the work you actually do and sort it: what AI can take off your plate, and what only you can do or would rather keep.</dd></div>
+<div><dt>We start with your week</dt><dd>We sort your work: what AI can take off your plate, and what only you can do or want to keep.</dd></div>
 <div><dt>We build it with you</dt><dd>Step by step, on your own tasks. No tech background needed.</dd></div>
-<div><dt>You keep what we make</dt><dd>Every prompt and template we build together is yours, along with a simple way to check what AI hands you.</dd></div>
-<div><dt>We tell you the truth</dt><dd>If part of your job is exposed, you'll hear it from us while there's time to act, with a next step attached.</dd></div>
-<div><dt>We stay with you</dt><dd>The tools will keep changing. We keep watching them, so you always know your next move.</dd></div>
+<div><dt>You keep what we make</dt><dd>Every prompt and template we build is yours, plus a simple way to check AI's work.</dd></div>
+<div><dt>We tell you the truth</dt><dd>If part of your job is exposed, we tell you while there's time to act, with a next step.</dd></div>
+<div><dt>We stay with you</dt><dd>The tools keep changing. We keep watching, so you always know your next move.</dd></div>
 </dl>
 </section>''', band=ABOUT_START)
 page('start', 'Building a future that values you', "Worried AI is coming for your job? Learn to hand AI the routine parts of the job you already have, and keep the work only you can do.",
