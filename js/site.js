@@ -328,7 +328,7 @@
           const a = res && res.assessment;
           if (a && a.headline) {
             const [, band] = BANDS.find(([min]) => a.score >= min);
-            Object.assign(r, { score: a.score, band, text: a.headline, hours: a.hours, moves: a.moves, exposed: a.exposed, needsYou: a.needsYou, personal: true });
+            Object.assign(r, { score: a.score, band, text: a.headline, hours: a.hours, moves: a.moves, exposed: a.exposed, needsYou: a.needsYou });
           }
         } catch {
           // network trouble or too slow: show the standard result
@@ -368,8 +368,7 @@
         <div class="qz-row">${BOOKING_PAGE
           ? `<a class="btn" href="${BOOKING_PAGE}" target="_blank" rel="noopener">Book a free discovery call</a>`
           : `<button class="btn" type="button" data-qz-book>Book a free discovery call</button>`}<button class="qz-back" type="button" data-qz-again>Take it again</button></div>
-        <p class="qz-status" role="status"></p>
-        <p class="qz-fine">${r.personal ? "Written for you from your answers, with help from AI. " : ""}An estimate, not a prediction.</p>`, null);
+        <p class="qz-status" role="status"></p>`, null);
       // No scheduling page yet: one click asks for a call, using the details they already gave
       quiz.querySelector("[data-qz-book]")?.addEventListener("click", async (e) => {
         const button = e.currentTarget, note = quiz.querySelector(".qz-status");
