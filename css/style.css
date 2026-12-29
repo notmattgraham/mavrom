@@ -212,6 +212,8 @@ main>.wedge{animation:swipe 1s cubic-bezier(.65,0,.15,1) .3s both}
 .top .n-left{grid-column:1;grid-row:1;justify-self:start;display:flex;align-items:center;gap:32px}
 .top .n-right{grid-column:3;grid-row:1;justify-self:end;display:flex;align-items:center;gap:32px}
 .top .narrow{display:none}
+/* Desktop: both link groups sit close to the logo, at the same gap */
+@media(min-width:1024px){.top .n-left{justify-self:end;margin-right:48px}.top .n-right{justify-self:start;margin-left:48px}}
 .menu-btn{display:none}
 /* Phones and tablets: logo left, hamburger right; the menu is a sidebar that slides in from the right */
 @media(max-width:1023px){
