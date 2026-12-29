@@ -4,6 +4,7 @@ Matt's own white-labeled instance (The Matt Graham Podcast), with the iOS status
 
 IMG = 'assets/social-dash/'
 CTA = 'Request early access'
+TAGLINE = 'A fully automated content agency in your pocket.'
 
 
 def browser(name, alt, sizes, lazy=True):
@@ -22,8 +23,8 @@ def phone(name, alt, lazy=True):
 
 # Two views of one page: ?for=creator (the default) and ?for=agency. Elements marked data-for show in one
 # view only (css: html[data-sd-for]); js/site.js swaps them with a short fade and keeps the URL in step.
-# Only real screens appear. Where a real screenshot doesn't exist yet (the in-app record screen, client
-# uploads of photos), the page says it in words and shows nothing.
+# Only real screens appear. Where a real screenshot doesn't exist yet (an in-app recorder isn't built;
+# uploads take video files only), the page says it in words and shows nothing.
 PICK = '''<div class="sd-pick" role="group" aria-label="Show Social Dash for">
 <a href="?for=creator" data-sd-pick="creator">I'm a content creator</a><a href="?for=agency" data-sd-pick="agency">I'm an agency owner</a>
 </div>'''
@@ -41,7 +42,7 @@ def feats(items, also):
 
 
 C_FLOW = [
-    ('Record', 'Record your videos right in the app.'),
+    ('Shoot', 'Film on your phone and send it straight in.'),
     ('Edit', 'Social Dash edits each one for you.'),
     ('Approve', 'Watch the cut. Approve it, or send it back with a note.'),
     ('Post', 'Approved videos post to each account at the times you set.'),
@@ -55,7 +56,7 @@ A_FLOW = [
     ('Post', 'Approved videos post to the client\'s accounts on schedule.'),
 ]
 C_FEAT = [
-    ('Record in the app', 'Record on your phone, right in Social Dash.'),
+    ('Straight from your phone', 'Upload from your camera roll, or film something new.'),
     ('Edited for you', 'Each video comes back edited, ready for you to review.'),
     ('Nothing posts without you', 'Approve, reject or revise each cut. Trim it or fix its captions first.'),
     ('Scheduling', 'Approved videos post to Instagram, TikTok, YouTube and Facebook on a schedule, including trial reels.'),
@@ -74,7 +75,7 @@ A_FEAT = [
 ]
 PLANS = [
     ('creator', 'Creator', '49', 'For one creator.',
-     ['Record in the app', 'Edited for you', 'You approve every post', 'Scheduling to every account', 'Analytics']),
+     ['Upload from your phone', 'Edited for you', 'You approve every post', 'Scheduling to every account', 'Analytics']),
     ('agency', 'Agency', '399', 'For an agency and its clients.',
      ['Your own white-labeled app', 'A portal for each client', 'Client chat and uploads', 'Team review and client approval',
       'Scheduling and analytics per client']),
@@ -89,14 +90,15 @@ MAIN = f'''<section class="band sd-hero">{EARLY}
 <div class="sd-intro">
 <p class="sd-pill">Early access</p>
 <div class="sd-lock"><img src="{IMG}sd-wordmark.webp" width="720" height="205" alt="Social Dash"><span class="sd-byline">by <img class="sd-mark" src="assets/mavrom-logo-white.webp" width="480" height="76" alt="Mavrom"></span></div>
+<h1>{TAGLINE}</h1>
 {PICK}
 <div class="sd-v" data-for="creator">
-<h1>Record it. Approve&nbsp;it. It&nbsp;posts.</h1>
-<p>Record videos right in the app. Social Dash edits them for you. Nothing posts until you approve it, then it goes out to every account on your schedule.</p>
+<h2>Shoot it. Approve&nbsp;it. It&nbsp;posts.</h2>
+<p>Send videos straight from your phone. Social Dash edits them for you. Nothing posts until you approve it, then it goes out to every account on your schedule.</p>
 <div class="sd-go"><a class="btn" href="#access" data-book="social-dash-hero-creator">{CTA}</a><a class="sd-more" href="#how">See how it works</a></div>
 </div>
 <div class="sd-v" data-for="agency">
-<h1>Client videos, edited and approved under your name.</h1>
+<h2>Client videos, edited and approved under your name.</h2>
 <p>Give each client their own branded portal. They send raw footage and chat with your team there. Your team and your client approve each video, and it posts on schedule.</p>
 <div class="sd-go"><a class="btn" href="#access" data-book="social-dash-hero-agency">{CTA}</a><a class="sd-more" href="#how-agency">See how it works</a></div>
 </div>
