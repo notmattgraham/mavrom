@@ -67,6 +67,34 @@
     matchMedia("(min-width: 1024px)").addEventListener("change", (e) => { if (e.matches) setMenu(false); });
   }
 
+  // /social-dash: "I'm a content creator" / "I'm an agency owner". Fades one view out and the other in,
+  // and puts ?for= in the address so each audience can be sent its own link.
+  const picks = document.querySelectorAll("[data-sd-pick]");
+  if (picks.length) {
+    const root = document.documentElement;
+    const now = () => (root.dataset.sdFor === "agency" ? "agency" : "creator");
+    const mark = () => picks.forEach((p) => p.setAttribute("aria-current", p.dataset.sdPick === now() ? "true" : "false"));
+    mark();
+    for (const p of picks) {
+      p.addEventListener("click", (e) => {
+        e.preventDefault();
+        const who = p.dataset.sdPick;
+        if (who === now()) return;
+        const url = new URL(location.href);
+        url.searchParams.set("for", who);
+        url.hash = "";
+        history.replaceState(null, "", url);
+        const swap = () => { root.dataset.sdFor = who; mark(); };
+        if (matchMedia("(prefers-reduced-motion: reduce)").matches) return swap();
+        root.classList.add("sd-fade");
+        setTimeout(() => {
+          swap();
+          requestAnimationFrame(() => requestAnimationFrame(() => root.classList.remove("sd-fade")));
+        }, 200);
+      });
+    }
+  }
+
   // Every "Book" / "Find your starting point" button opens the pop-up
   for (const b of document.querySelectorAll("[data-book]")) {
     b.addEventListener("click", (e) => {

@@ -222,7 +222,7 @@ f'''<section class="band qz-hero" data-field>
 page('start', 'Building a future that values you', "Worried AI is coming for your job? Learn to hand AI the routine parts of the job you already have, and keep the work only you can do.",
  'Landing page for a done-with-you program that helps working people add AI to the job they already have.',
  start.MAIN.replace('{WEDGE}', WEDGE).replace('{VSL}', vsl(VSL_URL)), band=start.BAND, cta=('#join', 'Get started'), noindex=True)
-page('social-dash', 'Social Dash by Mavrom', "Social Dash by Mavrom: a white-label video editing hub for agencies. Clients send raw videos to your branded portal, an AI editor cuts them, and your team and client approve. In early access.",
- 'Product page for Social Dash, a white-label video editing hub for agencies, built by Mavrom and in early access. Screens on a laptop and a phone, how a video moves from client to approval, and the features.',
+page('social-dash', 'Social Dash by Mavrom', "Social Dash by Mavrom, for creators and agencies. Record or send raw videos, get them edited, approve each one, and they post on schedule. White-labeled for agencies. In early access.",
+ 'Product page for Social Dash, a video editing and posting hub by Mavrom, in early access. A toggle switches between a view for content creators and a view for agency owners, each with its own screens, features and the matching plan in the pricing.',
  social_dash.MAIN, band=social_dash.BAND, book=(social_dash.CTA, 'social-dash'))
 print('built')

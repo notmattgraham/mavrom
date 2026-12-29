@@ -351,7 +351,7 @@ main>section.qz-live:first-child{justify-content:flex-start;padding-top:20px}
 .sd-lock>img{width:clamp(200px,22vw,260px)}
 .sd-lock .sd-byline{padding-bottom:6px;color:#fff;font-size:15px;font-weight:500;letter-spacing:.02em;white-space:nowrap}
 .sd-hero h1{font-size:clamp(32px,4.2vw,52px);max-width:14em}
-.sd-intro>p:not(.sd-pill){margin-top:18px;color:#fff;font-size:var(--copy);max-width:44ch}
+.sd-intro p:not(.sd-pill){margin-top:18px;color:#fff;font-size:var(--copy);max-width:44ch}
 .sd-go{display:flex;align-items:center;flex-wrap:wrap;gap:16px 28px;margin-top:28px}
 .sd-more{color:#fff;font-size:15px;padding:10px 0}
 .sd-hero .btn,.sd-screens .btn{background:var(--sd-blue);color:var(--sd-navy)}.sd-hero .btn:hover{background:#fff}
@@ -435,3 +435,41 @@ main>section.sd-hero:first-child{align-items:stretch}
 @media(max-width:600px){.foot nav{column-gap:20px}}
 /* "by" + Mavrom logo: the logo's letters sit on the text baseline, its swoosh hangs below like a descender */
 .sd-mark{display:inline-block;width:auto;height:1.25em;max-width:none;margin-left:.3em;vertical-align:-.43em}
+
+/* Creator / agency views: one page, two audiences. Default creator; ?for=agency sets html[data-sd-for=agency] */
+html:not([data-sd-for=agency]) [data-for=agency],html[data-sd-for=agency] [data-for=creator]{display:none!important}
+.sd-v{transition:opacity .2s ease}html.sd-fade .sd-v{opacity:0}
+.sd-pick{position:relative;isolation:isolate;display:inline-grid;grid-template-columns:1fr 1fr;margin-bottom:32px;padding:3px;border:1px solid rgba(255,255,255,.32);border-radius:99px}
+.sd-pick::before{content:"";position:absolute;z-index:-1;top:3px;bottom:3px;left:3px;width:calc(50% - 3px);border-radius:99px;background:var(--sd-blue);transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+html[data-sd-for=agency] .sd-pick::before{transform:translateX(100%)}
+.sd-pick a{padding:9px 18px;border-radius:99px;color:#fff;font-size:14px;font-weight:500;line-height:1.2;text-align:center;text-decoration:none;white-space:nowrap;transition:color .35s}
+html:not([data-sd-for=agency]) [data-sd-pick=creator],html[data-sd-for=agency] [data-sd-pick=agency]{color:var(--sd-navy)}
+.sd-pick a:focus-visible{outline-color:#fff;outline-offset:2px}
+.sd-desk.two{grid-template-columns:1fr 1fr}
+.sd-side{background:#fff;color:var(--sd-navy)}
+.sd-side .sd-head p,.sd-side figcaption{color:var(--sd-navy)}
+.sd-side .sd-browser{box-shadow:0 20px 60px rgba(0,16,43,.16),0 0 0 1px rgba(0,16,43,.12)}
+.sd-side :focus-visible{outline-color:var(--sd-navy)}
+.sd-pricing{background:var(--sd-navy)}.sd-pricing .sd-head p{color:#fff}
+.sd-plans{display:grid;grid-template-columns:repeat(2,minmax(0,400px));justify-content:center;gap:24px;margin-top:44px}
+.sd-plan{display:flex;flex-direction:column;padding:32px;border:1px solid rgba(255,255,255,.25);border-radius:16px;color:#fff;transition:background-color .35s,color .35s,border-color .35s}
+.sd-plan h3{font-size:22px;font-weight:500;letter-spacing:-.01em}
+.sd-for{margin-top:6px;font-size:15px}
+.sd-price{margin-top:28px;font-size:16px}.sd-price span{margin-right:4px;font:500 52px/1 var(--head);letter-spacing:-.03em}
+.sd-plan ul{list-style:none;padding:0;margin:28px 0 32px;flex:1}
+.sd-plan li{position:relative;padding:10px 0 10px 28px;border-top:1px solid rgba(255,255,255,.16);font-size:16px}
+.sd-plan li::before{content:"";position:absolute;left:0;top:21px;width:14px;height:3px;border-radius:2px;background:var(--sd-blue);transition:background-color .35s}
+.sd-plan .btn{align-self:flex-start;background:transparent;color:#fff;box-shadow:inset 0 0 0 1px #fff;transition:background-color .35s,color .35s}
+.sd-plan .btn:hover{background:#fff;color:var(--sd-navy)}
+html:not([data-sd-for=agency]) .sd-plan[data-plan=creator],html[data-sd-for=agency] .sd-plan[data-plan=agency]{background:var(--sd-blue);border-color:var(--sd-blue);color:var(--sd-navy)}
+html:not([data-sd-for=agency]) .sd-plan[data-plan=creator] li,html[data-sd-for=agency] .sd-plan[data-plan=agency] li{border-top-color:rgba(0,16,43,.2)}
+html:not([data-sd-for=agency]) .sd-plan[data-plan=creator] li::before,html[data-sd-for=agency] .sd-plan[data-plan=agency] li::before{background:var(--sd-navy)}
+html:not([data-sd-for=agency]) .sd-plan[data-plan=creator] .btn,html[data-sd-for=agency] .sd-plan[data-plan=agency] .btn{background:var(--sd-navy);color:#fff;box-shadow:none}
+html:not([data-sd-for=agency]) .sd-plan[data-plan=creator] .btn:hover,html[data-sd-for=agency] .sd-plan[data-plan=agency] .btn:hover{background:#000}
+html:not([data-sd-for=agency]) .sd-plan[data-plan=creator] :focus-visible,html[data-sd-for=agency] .sd-plan[data-plan=agency] :focus-visible{outline-color:var(--sd-navy)}
+@media(max-width:760px){
+.sd-pick{margin-bottom:28px}.sd-pick a{padding:9px 12px;font-size:13px}
+.sd-desk.two{grid-template-columns:1fr}
+.sd-plans{grid-template-columns:1fr;margin-top:32px}.sd-plan{padding:28px 24px}
+html[data-sd-for=agency] .sd-plan[data-plan=agency]{order:-1}}
+@media(prefers-reduced-motion:reduce){.sd-v,.sd-pick::before,.sd-plan{transition:none}}
