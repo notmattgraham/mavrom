@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Builds index.html, about.html, quiz.html and start.html. Run: python3 build.py"""
-import re, html, pathlib
+import re, html, pathlib, hashlib
 import start
 ROOT = pathlib.Path(__file__).parent
 esc = html.escape
@@ -37,6 +37,10 @@ def curly(doc):
         return t.replace('"', '\u201d')
     return ''.join(p if p.startswith('<') else text(p) for p in re.split(r'(<[^>]+>)', doc))
 
+# Each CSS/JS link carries a short hash of the file, so a push never mixes new pages with cached old files
+def ver(path):
+    return hashlib.sha1((pathlib.Path(__file__).parent / path).read_bytes()).hexdigest()[:10]
+
 def page(name, title, desc, search, main, band=None, cta=None, noindex=False):
     cur = lambda n: ' aria-current="page"' if n == name else ''
     robots = '<meta name="robots" content="noindex">\n' if noindex else ''
@@ -57,7 +61,7 @@ def page(name, title, desc, search, main, band=None, cta=None, noindex=False):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/style.css?v={ver("css/style.css")}">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -79,7 +83,7 @@ def page(name, title, desc, search, main, band=None, cta=None, noindex=False):
 {DIALOG}
 {CAL}
 {"" if name == "quiz" else INVITE}
-<script src="js/site.js"></script>
+<script src="js/site.js?v={ver("js/site.js")}"></script>
 </body>
 </html>
 '''
