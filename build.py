@@ -40,7 +40,7 @@ def curly(doc):
 def page(name, title, desc, search, main, band=None, cta=None, noindex=False):
     cur = lambda n: ' aria-current="page"' if n == name else ''
     robots = '<meta name="robots" content="noindex">\n' if noindex else ''
-    header_btn = f'<a class="btn" href="{cta[0]}">{cta[1]}</a>' if cta else '<a class="btn" href="#book" data-book="header">Book your free discovery call</a>'
+    header_btn = f'<a class="btn" href="{cta[0]}">{cta[1]}</a>' if cta else '<a class="btn" href="#book" data-book="header">Book a free call</a>'
     out = f'''<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -95,22 +95,22 @@ def quiz(h, source):
 </div>'''
 
 BOOK = '''<section class="band book" id="book">
-<div><h2>Book your free discovery call</h2>
+<div><h2>Book a free discovery call</h2>
 <p>A short call about your work. You'll leave knowing where to start.</p></div>
-<div><a class="btn dark" href="#book" data-book="footer-cta">Book your free discovery call</a></div>
+<div><a class="btn dark" href="#book" data-book="footer-cta">Book a free discovery call</a></div>
 </section>'''
 
 ABOUT_START = '''<section class="band book" id="book">
 <div><h2>How to get started</h2>
 <p>It starts with a free discovery call about your work and your week.</p>
 <p>You'll leave knowing what to hand to AI first, and what to build your name on.</p></div>
-<div><a class="btn dark" href="#book" data-book="about-start">Book your free discovery call</a></div>
+<div><a class="btn dark" href="#book" data-book="about-start">Book a free discovery call</a></div>
 </section>'''
 
 DIALOG = f'''<dialog id="book-dialog" aria-labelledby="bk-title">
 <button class="x" type="button" data-close aria-label="Close">{CLOSE}</button>
 <div id="bk-body">
-<h2 id="bk-title">Book your free discovery call</h2>
+<h2 id="bk-title">Book a free discovery call</h2>
 <p>Leave your details. We'll reach out to set a time.</p>
 <form id="book-form" novalidate>
 <label for="bk-msg">About your work <span>(optional)</span></label><textarea id="bk-msg" name="message" rows="3" maxlength="1000"></textarea>

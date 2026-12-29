@@ -366,8 +366,8 @@
         <ul class="qz-moves">${r.moves.map((m) => `<li>${escape(m)}</li>`).join("")}</ul>
         <p class="qz-sub">${r.ready}</p>
         <div class="qz-row">${BOOKING_PAGE
-          ? `<a class="btn" href="${BOOKING_PAGE}" target="_blank" rel="noopener">Book your free discovery call</a>`
-          : `<button class="btn" type="button" data-qz-book>Book your free discovery call</button>`}<button class="qz-back" type="button" data-qz-again>Take it again</button></div>
+          ? `<a class="btn" href="${BOOKING_PAGE}" target="_blank" rel="noopener">Book a free discovery call</a>`
+          : `<button class="btn" type="button" data-qz-book>Book a free discovery call</button>`}<button class="qz-back" type="button" data-qz-again>Take it again</button></div>
         <p class="qz-status" role="status"></p>
         <p class="qz-fine">${r.personal ? "Written for you from your answers, with help from AI. " : ""}An estimate, not a prediction.</p>`, null);
       // No scheduling page yet: one click asks for a call, using the details they already gave
