@@ -232,9 +232,11 @@ html.menu-open{overflow:hidden}html.menu-open body{overflow:hidden}}
 @media(max-width:1023px) and (prefers-reduced-motion:reduce){.top nav,.top.open nav,.menu-scrim,.top.open .menu-scrim{transition:none}}
 @media(min-width:1024px){.menu-x,.menu-scrim{display:none}}
 @media(min-width:1024px){.top .n-book{display:none}}
-/* Phones: each page's hero fills the screen under the header, its words centered in it */
+/* Phones: hero words centered; only the /quiz hero fills the screen under the header */
 @media(max-width:760px){
-main>section:first-child{min-height:calc(100vh - 56px);min-height:calc(100svh - 56px);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+main>section:first-child{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+main>section.qz-hero:first-child{min-height:calc(100vh - 56px);min-height:calc(100svh - 56px)}
+main>section:first-child:not(.qz-hero){padding-top:72px}
 main>section:first-child p{margin-inline:auto}
 .vsl-hero .btn{justify-self:auto}.vsl-hero .vsl{align-self:stretch}
 .qz-hero .qz{min-height:0}.qz-hero .qz:has([data-qz-start]){align-items:center}
