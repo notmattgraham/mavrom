@@ -76,10 +76,11 @@ NOW = [
 
 li = lambda items: ''.join(f'<li>{t}</li>' for t in items)
 
-MAIN = f'''<section class="band hero">
+MAIN = f'''<section class="band hero vsl-hero">
 <h1>Worried AI is coming for your job?</h1>
-<div><p>Learn to hand AI the routine parts of the job you already have. Keep the work only you can do, and the work you like. Be the one at work who knows how to use it.</p>
-<a class="btn" href="#join" data-book="start-hero">{CTA}</a></div>
+{{VSL}}
+<p>Learn to hand AI the routine parts of the job you already have. Keep the work only you can do, and the work you like. Be the one at work who knows how to use it.</p>
+<a class="btn" href="#join" data-book="start-hero">{CTA}</a>
 </section>
 {{WEDGE}}
 <section class="band light pain">

@@ -7,6 +7,29 @@ ROOT = pathlib.Path(__file__).parent
 esc = html.escape
 WEDGE = '<svg class="wedge" viewBox="0 0 657 22" preserveAspectRatio="none" aria-hidden="true"><path d="M0 22 23 0H657z"/></svg>'
 
+# The /start video. Paste a link between the quotes and run build.py. Accepts a YouTube, Vimeo or
+# Wistia page or embed link, or a self-hosted .mp4/.webm/.mov file. Empty shows the placeholder.
+VSL_URL = ''
+
+def vsl(url):
+    url = url.strip()
+    frame = lambda inner: f'<div class="vsl">{inner}</div>'
+    if not url:
+        return frame('<div class="vsl-ph"><svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="39"/><path d="M32 25v30l24-15z"/></svg><span>[VSL PLACEHOLDER]</span></div>')
+    if re.search(r'\.(mp4|webm|mov)(\?|$)', url, re.I):
+        return frame(f'<video src="{esc(url)}" controls playsinline preload="metadata"></video>')
+    m = re.search(r'(?:youtu\.be/|youtube(?:-nocookie)?\.com/(?:watch\?(?:.*&)?v=|embed/|shorts/|live/))([\w-]{11})', url)
+    if m:
+        src = f'https://www.youtube-nocookie.com/embed/{m[1]}?rel=0'
+    elif m := re.search(r'vimeo\.com/(?:video/)?(\d+)(?:/(\w+))?(?:.*[?&]h=(\w+))?', url):
+        h = m[2] or m[3]
+        src = f'https://player.vimeo.com/video/{m[1]}' + (f'?h={h}' if h else '')
+    elif m := re.search(r'(?:wistia\.(?:com|net)/(?:medias|embed/iframe)/|wi\.st/medias/)(\w+)', url):
+        src = f'https://fast.wistia.net/embed/iframe/{m[1]}'
+    else:
+        raise SystemExit(f'VSL_URL not recognised: {url}')
+    return frame(f'<iframe src="{esc(src)}" title="Video" allow="fullscreen; picture-in-picture; encrypted-media" allowfullscreen></iframe>')
+
 def curly(doc):
     # Typographic quotes in visible text only, never inside tags
     def text(t):
@@ -151,5 +174,5 @@ f'''<section class="band lede">
 </section>''')
 page('start', 'Use AI in the job you have | MAVROM', "Worried AI is coming for your job? Learn to hand AI the routine parts of the job you already have, and keep the work only you can do.",
  'Landing page for a done-with-you program that helps working people add AI to the job they already have.',
- start.MAIN.replace('{WEDGE}', WEDGE), band=start.BAND, cta=('#join', 'Get started'), noindex=True)
+ start.MAIN.replace('{WEDGE}', WEDGE).replace('{VSL}', vsl(VSL_URL)), band=start.BAND, cta=('#join', 'Get started'), noindex=True)
 print('built')
