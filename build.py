@@ -128,7 +128,7 @@ f'''<section class="band hero" data-field>
 </section>
 {WEDGE}
 <section class="band light what">
-<h2>Learn how to make AI work for you, not instead of you.</h2>
+<h2>Make AI work for you, not instead of you.</h2>
 <div><p>We look at your week and teach you to hand AI the routine work: drafts, notes, schedules, follow-ups.</p>
 <p>What took an afternoon takes twenty minutes. You spend the time you save on the work you enjoy.</p>
 <p>You do more and better work, and your team comes to you. Nobody replaces that person with software.</p></div>
@@ -165,14 +165,13 @@ page('about', 'About | MAVROM', 'A future that still values you. Our mission, ou
  'About page of a company that helps working people stay valuable as AI changes jobs. Mission, vision, what it does, and how to start. Black, white and electric blue, large plain type.',
 f'''<section class="band mission" data-field>
 <h2 class="kicker">Our mission</h2>
-<h1>MAVROM exists to preserve and expand humanity's ability to create value, pursue opportunity, and determine its own future in a world increasingly shaped by technology.</h1>
-<p>Our mission is to ensure that technological progress strengthens, rather than diminishes, the ability of human beings to earn a living, provide for their families, and build meaningful lives.</p>
+<h1>MAVROM exists to protect people's ability to create value, find opportunity and shape their own future as technology changes the world.</h1>
 </section>
 {WEDGE}
 <section class="band light believe">
 <h2>Our vision</h2>
 <div><p>We work to build a world where technological advancement expands, rather than diminishes, humanity's ability to create value, provide for their families, and live a purposeful life.</p>
-<p>The advancement of technology should never come at the expense of human agency, dignity, or opportunity. We believe the true measure of progress is not simply what technology becomes capable of doing, but what humanity becomes capable of achieving because of it.</p></div>
+<p>Technology should never cost people their agency, dignity or opportunity. Progress isn't measured by what technology can do, but by what people can do because of it.</p></div>
 </section>
 <section class="band how do">
 <div><h2>What we do</h2>
