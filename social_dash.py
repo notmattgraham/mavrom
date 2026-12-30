@@ -87,9 +87,9 @@ C_FEAT = [
     ('Record in the app', 'Record right in the app, or upload from your camera roll.'),
     ('Edited for you', 'Each video comes back edited and captioned, ready for one tap.'),
     ('Nothing posts without you', 'Approve, reject or revise each cut. Trim it or fix its captions first.'),
-    ('Scheduling', 'Approved videos post to Instagram, TikTok, YouTube and Facebook on a schedule, including trial reels.'),
-    ('Analytics', 'Views and followers gained on each account, month by month.'),
-    ('Accounts', 'Every social account in one place, with its stats and settings.'),
+    ('Every platform at once', 'Approved videos go out to Instagram, TikTok, YouTube and Facebook at the same time, or on a schedule you set ahead, trial reels included.'),
+    ('Analytics', 'Views, followers and engagement on every account, in one place.'),
+    ('Comments', 'Read and answer comments from every platform without opening each app.'),
 ]
 A_FEAT = [
     ('Your own branded app', 'Your name, logo, icon and colors. Clients never see ours.'),
@@ -179,6 +179,19 @@ AG_CLIENT = f'''<section class="band sd-side sd-client sd-v" data-for="agency" i
 AG_FEAT = f'''<div class="sd-v" data-for="agency">{feats(A_FEAT, ['Team roles', 'Monthly branded PDF reports', 'Works on any phone'])}</div>
 ''' if AGENCY else ''
 
+# Section two: the whole job, from record to comments, as one row of real phone screens joined by a line (no step numbers)
+FLOW = [
+    ('camera', 'Record', 'Film in the app, or upload from your camera roll.', "The app's camera, aimed at Matt at his podcast mic"),
+    ('takes', 'Pick your take', 'Keep your best one and tap Next.', "Matt's takes after recording, with Reshoot, Delete and Next"),
+    ('review', 'Edited for you', 'It comes back cut and captioned. Approve it, or ask for changes.', "Review: Matt's edited clip with its hook caption, and Approve, Reject, Revise, Trim and Caption"),
+    ('schedule', 'Posted everywhere', 'Every platform at once, or scheduled ahead.', 'Schedule: approved videos going out at 8 AM and 8 PM to Instagram, TikTok, YouTube and Facebook'),
+    ('home', 'Tracked', 'Views, followers, likes and comments from every account, in one place.', "Home: followers across platforms, the week's views, likes, reach and comments, and the hottest videos"),
+]
+FLOW_ITEMS = ''.join(f'<li><figure>{phone(n, alt)}<figcaption><strong>{t}</strong>{d}</figcaption></figure></li>' for n, t, d, alt in FLOW)
+EVERY = ('Instagram', 'TikTok', 'YouTube', 'Facebook')
+EVERY_PF = ''.join(f'<li><svg viewBox="0 0 24 24" width="40" height="40" fill="currentColor" aria-hidden="true"><path d="{d}"/></svg><span>{n}</span></li>'
+                   for name in EVERY for n, d in PLATFORMS if n == name)
+
 MAIN = f'''<section class="band sd-hero">{EARLY if AGENCY else ""}
 <div class="sd-intro">
 <div class="sd-lock"><span class="sd-logo-box"><img class="sd-logo" src="assets/brandbuddy/brandbuddy-wordmark-on-navy.svg" width="640" height="106" alt="BrandBuddy">{BUDDY}</span><span class="sd-byline">by <img class="sd-mark" src="assets/mavrom-logo-white.webp" width="480" height="76" alt="Mavrom"></span></div>
@@ -189,28 +202,20 @@ MAIN = f'''<section class="band sd-hero">{EARLY if AGENCY else ""}
 </div>
 {DEMO}
 {AG_STAGE}</section>
-{AG_BRAND}<section class="band sd-side sd-rec sd-v" data-for="creator" id="record">
-<div class="sd-head"><h2>Hit record. That's your part.</h2>
-<p>Film in the app, keep your best take and tap Next. Editing, captions and posting happen from there.</p></div>
-<div class="sd-phones">
-<figure>{phone("camera", "The app's camera on a phone, aimed at Matt at his podcast mic, with lengths from 15 seconds to 3 minutes, zoom, flash and flip")}<figcaption><strong>Camera</strong></figcaption></figure>
-<figure>{phone("recording", "Recording in the app: 0:08 of 60 seconds, with the red stop button")}<figcaption><strong>Recording</strong></figcaption></figure>
-<figure>{phone("takes", "Matt's takes after recording, with Reshoot, Delete and Next")}<figcaption><strong>Your takes</strong></figcaption></figure>
-</div>
-</section>
-<section class="band sd-screens sd-v" data-for="creator">
-<div class="sd-head"><h2>Posting takes one tap</h2>
-<p>Approve a cut and it's scheduled to every account. Nothing goes out without your OK.</p></div>
-<div class="sd-phones">
-<figure>{phone("review", "Review on a phone: Matt's clip full screen with its hook caption, and Approve, Reject, Revise, Trim and Caption")}<figcaption><strong>Review</strong></figcaption></figure>
-<figure>{phone("schedule", "Schedule on a phone: posting on, and Matt's approved videos set for 8 AM and 8 PM as trial reels and main feed posts on Instagram, TikTok, YouTube and Facebook")}<figcaption><strong>Schedule</strong></figcaption></figure>
-<figure>{phone("style", "Style on a phone: a preview of the captions, and six looks to pick from: Clean, Punch, Tall, Heavy, Podcast and Highlight")}<figcaption><strong>Your style</strong></figcaption></figure>
-</div>
+{AG_BRAND}<section class="band sd-flow sd-v" data-for="creator" id="record">
+<div class="sd-head"><h2>You hit record. That's it.</h2>
+<p>No more jumping between apps, editing videos, checking numbers on every platform and answering comments one by one. BrandBuddy does all of it, in one place.</p></div>
+<ol class="sd-path">{FLOW_ITEMS}</ol>
 <p class="sd-note">Matt Graham's own BrandBuddy.</p>
+</section>
+<section class="band sd-every sd-v" data-for="creator" id="post">
+<div class="sd-every-copy"><h2>One video. Every platform. Same time.</h2>
+<p>Approve a video once and it goes out to Instagram, TikTok, YouTube and Facebook together. Or schedule your videos days and weeks ahead, and they post on their own.</p></div>
+<ul class="sd-every-pf">{EVERY_PF}</ul>
 </section>
 {AG_BACKEND}{AG_CLIENT}<section class="band sd-feat" id="features">
 <h2>What's in it</h2>
-<div class="sd-v" data-for="creator">{feats(C_FEAT, ['Works on any phone', 'Monthly PDF reports'])}</div>
+<div class="sd-v" data-for="creator">{feats(C_FEAT, ['Every account in one place', 'Works on any phone', 'Monthly PDF reports'])}</div>
 {AG_FEAT}</section>
 <section class="band sd-pricing" id="pricing">
 <div class="sd-head"><h2>Pricing</h2></div>

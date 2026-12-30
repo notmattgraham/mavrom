@@ -425,6 +425,32 @@ main>section.sd-hero:first-child{align-items:stretch}
 .sd-feat dl{grid-template-columns:1fr}
 .sd-phones{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;margin:56px calc(-1*max(20px,4vw)) 0;padding:0 max(20px,4vw) 8px;justify-content:flex-start}
 .sd-phones figure{flex:0 0 62%;scroll-snap-align:center}}
+/* Section two: record to comments, one row of phones joined by a line, a dot over each (no step numbers) */
+.sd-flow{background:#fff;color:var(--sd-navy)}
+.sd-flow .sd-head p,.sd-flow figcaption,.sd-flow .sd-note{color:var(--sd-navy)}
+.sd-flow :focus-visible{outline-color:var(--sd-navy)}
+.sd-path{display:flex;justify-content:center;gap:32px;list-style:none;padding:0;margin:64px 0 0}
+.sd-path li{position:relative;flex:1 1 0;max-width:220px;padding-top:40px}
+.sd-path li::before{content:"";position:absolute;z-index:1;top:0;left:50%;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:#1477CB;box-shadow:0 0 0 6px #fff}
+.sd-path li::after{content:"";position:absolute;top:6px;left:50%;width:calc(100% + 32px);height:2px;background:rgba(20,119,203,.35)}
+.sd-path li:last-child::after{display:none}
+.sd-flow .sd-phone{box-shadow:inset 0 0 0 1px rgba(255,255,255,.16),0 0 0 1.5px #2c2c2e,0 18px 44px rgba(0,16,43,.22)}
+.sd-path figcaption{margin-top:20px;text-align:center;font-size:14px}
+.sd-path figcaption strong{display:block;margin-bottom:4px;font-size:16px;font-weight:700}
+/* One video, every platform: the four marks light up together, over and over */
+.sd-every{background:var(--sd-navy);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px 64px;align-items:center}
+.sd-every p{margin-top:16px;max-width:44ch;color:#fff;font-size:var(--copy)}
+.sd-every-pf{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;list-style:none;padding:0;margin:0}
+.sd-every-pf li{display:flex;flex-direction:column;align-items:center;gap:14px;padding:28px 8px;border:1px solid rgba(255,255,255,.2);border-radius:16px;color:#fff;font-size:14px;font-weight:500}
+.sd-every-pf svg{display:block;animation:sd-together 3.2s ease-in-out infinite}
+@keyframes sd-together{0%,62%,100%{color:#fff;transform:none}72%{color:var(--sd-blue);transform:scale(1.14)}84%{color:var(--sd-blue);transform:none}}
+@media(prefers-reduced-motion:reduce){.sd-every-pf svg{animation:none}}
+@media(max-width:760px){
+.sd-path{justify-content:flex-start;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;margin:48px calc(-1*max(20px,4vw)) 0;padding:0 max(20px,4vw) 8px}
+.sd-path li{flex:0 0 62%;max-width:none;scroll-snap-align:center}
+.sd-path li::after{width:calc(100% + 20px)}
+.sd-every{grid-template-columns:1fr}
+.sd-every-pf{gap:10px}.sd-every-pf li{gap:10px;padding:18px 4px;font-size:12px}.sd-every-pf svg{width:30px;height:30px}}
 /* Footer links stay whole and wrap as a row on small screens */
 .foot nav{flex-wrap:wrap;column-gap:24px}.foot nav a{white-space:nowrap}
 @media(max-width:600px){.foot nav{column-gap:20px}}
