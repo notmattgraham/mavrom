@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Builds index.html, about.html, quiz.html, start.html and dash.html (SocialDash; social-dash.html redirects to it). Run: python3 build.py"""
+"""Builds index.html, about.html, quiz.html, start.html and dash.html (BrandBuddy; social-dash.html redirects to it). Run: python3 build.py"""
 import re, html, pathlib, hashlib
 import start, social_dash
 ROOT = pathlib.Path(__file__).parent
@@ -44,13 +44,15 @@ def ver(path):
 # /quiz?start=1 opens straight on question 1: hide the start screen before the first paint
 QUIZ_GO = '<script>if(/[?&]start=1/.test(location.search))document.documentElement.classList.add(/qz-go/.source)</script>'
 
-def page(name, title, desc, search, main, band=None, cta=None, noindex=False, book=None):
+def page(name, title, desc, search, main, band=None, cta=None, noindex=False, book=None, image=None):
     cur = lambda n: ' aria-current="page"' if n == name else ''
     robots = '<meta name="robots" content="noindex">\n' if noindex else ''
-    # book=(label, source): this page's booking buttons in the header and menu, e.g. SocialDash early access
+    # book=(label, source): this page's booking buttons in the header and menu, e.g. BrandBuddy early access
     label, src = book or ('Book a free call', '')
     header_btn = f'<a class="btn" href="{cta[0]}">{cta[1]}</a>' if cta else f'<a class="btn" href="{"#access" if book else "#book"}" data-book="{src + "-" if src else ""}header">{label}</a>'
     menu_btn = f'<a class="btn n-book" href="#access" data-book="{src}-menu">{label}</a>' if book else '<a class="btn n-book" href="#book" data-book="menu">Book a free discovery call</a>'
+    # image: a 1200x630 link preview for this page (absolute URL, as social sites need)
+    og_img = (f'<meta property="og:image" content="https://mavrom.com/{image}">\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n<meta name="twitter:card" content="summary_large_image">\n<meta name="twitter:image" content="https://mavrom.com/{image}">\n') if image else ''
     out = f'''<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -64,18 +66,18 @@ def page(name, title, desc, search, main, band=None, cta=None, noindex=False, bo
 <meta name="twitter:title" content="{title}">
 <meta property="og:description" content="{desc}">
 <meta property="og:type" content="website">
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+{og_img}<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap">
 <link rel="stylesheet" href="css/style.css?v={ver("css/style.css")}">
 </head>
-<body>
+<body{' class="bb"' if name == 'dash' else ''}>
 <a class="skip" href="#main">Skip to content</a>
 <header class="band top">
 <a class="logo" href="/"><img src="assets/mavrom-logo.png" width="912" height="209" alt="Mavrom home"></a>
 <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Open menu">{MENU}</button>
-<nav id="site-menu" aria-label="Main"><button class="menu-x" type="button" aria-label="Close menu">{CLOSE}</button><span class="n-left"><a href="/about"{cur("about")}>About</a><span class="dd"><button class="dd-btn" type="button" aria-expanded="false" aria-controls="dd-software">Software{CHEVRON}</button><span class="dd-label">Software</span><span class="dd-panel" id="dd-software"><a href="/dash"{cur("dash")}><strong>SocialDash</strong></a></span></span></span><span class="n-right"><a href="/quiz"{cur("quiz")}>Quiz</a>{header_btn}{menu_btn}</span></nav>
+<nav id="site-menu" aria-label="Main"><button class="menu-x" type="button" aria-label="Close menu">{CLOSE}</button><span class="n-left"><a href="/about"{cur("about")}>About</a><span class="dd"><button class="dd-btn" type="button" aria-expanded="false" aria-controls="dd-software">Software{CHEVRON}</button><span class="dd-label">Software</span><span class="dd-panel" id="dd-software"><a href="/dash"{cur("dash")}><strong>BrandBuddy</strong></a></span></span></span><span class="n-right"><a href="/quiz"{cur("quiz")}>Quiz</a>{header_btn}{menu_btn}</span></nav>
 <div class="menu-scrim" aria-hidden="true"></div>
 </header>
 <main id="main">
@@ -85,7 +87,7 @@ def page(name, title, desc, search, main, band=None, cta=None, noindex=False, bo
 <footer class="band foot">
 <img src="assets/mavrom-logo.png" width="912" height="209" alt="Mavrom">
 <p class="tag">A future that still values you.</p>
-<nav aria-label="Footer"><a href="/">Home</a><a href="/quiz">AI risk assessment</a><a href="/about">About</a><a href="/dash">SocialDash</a></nav>
+<nav aria-label="Footer"><a href="/">Home</a><a href="/quiz">AI risk assessment</a><a href="/about">About</a><a href="/dash">BrandBuddy</a></nav>
 <p>&copy; 2026 Mavrom</p>
 </footer>
 {DIALOG}
@@ -223,22 +225,22 @@ f'''<section class="band qz-hero" data-field>
 page('start', 'Building a future that values you', "Worried AI is coming for your job? Learn to hand AI the routine parts of the job you already have, and keep the work only you can do.",
  'Landing page for a done-with-you program that helps working people add AI to the job they already have.',
  start.MAIN.replace('{WEDGE}', WEDGE).replace('{VSL}', vsl(VSL_URL)), band=start.BAND, cta=('#join', 'Get started'), noindex=True)
-page('dash', 'SocialDash by Mavrom', "A fully automated content agency in your pocket.",
- 'Product page for SocialDash, a video editing and posting hub by Mavrom, in early access. A toggle switches between a view for content creators and a view for agency owners, each with its own screens, features and the matching plan in the pricing.',
- social_dash.MAIN, band=social_dash.BAND, book=(social_dash.CTA, 'social-dash'))
+page('dash', 'BrandBuddy by Mavrom', "A fully automated content agency in your pocket.",
+ 'Product page for BrandBuddy, a video editing and posting hub by Mavrom, in early access. A toggle switches between a view for content creators and a view for agency owners, each with its own screens, features and the matching plan in the pricing.',
+ social_dash.MAIN, band=social_dash.BAND, book=(social_dash.CTA, 'social-dash'), image='assets/brandbuddy/link-preview.jpg')
 # The old address: /social-dash forwards to /dash and keeps ?for= (and any #anchor)
 (ROOT / 'social-dash.html').write_text('''<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>SocialDash by Mavrom</title>
+<title>BrandBuddy by Mavrom</title>
 <meta name="robots" content="noindex">
 <link rel="canonical" href="https://mavrom.com/dash">
 <script>location.replace("/dash" + location.search + location.hash)</script>
 <meta http-equiv="refresh" content="0; url=/dash">
 </head>
 <body>
-<p><a href="/dash">SocialDash is now at mavrom.com/dash</a></p>
+<p><a href="/dash">BrandBuddy is now at mavrom.com/dash</a></p>
 </body>
 </html>
 ''', encoding='utf-8')
