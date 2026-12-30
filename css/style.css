@@ -509,5 +509,5 @@ html.bb-intro .bb-splash{display:flex;position:fixed;inset:0;z-index:1000;align-
 .sd-store-link{display:inline-block}
 @media(max-width:760px){.sd-store{height:44px}}
 /* BrandBuddy hero: one short line under the headline */
-.sd-sub{max-width:30em;margin:-8px 0 26px;color:#fff;font-size:clamp(17px,1.5vw,20px);line-height:1.45}
+.sd-sub{max-width:30em;margin:-8px 0 26px;color:#fff;font-size:clamp(17px,1.5vw,20px);line-height:1.45;text-wrap:balance}
 @media(max-width:760px){.sd-sub{margin:-12px auto 24px;text-align:center}}

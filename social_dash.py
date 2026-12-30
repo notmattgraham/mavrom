@@ -135,7 +135,7 @@ MAIN = f'''<section class="band sd-hero">{EARLY if AGENCY else ""}
 <div class="sd-intro">
 <div class="sd-lock"><img class="sd-logo" src="assets/brandbuddy/brandbuddy-on-navy.svg" width="640" height="106" alt="BrandBuddy"><span class="sd-byline">by <img class="sd-mark" src="assets/mavrom-logo-white.webp" width="480" height="76" alt="Mavrom"></span></div>
 <h1>A fully automated content agency <span class="bb-key">in your pocket.</span></h1>
-<p class="sd-sub sd-v" data-for="creator">Film it, tap Approve, and it's edited and posted everywhere. Your personal brand, one tap at a time.</p>
+<p class="sd-sub sd-v" data-for="creator">Record, review, and everything else is done for you.</p>
 {STORE}
 {PICK if AGENCY else ""}
 </div>
