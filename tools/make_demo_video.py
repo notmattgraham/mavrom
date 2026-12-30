@@ -14,15 +14,15 @@ TAIL = 0.4   # fade from the last frame into the first, so the loop is seamless
 
 # (recording, start, length, chip)
 SEGMENTS = [
-    ('flow-tight.mp4', 1.5, 4.7, 'Record'),    # camera, hit record, 0:00 to 0:03
-    ('flow-tight.mp4', 9.6, 6.2, 'Record'),    # takes, Next, send step: Punch picked, the note typed
-    ('flow-tight.mp4', 17.5, 1.1, 'Review'),   # Send to BrandBuddy: the button turns into the mascot
-    ('flow-tight.mp4', 19.8, 2.4, 'Review'),   # Editing your video (skips the app's brief flash of Home in between)
-    ('flow-tight.mp4', 25.3, 5.0, 'Review'),   # "Here's your video!", the edit plays
-    ('flow-tight.mp4', 32.3, 3.9, 'Review'),   # the Report: rings fill, the tip
-    ('flow-tight.mp4', 39.8, 2.0, 'Post'),     # Schedule: each video to all four platforms
-    ('flow-tight.mp4', 42.8, 2.0, 'Track'),    # Home stats
-    ('flow-tight.mp4', 47.6, 3.2, 'Track'),    # Community, scrolling
+    ('flow-tight.mp4', 0.6, 5.0, 'Record'),    # camera ready, hit record, 0:00 to 0:03
+    ('flow-tight.mp4', 15.8, 1.6, 'Record'),   # the take, Next
+    ('flow-tight.mp4', 20.4, 4.6, 'Record'),   # send step: Punch picked, the note typed, Send to BrandBuddy
+    ('flow-tight.mp4', 28.0, 2.2, 'Review'),   # Editing your video (skips the app's brief flash of Home after Send)
+    ('flow-tight.mp4', 32.4, 6.6, 'Review'),   # "Here's your video!": the same take comes back edited and plays
+    ('flow-tight.mp4', 40.7, 3.7, 'Review'),   # the Report: rings fill, the tip
+    ('flow-tight.mp4', 49.2, 2.0, 'Post'),     # Schedule: each video to all four platforms
+    ('flow-tight.mp4', 51.8, 2.2, 'Track'),    # Home stats
+    ('flow-tight.mp4', 55.2, 3.2, 'Track'),    # Community, scrolling
 ]
 
 norm = 'scale=600:1304:flags=lanczos,fps=30,format=yuv420p,settb=AVTB'

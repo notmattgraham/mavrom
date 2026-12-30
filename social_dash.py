@@ -52,7 +52,7 @@ BUDDY = ('<svg class="sd-buddy" viewBox="0 0 90 104" aria-hidden="true"><g class
 # The hero phone plays one video of the whole flow (record, send, editing, review, report, schedule, home,
 # comments), cut from BrandBuddy's demo-data screen recordings by tools/make_demo_video.py, on a seamless loop.
 # The chips jump to a moment in it: their start times are what that script prints.
-DEMO_CHIPS = [('Record', 0.0), ('Review', 10.3), ('Post', 21.5), ('Track', 23.2)]
+DEMO_CHIPS = [('Record', 0.0), ('Review', 10.3), ('Post', 21.9), ('Track', 23.6)]
 DEMO_ALT = ("BrandBuddy in use: recording a video, sending it to BrandBuddy, the edit coming back for review with its "
             "report scores, the schedule posting it to Instagram, TikTok, YouTube and Facebook, then the stats and the comments")
 _shots = (f'<video class="on" src="{v("sd-demo.mp4")}" poster="{v("sd-demo.webp")}" width="600" height="1304" muted playsinline loop '
