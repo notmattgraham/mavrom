@@ -90,34 +90,58 @@
     wide.addEventListener("change", () => setDd(false));
   }
 
-  // /brandbuddy hero demo: once the Buddy splash is gone, the phone spins in and steps through the app's real
-  // screens (Record, Review, Post, Track) on a loop. The chips jump to a step; the last button pauses and plays.
-  // Reduced motion: no spin and no autoplay, the chips still work.
+  // /brandbuddy hero demo: once the Buddy splash is gone, the phone spins in and plays real screen recordings of
+  // the app (Record, Review, Post, Track) one after another, on a loop. The chips jump to a step; the last button
+  // pauses and plays. With the mouse over the phone the current clip repeats instead of moving on.
+  // Reduced motion: no spin and no autoplay, the chips still work (each shows its clip's first frame).
   const demo = document.querySelector(".sd-demo");
   if (demo) {
-    const shots = [...demo.querySelectorAll(".sd-screen img")];
+    const clips = [...demo.querySelectorAll(".sd-screen video")];
     const chips = [...demo.querySelectorAll("[data-go]")];
     const pause = demo.querySelector(".sd-pause");
     const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    let i = 0, timer = 0, paused = still, hover = false;
-    const show = (n) => {
-      i = (n + shots.length) % shots.length;
-      shots.forEach((s, k) => { s.classList.toggle("on", k === i); s.setAttribute("aria-hidden", k === i ? "false" : "true"); });
-      chips.forEach((c) => c.classList.toggle("on", c.dataset.go === shots[i].dataset.step));
+    let i = 0, paused = true, hover = false, live = false, fallback = 0;
+    // if the browser won't autoplay (iPhone low power mode), step through the first frames instead
+    const play = () => {
+      clearTimeout(fallback);
+      if (paused || !live) return;
+      const c = clips[i];
+      const p = c.play();
+      if (p) p.catch(() => { fallback = setTimeout(() => { if (!paused && !hover) show(i + 1); }, 3000); });
     };
-    const tick = () => { clearTimeout(timer); if (!paused && !hover) timer = setTimeout(() => { show(i + 1); tick(); }, +shots[i].dataset.ms); };
-    const setPaused = (p) => { paused = p; pause.setAttribute("aria-pressed", p); pause.setAttribute("aria-label", p ? "Play the demo" : "Pause the demo"); tick(); };
-    chips.forEach((c) => c.addEventListener("click", () => { show(shots.findIndex((s) => s.dataset.step === c.dataset.go)); tick(); }));
+    const show = (n) => {
+      i = (n + clips.length) % clips.length;
+      clips.forEach((c, k) => {
+        const on = k === i;
+        c.classList.toggle("on", on); c.setAttribute("aria-hidden", on ? "false" : "true");
+        if (!on) { c.pause(); if (c.currentTime) c.currentTime = 0; }
+      });
+      clips[i].preload = "auto"; clips[(i + 1) % clips.length].preload = "auto";
+      chips.forEach((c) => c.classList.toggle("on", c.dataset.go === clips[i].dataset.step));
+      play();
+    };
+    clips.forEach((c) => c.addEventListener("ended", () => {
+      if (paused) return;
+      if (hover) { c.currentTime = 0; play(); } else show(i + 1);
+    }));
+    const setPaused = (p) => {
+      paused = p; pause.setAttribute("aria-pressed", p); pause.setAttribute("aria-label", p ? "Play the demo" : "Pause the demo");
+      if (p) { clearTimeout(fallback); clips[i].pause(); } else play();
+    };
+    chips.forEach((c) => c.addEventListener("click", () => show(clips.findIndex((s) => s.dataset.step === c.dataset.go))));
     pause.addEventListener("click", () => setPaused(!paused));
-    demo.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") { hover = true; tick(); } });
-    demo.addEventListener("pointerleave", () => { hover = false; tick(); });
+    demo.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") hover = true; });
+    demo.addEventListener("pointerleave", () => { hover = false; });
     show(0);
-    if (still) { setPaused(true); }
+    if (still) { live = true; setPaused(true); }
     else {
       const html = document.documentElement;
       demo.classList.add("wait");
       let started = false;
-      const start = () => { if (started) return; started = true; demo.classList.remove("wait"); demo.classList.add("go"); setTimeout(tick, 1100); };
+      const start = () => {
+        if (started) return; started = true; demo.classList.remove("wait"); demo.classList.add("go");
+        setTimeout(() => { live = true; setPaused(false); }, 1100);
+      };
       if (!html.classList.contains("bb-intro")) start();
       else {
         new MutationObserver((m, o) => { if (!html.classList.contains("bb-intro")) { o.disconnect(); start(); } }).observe(html, { attributes: true, attributeFilter: ["class"] });

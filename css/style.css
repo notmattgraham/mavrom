@@ -371,7 +371,7 @@ main>section.qz-live:first-child{justify-content:flex-start;padding-top:20px}
 /* iPhone frame: a thin black bezel around a true 19.5:9 screen (1320x2868), the screenshot filling it edge to edge */
 .sd-phone{position:relative;aspect-ratio:1000/2091;background:#000;border-radius:14%/6.7%;box-shadow:inset 0 0 0 1px rgba(255,255,255,.16),0 0 0 1.5px #2c2c2e,0 24px 60px rgba(0,0,0,.5)}
 .sd-screen{position:absolute;inset:1.674% 3.5%;overflow:hidden;border-radius:12.5%/5.75%;background:#08090b}
-.sd-screen img{width:100%;height:100%}
+.sd-screen img,.sd-screen video{display:block;width:100%;height:100%;object-fit:cover}
 .sd-screen::after{content:"";position:absolute;top:1.15%;left:50%;width:28.6%;height:3.87%;transform:translateX(-50%);border-radius:99px;background:#000}
 figure{margin:0}
 figcaption{margin-top:14px;font-size:14px;line-height:1.45}figcaption strong{font-weight:500}
@@ -552,8 +552,8 @@ body.bb .btn{border-radius:99px}
 /* BrandBuddy hero demo: one phone spins in, then steps through the app's real screens (js/site.js) */
 .sd-demo{display:flex;flex-direction:column;align-items:center;gap:22px;perspective:1600px}
 .sd-spin{width:min(280px,64vw);transform-style:preserve-3d}
-.sd-demo .sd-screen img{position:absolute;inset:0;opacity:0;transform:scale(1.03);transition:opacity .45s ease,transform .6s ease}
-.sd-demo .sd-screen img.on{opacity:1;transform:none}
+.sd-demo .sd-screen video{position:absolute;inset:0;opacity:0;transform:scale(1.03);transition:opacity .45s ease,transform .6s ease}
+.sd-demo .sd-screen video.on{opacity:1;transform:none}
 .sd-demo.wait .sd-spin{opacity:0}
 .sd-demo.go .sd-spin{animation:sd-spin-in 1.4s cubic-bezier(.3,.7,.2,1) both}
 @keyframes sd-spin-in{0%{opacity:0;transform:translate3d(45%,8%,-200px) rotateY(-120deg) rotateZ(-10deg) scale(.7)}35%{opacity:1}100%{opacity:1;transform:none}}
@@ -565,7 +565,7 @@ body.bb .btn{border-radius:99px}
 .sd-steps button:focus-visible{outline:2px solid #fff;outline-offset:2px}
 .sd-hero{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
 @media(max-width:760px){.sd-hero{grid-template-columns:1fr}.sd-demo{margin-top:8px}}
-@media(prefers-reduced-motion:reduce){.sd-demo.go .sd-spin{animation:none}.sd-demo .sd-screen img{transition:none}}
+@media(prefers-reduced-motion:reduce){.sd-demo.go .sd-spin{animation:none}.sd-demo .sd-screen video{transition:none}}
 /* App Store badge: beside the headline on desktop, under the demo on phones (one shows at a time) */
 .sd-store-low{display:none}
 @media(max-width:760px){.sd-store-top{display:none}.sd-store-low{display:block;margin-top:6px}}

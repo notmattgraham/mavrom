@@ -49,20 +49,22 @@ BUDDY = ('<svg class="sd-buddy" viewBox="0 0 90 104" aria-hidden="true"><g class
 # The hero demo: one iPhone spins in beside the headline, then plays the app's real screens in order, from
 # recording to posting to tracking (js/site.js runs it). Mobile only for now: the desktop app comes later. Each frame is a
 # real screenshot; a real screen recording of the app can replace them later. Never AI-generated app footage.
+# The hero phone plays real screen recordings of the app (demo data, Matt's face and clips), one after another.
+# Each starts on its own first frame (the poster), so nothing jumps when it begins to play.
 DEMO_STEPS = [
-    ('camera', 'Record', 1700, "The app's camera, aimed at Matt at his podcast mic"),
-    ('recording', 'Record', 2000, 'Recording in the app, 0:04 of 30 seconds'),
-    ('takes', 'Record', 1700, "Matt's takes, with Reshoot, Delete and Next"),
-    ('review', 'Review', 2800, "Review: Matt's edited clip with its hook caption, and Approve, Reject, Revise, Trim and Caption"),
-    ('style', 'Review', 2200, 'Style: six caption looks to pick from'),
-    ('schedule', 'Post', 2800, 'Schedule: approved cuts going out at 8 AM and 8 PM to Instagram, TikTok, YouTube and Facebook'),
-    ('home', 'Track', 3000, "Home: 425,018 followers across platforms, the week's views, likes, reach and comments, and a tip from BrandBuddy"),
+    ('record', 'Record', 'Recording in the app: two takes, then Next, a caption style and Send to BrandBuddy'),
+    ('editing', 'Review', 'BrandBuddy editing the video'),
+    ('review-report', 'Review', 'Review: the edited clip plays, then the BrandBuddy Report scores its hook, engagement and retention, with a tip'),
+    ('schedule', 'Post', 'Schedule: each video going to Instagram, TikTok, YouTube and Facebook, then the Posted tab with views on each'),
+    ('home', 'Track', "Home: 425,018 followers across platforms, the week's views, likes, reach and comments, and the hottest videos"),
+    ('comments', 'Track', 'Community: comments from Instagram, TikTok, YouTube and Facebook in one inbox'),
 ]
 _shots = ''.join(
-    f'<img src="{v(f"sd-p-{n}.webp")}" width="600" height="1304" alt="{alt}" data-step="{lab}" data-ms="{ms}" decoding="async"'
-    + (' class="on" fetchpriority="high"' if i == 0 else ' aria-hidden="true"') + '>'
-    for i, (n, lab, ms, alt) in enumerate(DEMO_STEPS))
-_chips = ''.join(f'<button type="button" data-go="{lab}">{lab}</button>' for lab in dict.fromkeys(l for _, l, _, _ in DEMO_STEPS))
+    f'<video src="{v(f"sd-v-{n}.mp4")}" poster="{v(f"sd-v-{n}.webp")}" width="600" height="1304" muted playsinline '
+    f'preload="{"auto" if i == 0 else "none"}" data-step="{lab}" aria-label="{alt}"'
+    + (' class="on"' if i == 0 else ' aria-hidden="true"') + '></video>'
+    for i, (n, lab, alt) in enumerate(DEMO_STEPS))
+_chips = ''.join(f'<button type="button" data-go="{lab}">{lab}</button>' for lab in dict.fromkeys(l for _, l, _ in DEMO_STEPS))
 DEMO = f'''<div class="sd-demo sd-v" data-for="creator">
 <div class="sd-spin"><div class="sd-phone"><div class="sd-screen">{_shots}</div></div></div>
 <div class="sd-steps" role="group" aria-label="App demo">{_chips}<button type="button" class="sd-pause" aria-label="Pause the demo" aria-pressed="false"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path class="i-pause" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/><path class="i-play" d="M8 5v14l11-7z"/></svg></button></div>
