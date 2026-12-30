@@ -252,7 +252,14 @@
       const doc = document.documentElement;
       if (scrollY + innerHeight >= doc.scrollHeight - 4) return list.length - 1;
       if (scrollY < 40) return 0;
-      let k = box.getBoundingClientRect().top < 90 ? 1 : 0;
+      const lb = box.getBoundingClientRect();
+      // on phones it waits until the logo is 90% gone (under the header), so nobody sees an empty logo
+      if (document.documentElement.clientWidth < 760) {
+        const hd = document.querySelector("header"), sticky = hd && /fixed|sticky/.test(getComputedStyle(hd).position);
+        const edge = sticky ? Math.max(0, hd.getBoundingClientRect().bottom) : 0;
+        if (lb.bottom > edge + lb.height * 0.1) return 0;
+      }
+      let k = lb.top < 90 ? 1 : 0;
       list.forEach((s, i) => {
         if (!i) return;
         const top = s.kind === "line" ? s.sec.getBoundingClientRect().top : s.el.getBoundingClientRect().top;
