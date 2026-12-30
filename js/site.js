@@ -129,7 +129,7 @@
   // /brandbuddy: the Buddy hops off the logo as the page scrolls and zig-zags down the page, landing on each
   // divider between sections, right side, then left, then right, and ends on the closing Request early access
   // button, which it nudges. Perches are page positions, so a landed Buddy scrolls with the page. Its eyes
-  // follow the mouse. Same sky blue everywhere. With reduced motion it stays in the logo.
+  // follow the mouse. Same sky blue and the same size as in the logo everywhere. With reduced motion it stays in the logo.
   const logoBuddy = document.querySelector(".sd-buddy");
   if (logoBuddy && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
     const box = logoBuddy.parentElement, hero = box.closest("section");
@@ -158,20 +158,19 @@
     };
     const perch = (s) => {
       const small = document.documentElement.clientWidth < 760;
-      let x, y, w;
+      // always the size it is in the logo
+      const lr = box.getBoundingClientRect(), w = (lr.width * 90) / 640;
+      let x, y;
       if (s.kind === "logo") {
-        const r = box.getBoundingClientRect();
-        w = (r.width * 90) / 640; x = r.left + (r.width * 1) / 640; y = r.top + (r.height * 2) / 106;
+        x = lr.left + (lr.width * 1) / 640; y = lr.top + (lr.height * 2) / 106;
       } else if (s.kind === "line") {
         // standing on the divider, at the edge of the page's content column
         const r = s.sec.getBoundingClientRect(), cs = getComputedStyle(s.sec);
-        w = small ? 36 : 48;
         x = s.side === "right" ? r.right - parseFloat(cs.paddingRight) - w : r.left + parseFloat(cs.paddingLeft);
         y = r.top - (w * H) / W + 1;
       } else {
         // on top of the button; on phones the text sits right above it, so beside it instead
         const r = s.el.getBoundingClientRect();
-        w = small ? 38 : 44;
         if (small) { x = r.right + 12; y = r.bottom - (w * H) / W; }
         else { x = r.right - w - r.height * 0.45; y = r.top - (w * H) / W + 3; }
       }
@@ -182,14 +181,14 @@
     const smile = () => { try { grin.beginElement(); } catch (e) {} };
     const blink = (after) => eyes.forEach((e) => e.animate([{ transform: "scaleY(1)" }, { transform: "scaleY(.12)", offset: 0.4 }, { transform: "scaleY(1)" }], { duration: 260, delay: after }));
 
-    // Eyes on the mouse: the face slides toward the pointer, further the further away it is
+    // Eyes on the mouse: just the eyes slide toward the pointer (the smile stays), further the further away it is
     let px = null, py = null, fraf = 0;
     const look = () => {
       fraf = 0;
       if (px === null) { face.style.transform = ""; return; }
       const r = hopper.getBoundingClientRect();
       const dx = px - (r.left + r.width * 0.48), dy = py - (r.top + r.height * 0.4), d = Math.hypot(dx, dy) || 1, k = Math.min(1, d / 160);
-      face.style.transform = `translate(${((dx / d) * 7 * k).toFixed(2)}px,${((dy / d) * 6 * k).toFixed(2)}px)`;
+      face.style.transform = `translate(${((dx / d) * 6 * k).toFixed(2)}px,${((dy / d) * 5 * k).toFixed(2)}px)`;
     };
     const aim = () => { if (!fraf) fraf = requestAnimationFrame(look); };
     addEventListener("pointermove", (e) => { if (e.pointerType !== "mouse") return; px = e.clientX; py = e.clientY; aim(); }, { passive: true });

@@ -40,9 +40,9 @@ def phone(name, alt, lazy=True):
 # of it and zig-zags it down the page's section dividers as it scrolls. Same shape as the splash Buddy (INTRO).
 BUDDY = ('<svg class="sd-buddy" viewBox="0 0 90 104" aria-hidden="true"><g class="bb-rig">'
          '<path class="bb-body" fill="#79C4FD" transform="translate(1 1)" d="M3 20A18 18 0 0 1 21 2H59C72.255 2 83 12.745 83 26C83 33.167 79.858 39.6 74.88 44C79.858 48.4 83 54.833 83 62C83 75.255 72.255 86 59 86H30Q28 86 26.4 87.2L9.4 99.95A4 4 0 0 1 3 96.75Z"/>'
-         '<g class="bb-face"><rect class="bb-eye" x="26" y="23" width="10" height="21" rx="5" fill="#00102B"/><rect class="bb-eye" x="50" y="23" width="10" height="21" rx="5" fill="#00102B"/>'
+         '<g class="bb-face"><rect class="bb-eye" x="26" y="23" width="10" height="21" rx="5" fill="#00102B"/><rect class="bb-eye" x="50" y="23" width="10" height="21" rx="5" fill="#00102B"/></g>'
          '<path class="bb-smile" d="M24.67 57A22 22 0 0 0 61.33 57" fill="none" stroke="#00102B" stroke-width="10" stroke-linecap="round">'
-         '<animate attributeName="d" begin="indefinite" dur="0.6s" values="M24.67 57A22 22 0 0 0 61.33 57;M19.82 51.87A25 25 0 0 0 66.18 51.87;M19.82 51.87A25 25 0 0 0 66.18 51.87;M24.67 57A22 22 0 0 0 61.33 57" keyTimes="0;.3;.7;1"/></path></g>'
+         '<animate attributeName="d" begin="indefinite" dur="0.6s" values="M24.67 57A22 22 0 0 0 61.33 57;M19.82 51.87A25 25 0 0 0 66.18 51.87;M19.82 51.87A25 25 0 0 0 66.18 51.87;M24.67 57A22 22 0 0 0 61.33 57" keyTimes="0;.3;.7;1"/></path>'
          '</g></svg>')
 
 # The hero demo: one iPhone spins in beside the headline, then plays the app's real screens in order, from
@@ -254,7 +254,19 @@ function hop(){if(leaving)return;if(ready&&hops>0&&performance.now()-born>1000)r
 hops++;var tilt=(hops%2?-1:1)*.07;setTimeout(smile,120);
 rig.animate([{transform:T(0,1,1)},{transform:T(0,1.12,.86),offset:.16},{transform:T(-38,.94,1.08,tilt),offset:.46},{transform:T(0,.98,1.03),offset:.74},{transform:T(0,1.1,.9),offset:.86},{transform:T(0,1,1)}],{duration:820,easing:'ease-in-out'})
 .onfinish=function(){blink(.12);setTimeout(hop,ready?150:550)}}
-function leave(){leaving=true;blink(0,eyes[0],.22);smile();
+// the way out: the navy fades while it crouches, hops and flips into the logo's Buddy, landing exactly on it
+function leave(){leaving=true;smile();
+var t=document.querySelector('.sd-buddy'),svg=box.querySelector('svg'),r=t&&t.getBoundingClientRect(),s=svg.getBoundingClientRect();
+if(!r||!r.width||r.bottom<0||r.top>innerHeight)return pop();
+var dx=r.left+r.width/2-(s.left+s.width/2),dy=r.top+r.height/2-(s.top+s.height/2),k=r.width/s.width,f=[],i,u,e;
+for(i=0;i<=30;i++){u=i/30;e=u<.5?2*u*u:1-Math.pow(2-2*u,2)/2;
+f.push({transform:'translate('+dx*u+'px,'+(dy*u-600*u*(1-u))+'px) rotate('+((dx<0?-360:360)*e)+'deg) scale('+(1+(k-1)*u)+')'})}
+rig.animate([{transform:T(0,1,1)},{transform:T(0,1.16,.82)}],{duration:170,easing:'ease-out',fill:'forwards'}).onfinish=function(){
+rig.animate([{transform:T(0,1.16,.82)},{transform:T(0,.92,1.1),offset:.25},{transform:T(0,1,1)}],{duration:860,easing:'ease-out',fill:'forwards'});
+box.animate([{backgroundColor:'rgba(0,16,43,1)'},{backgroundColor:'rgba(0,16,43,0)'}],{duration:700,easing:'ease-in-out',fill:'forwards'});
+svg.animate(f,{duration:860,easing:'linear',fill:'forwards'}).onfinish=function(){h.classList.remove('bb-intro');box.remove()}}}
+// fallback when the logo is off screen (a reload scrolled down): it pops away as before
+function pop(){blink(0,eyes[0],.22);smile();
 var a=rig.animate([{transform:T(0,1,1)},{transform:T(-6,1.06,1.06,-.06)}],{duration:220,easing:'ease-out',fill:'forwards'});
 a.onfinish=function(){rig.animate([{transform:T(-6,1.06,1.06,-.06),opacity:1},{transform:T(-4,1.5,1.5),opacity:0}],{duration:320,delay:180,easing:'ease-in',fill:'forwards'});
 box.animate([{backgroundColor:'rgba(0,16,43,1)'},{backgroundColor:'rgba(0,16,43,0)'}],{duration:320,delay:180,easing:'ease-in',fill:'forwards'})
