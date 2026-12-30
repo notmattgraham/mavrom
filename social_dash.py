@@ -74,18 +74,30 @@ PICK = '''<div class="sd-pick" role="group" aria-label="Show BrandBuddy for">
 EARLY = "<script>if(/[?&]for=agency\\b/.test(location.search))document.documentElement.dataset.sdFor='agency'</script>"
 
 
-def feats(items, also):
-    return ('<dl>' + ''.join(f'<div><dt>{t}</dt><dd>{d}</dd></div>' for t, d in items) + '</dl>'
-            '<div class="sd-also"><h3>Also in the hub</h3><ul>' + ''.join(f'<li>{a}</li>' for a in also) + '</ul></div>')
+# Line icons for the feature list, one per item (24px grid, drawn with the stroke in css)
+FICON = {
+    'record': '<rect x="2.5" y="6" width="13" height="12" rx="2.5"/><path d="M15.5 10.5 21.5 7v10l-6-3.5z"/>',
+    'edit': '<circle cx="6" cy="6" r="2.75"/><circle cx="6" cy="18" r="2.75"/><path d="M8.2 7.7 20 18M8.2 16.3 20 6"/>',
+    'approve': '<circle cx="12" cy="12" r="9.5"/><path d="m7.75 12.5 2.75 2.75 5.75-6"/>',
+    'every': '<circle cx="18" cy="5.5" r="2.75"/><circle cx="6" cy="12" r="2.75"/><circle cx="18" cy="18.5" r="2.75"/><path d="m8.4 13.3 7.2 3.9M15.6 6.8l-7.2 3.9"/>',
+    'stats': '<path d="M3 20.5h18M6.5 20.5V13M12 20.5V5M17.5 20.5v-10"/>',
+    'comments': '<path d="M20.5 11.5a8.5 8.5 0 0 1-12.4 7.55L3.5 20.5l1.45-4.4A8.5 8.5 0 1 1 20.5 11.5z"/>',
+}
+
+
+def feats(items):
+    def ico(k):
+        return (f'<svg class="sd-fi" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">{FICON[k]}</svg>' if k else '')
+    return '<dl>' + ''.join(f'<div>{ico(k)}<dt>{t}</dt><dd>{d}</dd></div>' for t, d, *rest in items for k in [rest[0] if rest else '']) + '</dl>'
 
 
 C_FEAT = [
-    ('Record in the app', 'Record right in the app, or upload from your camera roll.'),
-    ('Edited for you', 'Each video comes back edited and captioned, ready for one tap.'),
-    ('Nothing posts without you', 'Approve, reject or revise each cut. Trim it or fix its captions first.'),
-    ('Every platform at once', 'Approved videos go out to Instagram, TikTok, YouTube and Facebook at the same time, or on a schedule you set ahead, trial reels included.'),
-    ('Analytics', 'Views, followers and engagement on every account, in one place.'),
-    ('Comments', 'Read and answer comments from every platform without opening each app.'),
+    ('Record in the app', 'Record right in the app, or upload from your camera roll.', 'record'),
+    ('Edited for you', 'Each video comes back edited and captioned, ready for one tap.', 'edit'),
+    ('Nothing posts without you', 'Approve, reject or revise each cut. Trim it or fix its captions first.', 'approve'),
+    ('Every platform at once', 'Approved videos go out to all the platforms you use at the same time, on the schedule you want, <strong>trial reels included</strong>.', 'every'),
+    ('Analytics', 'Views, followers and engagement on every account, in one place.', 'stats'),
+    ('Comments', 'Read and answer comments from every platform without opening each app.', 'comments'),
 ]
 A_FEAT = [
     ('Your own branded app', 'Your name, logo, icon and colors. Clients never see ours.'),
@@ -171,13 +183,13 @@ AG_CLIENT = f'''<section class="band sd-side sd-client sd-v" data-for="agency" i
 </div>
 </section>
 ''' if AGENCY else ''
-AG_FEAT = f'''<div class="sd-v" data-for="agency">{feats(A_FEAT, ['Team roles', 'Monthly branded PDF reports', 'Works on any phone'])}</div>
+AG_FEAT = f'''<div class="sd-v" data-for="agency">{feats(A_FEAT)}</div>
 ''' if AGENCY else ''
 
 # Section two: the whole job, from record to comments, as one row of real phone screens joined by a line (no step numbers)
 FLOW = [
-    ('camera', 'Record', 'Film in the app, or upload from your camera roll.', "The app's camera, aimed at Matt at his podcast mic"),
-    ('review', 'Edited for you', 'It comes back cut and captioned. Approve it, or ask for changes.', "Review: Matt's edited clip with its hook caption, and Approve, Reject, Revise, Trim and Caption"),
+    ('camera', 'Record', 'Film in the app, or upload from your camera roll.', "The app's camera recording Matt, 4 seconds into a 30 second take"),
+    ('review', 'Edited for you', 'It comes back cut and captioned. Approve it, or ask for changes.', "Review: the same take back edited, with its hook, Your excuses are costing you money, word-by-word captions, and Approve, Reject, Revise, Caption and Share"),
     ('schedule', 'Posted everywhere', 'Every platform at once, or scheduled ahead.', 'Schedule: approved videos going out at 8 AM and 8 PM to Instagram, TikTok, YouTube and Facebook'),
     ('home', 'Tracked', 'Views, followers and likes from every account, in one place.', "Home: followers across platforms, the week's views, likes, reach and comments, and the hottest videos"),
     ('comments', 'Interact with your community', 'Read and answer comments from every platform in one place.', 'Community: comments from Instagram, TikTok, YouTube and Facebook in one inbox, with Reply, Hide and Delete'),
@@ -213,7 +225,7 @@ MAIN = f'''<section class="band sd-hero">{EARLY if AGENCY else ""}
 </section>
 {AG_BACKEND}{AG_CLIENT}<section class="band sd-feat" id="features">
 <h2>What's in it</h2>
-<div class="sd-v" data-for="creator">{feats(C_FEAT, ['Every account in one place', 'Works on any phone', 'Monthly PDF reports'])}</div>
+<div class="sd-v" data-for="creator">{feats(C_FEAT)}</div>
 {AG_FEAT}</section>
 <section class="band sd-pricing" id="pricing">
 <div class="sd-head"><h2>Pricing</h2></div>
