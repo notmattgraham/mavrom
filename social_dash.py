@@ -92,7 +92,7 @@ def feats(items):
 
 
 C_FEAT = [
-    ('Record in the app', 'Record right in the app, or upload from your camera roll.', 'record'),
+    ('Record in the app', 'Film right in the app, or upload your raw footage from your camera roll. No editing on your end.', 'record'),
     ('Edited for you', 'Each video comes back edited and captioned, ready for one tap.', 'edit'),
     ('Nothing posts without you', 'Approve, reject or revise each cut. Trim it or fix its captions first.', 'approve'),
     ('Every platform at once', 'Approved videos go out to all the platforms you use at the same time, on the schedule you want, <strong>trial reels included</strong>.', 'every'),
@@ -188,8 +188,8 @@ AG_FEAT = f'''<div class="sd-v" data-for="agency">{feats(A_FEAT)}</div>
 
 # Section two: the whole job, from record to comments, as one row of real phone screens joined by a line (no step numbers)
 FLOW = [
-    ('camera', 'Record', 'Film in the app, or upload from your camera roll.', "The app's camera recording Matt, 4 seconds into a 30 second take"),
-    ('review', 'Edited for you', 'It comes back cut and captioned. Approve it, or ask for changes.', "Review: the same take back edited, with its hook, Your excuses are costing you money, word-by-word captions, and Approve, Reject, Revise, Caption and Share"),
+    ('camera', 'Record', 'Film in the app, or upload raw footage from your camera roll.', "The app's camera recording Matt, 4 seconds into a 30 second take"),
+    ('review', 'Edited for you', 'It comes back fully edited and captioned. Approve it, or ask for changes.', "Review: the same take back edited, with its hook, Your excuses are costing you money, word-by-word captions, and Approve, Reject, Revise, Caption and Share"),
     ('schedule', 'Posted everywhere', 'Every platform at once, or scheduled ahead.', 'Schedule: approved videos going out at 8 AM and 8 PM to Instagram, TikTok, YouTube and Facebook'),
     ('home', 'Tracked', 'Views, followers and likes from every account, in one place.', "Home: followers across platforms, the week's views, likes, reach and comments, and the hottest videos"),
     ('comments', 'Interact with your community', 'Read and answer comments from every platform in one place.', 'Community: comments from Instagram, TikTok, YouTube and Facebook in one inbox, with Reply, Hide and Delete'),
