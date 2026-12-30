@@ -45,12 +45,14 @@ function leave(){leaving=true;smile();
 var t=document.querySelector('.sd-buddy'),svg=box.querySelector('svg'),r=t&&t.getBoundingClientRect(),s=svg.getBoundingClientRect();
 if(!r||!r.width||r.bottom<0||r.top>innerHeight)return pop();
 var dx=r.left+r.width/2-(s.left+s.width/2),dy=r.top+r.height/2-(s.top+s.height/2),k=r.width/s.width,f=[],i,u,e;
-for(i=0;i<=30;i++){u=i/30;e=u<.5?2*u*u:1-Math.pow(2-2*u,2)/2;
-f.push({transform:'translate('+dx*u+'px,'+(dy*u-600*u*(1-u))+'px) rotate('+((dx<0?-360:360)*e)+'deg) scale('+(1+(k-1)*u)+')'})}
-rig.animate([{transform:T(0,1,1)},{transform:T(0,1.16,.82)}],{duration:170,easing:'ease-out',fill:'forwards'}).onfinish=function(){
-rig.animate([{transform:T(0,1.16,.82)},{transform:T(0,.92,1.1),offset:.25},{transform:T(0,1,1)}],{duration:860,easing:'ease-out',fill:'forwards'});
-box.animate([{backgroundColor:'rgba(0,16,43,1)'},{backgroundColor:'rgba(0,16,43,0)'}],{duration:700,easing:'ease-in-out',fill:'forwards'});
-svg.animate(f,{duration:860,easing:'linear',fill:'forwards'}).onfinish=function(){h.classList.remove('bb-intro');box.remove()}}}
+// a real jump: straight up off the crouch, a quick full flip that finishes just before it lands, a squash on landing
+for(i=0;i<=30;i++){u=i/30;e=1-Math.pow(1-Math.min(1,u/.86),1.5);
+f.push({transform:'translate('+dx*u+'px,'+(dy*u-820*u*(1-u))+'px) rotate('+((dx<0?-360:360)*e)+'deg) scale('+(1+(k-1)*u)+')'})}
+rig.animate([{transform:T(0,1,1)},{transform:T(0,1.22,.74)}],{duration:130,easing:'ease-in',fill:'forwards'}).onfinish=function(){
+rig.animate([{transform:T(0,1.22,.74)},{transform:T(0,.84,1.2),offset:.12},{transform:T(0,1,1),offset:.45},{transform:T(0,1,1)}],{duration:560,fill:'forwards'});
+box.animate([{backgroundColor:'rgba(0,16,43,1)'},{backgroundColor:'rgba(0,16,43,0)'}],{duration:480,easing:'ease-in-out',fill:'forwards'});
+svg.animate(f,{duration:560,easing:'linear',fill:'forwards'}).onfinish=function(){
+rig.animate([{transform:T(0,1.2,.8)},{transform:T(0,.96,1.04),offset:.6},{transform:T(0,1,1)}],{duration:240,easing:'ease-out',fill:'forwards'}).onfinish=function(){h.classList.remove('bb-intro');box.remove()}}}}
 // fallback when the logo is off screen (a reload scrolled down): it pops away as before
 function pop(){blink(0,eyes[0],.22);smile();
 var a=rig.animate([{transform:T(0,1,1)},{transform:T(-6,1.06,1.06,-.06)}],{duration:220,easing:'ease-out',fill:'forwards'});
@@ -146,6 +148,6 @@ setTimeout(hop,150)})()</script>
 <div class="cal-frame"><p class="cal-wait">Loading times</p></div>
 </dialog>
 
-<script src="js/site.js?v=796ae533d9"></script>
+<script src="js/site.js?v=bb96405fc2"></script>
 </body>
 </html>

@@ -149,7 +149,8 @@
     const T = (dy, sx, sy, tilt) => `translateY(${dy || 0}px) rotate(${tilt || 0}rad) scale(${sx},${sy})`;
     const smile = () => { try { grin.beginElement(); } catch (e) {} };
     const blink = (after) => eyes.forEach((e) => e.animate([{ transform: "scaleY(1)" }, { transform: "scaleY(.12)", offset: 0.4 }, { transform: "scaleY(1)" }], { duration: 260, delay: after || 0 }));
-    const bounce = (up) => rig.animate([{ transform: T(0, 1, 1) }, { transform: T(0, 1.1, 0.88), offset: 0.18 }, { transform: T(-up, 0.95, 1.06, -0.06), offset: 0.5 }, { transform: T(0, 1.08, 0.9), offset: 0.82 }, { transform: T(0, 1, 1) }], { duration: 650, easing: "ease-in-out" });
+    // a hop in place, with weight: crouch, pop up (slowing), drop (speeding up), squash
+    const bounce = (up) => rig.animate([{ transform: T(0, 1, 1) }, { transform: T(0, 1.16, 0.82), offset: 0.16, easing: "cubic-bezier(.25,.7,.45,1)" }, { transform: T(-up, 0.95, 1.07), offset: 0.52, easing: "cubic-bezier(.55,0,.8,.35)" }, { transform: T(0, 1.18, 0.8), offset: 0.84 }, { transform: T(0, 1, 1) }], { duration: 470 });
 
     // Where it can be: the logo, the top edge of each shown section after the hero (alternating right, left), the button
     const stops = () => {
@@ -202,7 +203,8 @@
       const dx = px - cx, dy = py - cy, d = Math.hypot(dx, dy) || 1, k = Math.min(1, d / 160);
       face.style.transform = `translate(${((dx / d) * 6 * k).toFixed(2)}px,${((dy / d) * 5 * k).toFixed(2)}px)`;
       // the mouse comes close: a grin and a little hop hello
-      if (mouse && d < r.width * 0.9 && !busy && performance.now() - hiAt > 4000) { hiAt = performance.now(); smile(); bounce(18); }
+      // the mouse comes onto it: it hops out of the way
+      if (mouse && !busy && at && Math.abs(dx) < r.width * 0.62 && Math.abs(py - (r.top + r.height / 2)) < r.height * 0.62 && performance.now() - hiAt > 500) { hiAt = performance.now(); dodge(); }
     };
     const aim = () => { if (!fraf) fraf = requestAnimationFrame(look); };
     addEventListener("pointermove", (e) => {
@@ -265,7 +267,19 @@
       if (list[i].kind === "btn") return { i, ride: false };
       return { i, ride: staying ? !seen : !well };
     };
-    const spot = (st) => (st.ride ? ride(list[st.i].side) : perch(list[st.i]));
+    const base = (st) => (st.ride ? ride(list[st.i].side) : perch(list[st.i]));
+    const spot = (st) => { const p = base(st); return st.off ? { x: p.x + st.off, y: p.y, w: p.w } : p; };
+    // Dodging the mouse: a few spots near where it stands, side by side, toward the middle of the page;
+    // it hops to the one farthest from the pointer (over it if need be)
+    const dodge = () => {
+      const p = base(state), vw = document.documentElement.clientWidth, sx = state.ride ? 0 : scrollX, s = list[state.i];
+      const dir = s.side === "right" ? -1 : 1, step = p.w * 1.35;
+      const all = s.kind === "btn" ? [0, step, step * 2] : [0, dir * step, dir * step * 2, -dir * step * 0.9];
+      const ok = all.filter((o) => o !== (state.off || 0) && p.x - sx + o > 6 && p.x - sx + o + p.w < vw - 6);
+      if (!ok.length) return bounce(18);
+      const far = ok.map((o) => [Math.abs(p.x - sx + o + p.w / 2 - px), o]).sort((a, b) => b[0] - a[0]);
+      go({ i: state.i, ride: state.ride, off: far[0][1] }, true);
+    };
     const settle = () => {
       clearInterval(idle);
       if (state.ride || list[state.i].kind !== "btn") return;
@@ -273,6 +287,8 @@
       const s = list[state.i], b = s.el;
       const nudge = () => {
         if (busy) return;
+        // dodged away from the button: hop back to it first
+        if (state.off) return go({ i: state.i, ride: state.ride, off: 0 }, true);
         b.classList.remove("bb-nudge"); void b.offsetWidth; b.classList.add("bb-nudge");
         smile();
         const lx = s.top ? -3 : -6, ly = s.top ? 5 : 1;
@@ -290,37 +306,40 @@
       setTimeout(nudge, 400);
       idle = setInterval(nudge, 3200);
     };
-    const go = (to) => {
+    const go = (to, quick) => {
       busy = true; clearInterval(idle);
       // a hop to a stop flies over the page; a hop to the riding spot flies over the screen
       const wasFixed = hopper.classList.contains("ride"), fx = to.ride, off = fx ? 0 : scrollY;
       const a = { x: at.x, y: at.y + (wasFixed ? scrollY : 0) - (fx ? scrollY : 0), w: at.w };
       const b = spot(to);
       place(a, fx);
-      const dx = b.x - a.x, dist = Math.hypot(dx, b.y - a.y);
-      const top = Math.min(a.y, b.y);
-      const peak = Math.min(top - 24, Math.max(top - (60 + Math.min(140, Math.abs(dx) * 0.18)), off + 16));
-      const c = 2 * peak - (a.y + b.y) / 2;
-      const dur = 700 + Math.min(600, dist * 0.3), frames = [];
-      for (let i = 0; i <= 24; i++) {
-        const t = i / 24, u = 1 - t;
-        frames.push({ transform: `translate(${a.x + dx * t}px,${u * u * a.y + 2 * t * u * c + t * t * b.y}px) scale(${(a.w + (b.w - a.w) * t) / W})` });
+      // real gravity: it launches fast, slows to the top of the arc, and drops faster and faster to land.
+      // Arcs are low; the time comes from the fall, so long drops are quick too.
+      const dx = b.x - a.x, h = (b.w * H) / W, G = 4200;
+      const top = Math.min(a.y, b.y), rise = quick ? h * 0.75 : 26 + Math.min(70, Math.abs(dx) * 0.1);
+      const peak = Math.max(top - rise, Math.min(top - 12, off + 16));
+      const tu = Math.sqrt((2 * (a.y - peak)) / G), td = Math.sqrt((2 * (b.y - peak)) / G), dur = (tu + td) * 1000, frames = [];
+      for (let i = 0; i <= 30; i++) {
+        const t = ((tu + td) * i) / 30;
+        frames.push({ transform: `translate(${a.x + (dx * i) / 30}px,${peak + (G / 2) * (t - tu) ** 2}px) scale(${b.w / W})` });
       }
       smile();
-      rig.animate([{ transform: T(0, 1, 1) }, { transform: T(0, 1.12, 0.86) }], { duration: 130, easing: "ease-out" });
+      rig.animate([{ transform: T(0, 1, 1) }, { transform: T(0, 1.18, 0.8) }], { duration: 110, easing: "ease-in" });
       setTimeout(() => {
-        rig.animate([{ transform: T(0, 0.92, 1.1, dx < 0 ? 0.12 : -0.12) }, { transform: T(0, 1, 1, dx < 0 ? -0.1 : 0.1), offset: 0.55 }, { transform: T(0, 0.96, 1.05) }], { duration: dur, easing: "ease-in-out" });
+        const lean = dx < 0 ? -1 : 1;
+        rig.animate([{ transform: T(0, 0.86, 1.16, -0.12 * lean) }, { transform: T(0, 1, 1, 0.06 * lean), offset: 0.35 }, { transform: T(0, 1, 1, 0.08 * lean), offset: 0.8 }, { transform: T(0, 0.94, 1.07) }], { duration: dur });
         const flight = hopper.animate(frames, { duration: dur, easing: "linear" });
         const follow = () => { if (flight.playState === "running" || flight.playState === "paused") { look(); requestAnimationFrame(follow); } };
         requestAnimationFrame(follow);
         flight.onfinish = () => {
           state = to; at = spot(to); place(at, to.ride); aim();
-          rig.animate([{ transform: T(0, 1.14, 0.84) }, { transform: T(0, 1, 1) }], { duration: 260, easing: "ease-out" });
-          blink(300);
+          // lands with weight
+          rig.animate([{ transform: T(0, 1.22, 0.76) }, { transform: T(0, 0.96, 1.05), offset: 0.55 }, { transform: T(0, 1, 1) }], { duration: 300, easing: "ease-out" });
+          blink(260);
           busy = false; settle();
           check();
         };
-      }, 130);
+      }, 110);
     };
     // also re-measures the spot, so it stays put when the page shifts (images, fonts)
     const check = () => {
