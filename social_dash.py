@@ -53,7 +53,7 @@ def feats(items, also):
 
 C_FEAT = [
     ('Record in the app', 'Record right in the app, or upload from your camera roll.'),
-    ('Edited for you', 'Each video comes back edited, ready for you to review.'),
+    ('Edited for you', 'Each video comes back edited and captioned, ready for one tap.'),
     ('Nothing posts without you', 'Approve, reject or revise each cut. Trim it or fix its captions first.'),
     ('Scheduling', 'Approved videos post to Instagram, TikTok, YouTube and Facebook on a schedule, including trial reels.'),
     ('Analytics', 'Views and followers gained on each account, month by month.'),
@@ -135,6 +135,7 @@ MAIN = f'''<section class="band sd-hero">{EARLY if AGENCY else ""}
 <div class="sd-intro">
 <div class="sd-lock"><img class="sd-logo" src="assets/brandbuddy/brandbuddy-on-navy.svg" width="640" height="106" alt="BrandBuddy"><span class="sd-byline">by <img class="sd-mark" src="assets/mavrom-logo-white.webp" width="480" height="76" alt="Mavrom"></span></div>
 <h1>A fully automated content agency <span class="bb-key">in your pocket.</span></h1>
+<p class="sd-sub sd-v" data-for="creator">Film it, tap Approve, and it's edited and posted everywhere. Your personal brand, one tap at a time.</p>
 {STORE}
 {PICK if AGENCY else ""}
 </div>
@@ -144,8 +145,8 @@ MAIN = f'''<section class="band sd-hero">{EARLY if AGENCY else ""}
 </div>
 {AG_STAGE}</section>
 {AG_BRAND}<section class="band sd-side sd-rec sd-v" data-for="creator" id="record">
-<div class="sd-head"><h2>Record it right in the app</h2>
-<p>Tap Record, film, then tap Use video. It goes straight to editing.</p></div>
+<div class="sd-head"><h2>Hit record. That's your part.</h2>
+<p>Film in the app and tap Use video. Editing, captions and posting happen from there.</p></div>
 <div class="sd-phones">
 <figure>{phone("record-entry", "Review on a phone with nothing left to review: You're all caught up, with View schedule, Record a video and Your style buttons, and the record button in the tab bar")}<figcaption><strong>Record a video</strong></figcaption></figure>
 <figure>{phone("record-recording", "The in-app camera on a phone, recording Matt Graham at his podcast mic, 0:05 on the timer")}<figcaption><strong>Recording</strong></figcaption></figure>
@@ -153,8 +154,8 @@ MAIN = f'''<section class="band sd-hero">{EARLY if AGENCY else ""}
 </div>
 </section>
 <section class="band sd-screens sd-v" data-for="creator">
-<div class="sd-head"><h2>Your phone does the work</h2>
-<p>Review, schedule and track from anywhere.</p></div>
+<div class="sd-head"><h2>Posting takes one tap</h2>
+<p>Approve a cut and it's scheduled to every account. Nothing goes out without your OK.</p></div>
 <div class="sd-phones">
 <figure>{phone("review", "Review on a phone: a demo client's trainer intro full screen, with Approve and Revise")}<figcaption><strong>Review</strong></figcaption></figure>
 <figure>{phone("schedule", "Schedule on a phone: posting on, and Matt's approved videos set for 8 AM and 8 PM as trial reels and main feed posts on Instagram, TikTok, YouTube and Facebook")}<figcaption><strong>Schedule</strong></figcaption></figure>
@@ -177,7 +178,7 @@ AG_CTA_H = '''<h2 class="sd-v" data-for="agency">Want it for your agency?</h2>
 AG_CTA_P = '''<p class="sd-v" data-for="agency">BrandBuddy isn't open to the public yet. Tell us about your agency and we'll walk you through it.</p>''' if AGENCY else ''
 BAND = f'''<section class="band sd-cta" id="access">
 <div><p class="kicker">Early access</p>
-<h2 class="sd-v" data-for="creator">Want it for your channel?</h2>
+<h2 class="sd-v" data-for="creator">Build your brand with one tap.</h2>
 {AG_CTA_H}<p class="sd-v" data-for="creator">BrandBuddy isn't open to the public yet. Tell us what you make and we'll walk you through it.</p>
 {AG_CTA_P}</div>
 <div><a class="btn" href="#access" data-book="social-dash">{CTA}</a></div>
