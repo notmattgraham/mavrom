@@ -504,3 +504,7 @@ html.bb-intro .bb-splash{display:flex;position:fixed;inset:0;z-index:1000;align-
 .bb-rig{transform-box:view-box;transform-origin:45px 104px}
 .bb-eye{transform-box:fill-box;transform-origin:center}
 @keyframes bb-gone{to{opacity:0;visibility:hidden}}
+/* Apple's App Store badge under the BrandBuddy headline: Apple's artwork, shown whole at 40px tall or more, with clear space around it */
+.sd-store{display:block;width:auto;height:48px;margin:4px 0 8px}
+.sd-store-link{display:inline-block}
+@media(max-width:760px){.sd-store{height:44px}}

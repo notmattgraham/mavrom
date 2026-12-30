@@ -15,6 +15,11 @@ CTA = 'Request early access'
 # The agency owner view (toggle, agency sections, Agency plan) is off for now: the page shows the creator view only.
 # Set True to bring back the toggle and ?for=agency.
 AGENCY = False
+# Apple's official "Download on the App Store" badge (black, US English), as downloaded from Apple's marketing tools.
+# Never redraw or alter it. It links nowhere until BrandBuddy has an App Store page: put that address in APP_STORE_URL.
+APP_STORE_URL = ''
+_badge = '<img class="sd-store" src="assets/brandbuddy/app-store-badge.svg" width="120" height="40" alt="Download on the App Store">'
+STORE = f'<a class="sd-store-link" href="{APP_STORE_URL}">{_badge}</a>' if APP_STORE_URL else _badge
 
 
 def browser(name, alt, sizes, lazy=True):
@@ -130,6 +135,7 @@ MAIN = f'''<section class="band sd-hero">{EARLY if AGENCY else ""}
 <div class="sd-intro">
 <div class="sd-lock"><img class="sd-logo" src="assets/brandbuddy/brandbuddy-on-navy.svg" width="640" height="106" alt="BrandBuddy"><span class="sd-byline">by <img class="sd-mark" src="assets/mavrom-logo-white.webp" width="480" height="76" alt="Mavrom"></span></div>
 <h1>A fully automated content agency <span class="bb-key">in your pocket.</span></h1>
+{STORE}
 {PICK if AGENCY else ""}
 </div>
 <div class="sd-stage sd-v" data-for="creator">
