@@ -204,7 +204,7 @@ MAIN = f'''<section class="band sd-hero">{EARLY if AGENCY else ""}
 {AG_STAGE}</section>
 {AG_BRAND}<section class="band sd-flow sd-v" data-for="creator" id="record">
 <div class="sd-head"><h2>You hit record. That's it.</h2>
-<p>No more jumping between apps, editing videos, checking numbers on every platform and answering comments one by one. BrandBuddy does all of it, in one place.</p></div>
+<p>No more jumping between apps, editing videos, checking numbers on every platform and answering comments one by one.<br class="sd-br"> BrandBuddy does all of it, in <strong>one place</strong>.</p></div>
 <ol class="sd-path">{FLOW_ITEMS}</ol>
 <p class="sd-note">Matt Graham's own BrandBuddy.</p>
 </section>
