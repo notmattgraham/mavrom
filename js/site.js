@@ -219,6 +219,9 @@
       quietAt = performance.now();
       if (e.pointerType === "mouse") return;
       px = e.clientX; py = e.clientY; look(); clearTimeout(tapT);
+      // a tap on it: it hops out of the way, as it does from the mouse (a finger's width of slack around it)
+      const r = hopper.getBoundingClientRect();
+      if (!busy && at && px > r.left - 14 && px < r.right + 14 && py > r.top - 14 && py < r.bottom + 14) dodge();
       tapT = setTimeout(() => { px = null; face.style.transform = ""; }, 1400);
     }, { passive: true });
     // links and buttons get a grin; the early access buttons get a happy hop
@@ -272,6 +275,8 @@
     // Dodging the mouse: a few spots near where it stands, side by side, toward the middle of the page;
     // it hops to the one farthest from the pointer (over it if need be)
     const dodge = () => {
+      // in the logo it stays put; dodging starts with its first hop down the page
+      if (list[state.i].kind === "logo" && !state.ride) return;
       const p = base(state), vw = document.documentElement.clientWidth, sx = state.ride ? 0 : scrollX, s = list[state.i];
       const dir = s.side === "right" ? -1 : 1, step = p.w * 1.35;
       const all = s.kind === "btn" ? [0, step, step * 2] : [0, dir * step, dir * step * 2, -dir * step * 0.9];
