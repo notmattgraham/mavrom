@@ -246,20 +246,17 @@
     }, 1000);
 
     let list = stops(), state = null, at = null, busy = false, idle = 0;
-    // which stop you're at: it leaves the logo as the logo nears the top of the screen; each later stop is
-    // taken once it's well into view
+    // which stop you're at: it stays in the logo until the logo is 90% gone (under the header, if the header
+    // stays on screen), so nobody sees an empty logo; each later stop is taken once it's well into view
     const want = () => {
       const doc = document.documentElement;
       if (scrollY + innerHeight >= doc.scrollHeight - 4) return list.length - 1;
       if (scrollY < 40) return 0;
       const lb = box.getBoundingClientRect();
-      // on phones it waits until the logo is 90% gone (under the header), so nobody sees an empty logo
-      if (document.documentElement.clientWidth < 760) {
-        const hd = document.querySelector("header"), sticky = hd && /fixed|sticky/.test(getComputedStyle(hd).position);
-        const edge = sticky ? Math.max(0, hd.getBoundingClientRect().bottom) : 0;
-        if (lb.bottom > edge + lb.height * 0.1) return 0;
-      }
-      let k = lb.top < 90 ? 1 : 0;
+      const hd = document.querySelector("header"), sticky = hd && /fixed|sticky/.test(getComputedStyle(hd).position);
+      const edge = sticky ? Math.max(0, hd.getBoundingClientRect().bottom) : 0;
+      if (lb.bottom > edge + lb.height * 0.1) return 0;
+      let k = 1;
       list.forEach((s, i) => {
         if (!i) return;
         const top = s.kind === "line" ? s.sec.getBoundingClientRect().top : s.el.getBoundingClientRect().top;
