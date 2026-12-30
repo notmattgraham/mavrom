@@ -56,6 +56,7 @@ _chips = ''.join(f'<button type="button" data-go="{lab}">{lab}</button>' for lab
 DEMO = f'''<div class="sd-demo sd-v" data-for="creator">
 <div class="sd-spin"><div class="sd-phone"><div class="sd-screen">{_shots}</div></div></div>
 <div class="sd-steps" role="group" aria-label="App demo">{_chips}<button type="button" class="sd-pause" aria-label="Pause the demo" aria-pressed="false"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path class="i-pause" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/><path class="i-play" d="M8 5v14l11-7z"/></svg></button></div>
+<div class="sd-store-low">{STORE}</div>
 </div>'''
 
 # Two views of one page: ?for=creator (the default) and ?for=agency. Elements marked data-for show in one
@@ -174,7 +175,7 @@ MAIN = f'''<section class="band sd-hero">{EARLY if AGENCY else ""}
 <div class="sd-lock"><img class="sd-logo" src="assets/brandbuddy/brandbuddy-on-navy.svg" width="640" height="106" alt="BrandBuddy"><span class="sd-byline">by <img class="sd-mark" src="assets/mavrom-logo-white.webp" width="480" height="76" alt="Mavrom"></span></div>
 <h1>A fully automated content agency <span class="bb-key">in your pocket.</span></h1>
 <p class="sd-sub sd-v" data-for="creator">Record, review, and everything else is done for you.</p>
-{STORE}
+<div class="sd-store-top">{STORE}</div>
 {PICK if AGENCY else ""}
 </div>
 {DEMO}

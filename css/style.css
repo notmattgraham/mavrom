@@ -534,3 +534,6 @@ body.bb .btn{border-radius:99px}
 .sd-hero{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
 @media(max-width:760px){.sd-hero{grid-template-columns:1fr}.sd-demo{margin-top:8px}}
 @media(prefers-reduced-motion:reduce){.sd-demo.go .sd-spin{animation:none}.sd-demo .sd-screen img{transition:none}}
+/* App Store badge: beside the headline on desktop, under the demo on phones (one shows at a time) */
+.sd-store-low{display:none}
+@media(max-width:760px){.sd-store-top{display:none}.sd-store-low{display:block;margin-top:6px}}
