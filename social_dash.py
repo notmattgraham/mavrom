@@ -5,6 +5,9 @@ shots (sd-p-record-*) are the real in-app recorder, built but not yet deployed: 
 
 IMG = 'assets/social-dash/'
 CTA = 'Request early access'
+# The agency owner view (toggle, agency sections, Agency plan) is off for now: the page shows the creator view only.
+# Set True to bring back the toggle and ?for=agency.
+AGENCY = False
 
 
 def browser(name, alt, sizes, lazy=True):
@@ -65,24 +68,15 @@ plans = ''.join(
     f'<div class="sd-plan" data-plan="{k}"><h3>{n}</h3><p class="sd-for">{who}</p>'
     f'<p class="sd-price"><span>${p}</span>/month</p><ul>' + ''.join(f'<li>{i}</li>' for i in items) + '</ul>'
     f'<a class="btn" href="#access" data-book="social-dash-plan-{k}">{CTA}</a></div>'
-    for k, n, p, who, items in PLANS)
+    for k, n, p, who, items in PLANS if AGENCY or k == 'creator')
 
-MAIN = f'''<section class="band sd-hero">{EARLY}
-<div class="sd-intro">
-<div class="sd-lock"><img class="sd-logo" src="assets/brandbuddy/brandbuddy-on-navy.svg" width="640" height="106" alt="BrandBuddy"><span class="sd-byline">by <img class="sd-mark" src="assets/mavrom-logo-white.webp" width="480" height="76" alt="Mavrom"></span></div>
-<h1>A fully automated content agency <span class="bb-key">in your pocket.</span></h1>
-{PICK}
-</div>
-<div class="sd-stage sd-v" data-for="creator">
-{browser("review-matt", "BrandBuddy on a laptop: Review, playing Matt Graham's video, with his notes and Approve and Revise buttons", "(max-width: 760px) 92vw, (max-width: 1240px) 52vw, 640px", lazy=False)}
-{phone("review", "BrandBuddy on a phone, white-labeled for The Matt Graham Podcast: Review, with Matt's video full screen, its captions, and Approve, Reject, Revise, Trim and Caption", lazy=False)}
-</div>
-<div class="sd-stage sd-v" data-for="agency">
+# Agency-only parts of the page, shown only while AGENCY is on
+AG_STAGE = f'''<div class="sd-stage sd-v" data-for="agency">
 {browser("clients", "BrandBuddy on a laptop: the Clients list, each client with videos to review, in editing and approved, and unread messages", "(max-width: 760px) 92vw, (max-width: 1240px) 52vw, 640px")}
 {phone("record-entry", "The client portal on a phone: Record and Upload buttons, a notes field for the editor, and the client's videos by stage")}
 </div>
-</section>
-<section class="band sd-brand sd-v" data-for="agency" id="white-label">
+''' if AGENCY else ''
+AG_BRAND = f'''<section class="band sd-brand sd-v" data-for="agency" id="white-label">
 <div>
 <p class="kicker">White label</p>
 <h2>Your name on everything. Clients never see ours.</h2>
@@ -97,7 +91,46 @@ MAIN = f'''<section class="band sd-hero">{EARLY}
 <figure>{browser("branding", "Settings, Branding: a demo agency called Joe's Agency, with its own logo, an orange look and the live preview applied to the whole app", "(max-width: 760px) 92vw, (max-width: 1240px) 54vw, 680px")}
 <figcaption>Settings, Branding. The whole app takes on your look as you choose it.</figcaption></figure>
 </section>
-<section class="band sd-side sd-rec sd-v" data-for="creator" id="record">
+''' if AGENCY else ''
+AG_BACKEND = f'''<section class="band sd-screens sd-v" data-for="agency" id="backend">
+<div class="sd-head"><h2>Your agency's backend</h2>
+<p>Every client in one list. Open one to see their videos, chat and setup.</p></div>
+<div class="sd-desk two">
+<figure>{browser("client", "One client, Northside Fitness, open on a laptop: Videos, Chat and Setup tabs, a drop zone, and each video by stage", "(max-width: 760px) 92vw, (max-width: 1240px) 46vw, 600px")}
+<figcaption><strong>One client.</strong> Their videos, chat and setup.</figcaption></figure>
+<figure>{browser("review-matt", "Review on a laptop: a cut playing, with the client's notes and Approve and Revise buttons", "(max-width: 760px) 92vw, (max-width: 1240px) 46vw, 600px")}
+<figcaption><strong>Team review.</strong> Approve or revise each cut before your client sees it.</figcaption></figure>
+</div>
+</section>
+''' if AGENCY else ''
+AG_CLIENT = f'''<section class="band sd-side sd-client sd-v" data-for="agency" id="client">
+<div class="sd-head"><h2>What your client sees</h2>
+<p>A private portal with your name on it. Nothing else.</p></div>
+<div class="sd-desk">
+<figure class="wide">{browser("portal", "The client portal on a laptop: a drop zone for raw videos, a notes field, and the client's videos grouped by stage", "(max-width: 960px) 92vw, (max-width: 1240px) 56vw, 740px")}
+<figcaption><strong>Send footage.</strong> Clients record or upload raw videos, with notes for your editor.</figcaption></figure>
+<figure>{browser("player", "The client review player on a laptop: a cut playing, with its notes, version history, Approve and Request changes", "(max-width: 760px) 92vw, (max-width: 960px) 45vw, (max-width: 1240px) 36vw, 470px")}
+<figcaption><strong>Approve.</strong> Approve each cut, or ask for changes.</figcaption></figure>
+<figure>{browser("chat", "Client chat on a laptop: the client and the agency's editor talking about a video, in the client's portal", "(max-width: 760px) 92vw, (max-width: 960px) 45vw, (max-width: 1240px) 36vw, 470px")}
+<figcaption><strong>Chat.</strong> One thread with your team, inside the app.</figcaption></figure>
+</div>
+</section>
+''' if AGENCY else ''
+AG_FEAT = f'''<div class="sd-v" data-for="agency">{feats(A_FEAT, ['Team roles', 'Monthly branded PDF reports', 'Works on any phone'])}</div>
+''' if AGENCY else ''
+
+MAIN = f'''<section class="band sd-hero">{EARLY if AGENCY else ""}
+<div class="sd-intro">
+<div class="sd-lock"><img class="sd-logo" src="assets/brandbuddy/brandbuddy-on-navy.svg" width="640" height="106" alt="BrandBuddy"><span class="sd-byline">by <img class="sd-mark" src="assets/mavrom-logo-white.webp" width="480" height="76" alt="Mavrom"></span></div>
+<h1>A fully automated content agency <span class="bb-key">in your pocket.</span></h1>
+{PICK if AGENCY else ""}
+</div>
+<div class="sd-stage sd-v" data-for="creator">
+{browser("review-matt", "BrandBuddy on a laptop: Review, playing Matt Graham's video, with his notes and Approve and Revise buttons", "(max-width: 760px) 92vw, (max-width: 1240px) 52vw, 640px", lazy=False)}
+{phone("review", "BrandBuddy on a phone, white-labeled for The Matt Graham Podcast: Review, with Matt's video full screen, its captions, and Approve, Reject, Revise, Trim and Caption", lazy=False)}
+</div>
+{AG_STAGE}</section>
+{AG_BRAND}<section class="band sd-side sd-rec sd-v" data-for="creator" id="record">
 <div class="sd-head"><h2>Record it right in the app</h2>
 <p>Tap Record, film, then tap Use video. It goes straight to editing.</p></div>
 <div class="sd-phones">
@@ -116,45 +149,24 @@ MAIN = f'''<section class="band sd-hero">{EARLY}
 </div>
 <p class="sd-note">Matt Graham's own BrandBuddy, for The Matt Graham Podcast.</p>
 </section>
-<section class="band sd-screens sd-v" data-for="agency" id="backend">
-<div class="sd-head"><h2>Your agency's backend</h2>
-<p>Every client in one list. Open one to see their videos, chat and setup.</p></div>
-<div class="sd-desk two">
-<figure>{browser("client", "One client, Northside Fitness, open on a laptop: Videos, Chat and Setup tabs, a drop zone, and each video by stage", "(max-width: 760px) 92vw, (max-width: 1240px) 46vw, 600px")}
-<figcaption><strong>One client.</strong> Their videos, chat and setup.</figcaption></figure>
-<figure>{browser("review-matt", "Review on a laptop: a cut playing, with the client's notes and Approve and Revise buttons", "(max-width: 760px) 92vw, (max-width: 1240px) 46vw, 600px")}
-<figcaption><strong>Team review.</strong> Approve or revise each cut before your client sees it.</figcaption></figure>
-</div>
-</section>
-<section class="band sd-side sd-client sd-v" data-for="agency" id="client">
-<div class="sd-head"><h2>What your client sees</h2>
-<p>A private portal with your name on it. Nothing else.</p></div>
-<div class="sd-desk">
-<figure class="wide">{browser("portal", "The client portal on a laptop: a drop zone for raw videos, a notes field, and the client's videos grouped by stage", "(max-width: 960px) 92vw, (max-width: 1240px) 56vw, 740px")}
-<figcaption><strong>Send footage.</strong> Clients record or upload raw videos, with notes for your editor.</figcaption></figure>
-<figure>{browser("player", "The client review player on a laptop: a cut playing, with its notes, version history, Approve and Request changes", "(max-width: 760px) 92vw, (max-width: 960px) 45vw, (max-width: 1240px) 36vw, 470px")}
-<figcaption><strong>Approve.</strong> Approve each cut, or ask for changes.</figcaption></figure>
-<figure>{browser("chat", "Client chat on a laptop: the client and the agency's editor talking about a video, in the client's portal", "(max-width: 760px) 92vw, (max-width: 960px) 45vw, (max-width: 1240px) 36vw, 470px")}
-<figcaption><strong>Chat.</strong> One thread with your team, inside the app.</figcaption></figure>
-</div>
-</section>
-<section class="band sd-feat" id="features">
+{AG_BACKEND}{AG_CLIENT}<section class="band sd-feat" id="features">
 <h2>What's in it</h2>
 <div class="sd-v" data-for="creator">{feats(C_FEAT, ['Works on any phone', 'Monthly PDF reports'])}</div>
-<div class="sd-v" data-for="agency">{feats(A_FEAT, ['Team roles', 'Monthly branded PDF reports', 'Works on any phone'])}</div>
-</section>
+{AG_FEAT}</section>
 <section class="band sd-pricing" id="pricing">
 <div class="sd-head"><h2>Pricing</h2>
 <p>BrandBuddy isn't open to the public yet. These are the planned prices.</p></div>
 <div class="sd-plans">{plans}</div>
 </section>'''
 
+AG_CTA_H = '''<h2 class="sd-v" data-for="agency">Want it for your agency?</h2>
+''' if AGENCY else ''
+AG_CTA_P = '''<p class="sd-v" data-for="agency">BrandBuddy isn't open to the public yet. Tell us about your agency and we'll walk you through it.</p>''' if AGENCY else ''
 BAND = f'''<section class="band sd-cta" id="access">
 <div><p class="kicker">Early access</p>
 <h2 class="sd-v" data-for="creator">Want it for your channel?</h2>
-<h2 class="sd-v" data-for="agency">Want it for your agency?</h2>
-<p class="sd-v" data-for="creator">BrandBuddy isn't open to the public yet. Tell us what you make and we'll walk you through it.</p>
-<p class="sd-v" data-for="agency">BrandBuddy isn't open to the public yet. Tell us about your agency and we'll walk you through it.</p></div>
+{AG_CTA_H}<p class="sd-v" data-for="creator">BrandBuddy isn't open to the public yet. Tell us what you make and we'll walk you through it.</p>
+{AG_CTA_P}</div>
 <div><a class="btn" href="#access" data-book="social-dash">{CTA}</a></div>
 <p class="sd-by">Powered by <img class="sd-mark" src="assets/mavrom-logo-navy.webp" width="480" height="76" alt="Mavrom"></p>
 </section>'''

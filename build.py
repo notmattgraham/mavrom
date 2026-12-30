@@ -226,7 +226,7 @@ page('start', 'Building a future that values you', "Worried AI is coming for you
  'Landing page for a done-with-you program that helps working people add AI to the job they already have.',
  start.MAIN.replace('{WEDGE}', WEDGE).replace('{VSL}', vsl(VSL_URL)), band=start.BAND, cta=('#join', 'Get started'), noindex=True)
 page('dash', 'BrandBuddy by Mavrom', "A fully automated content agency in your pocket.",
- 'Product page for BrandBuddy, a video editing and posting hub by Mavrom, in early access. A toggle switches between a view for content creators and a view for agency owners, each with its own screens, features and the matching plan in the pricing.',
+ 'Product page for BrandBuddy, a video editing and posting hub by Mavrom, in early access, shown to content creators: their screens, features and the Creator plan. (social_dash.AGENCY turns on a second view for agency owners.)',
  social_dash.MAIN, band=social_dash.BAND, book=(social_dash.CTA, 'social-dash'), image='assets/brandbuddy/link-preview.jpg')
 # The old address: /social-dash forwards to /dash and keeps ?for= (and any #anchor)
 (ROOT / 'social-dash.html').write_text('''<!DOCTYPE html>
