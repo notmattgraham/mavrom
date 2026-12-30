@@ -18,12 +18,12 @@
       utm_source: "mavrom.com", utm_content: source || "" });
     if (who?.name) params.set("name", who.name);
     if (who?.email) params.set("email", who.email);
-    // Social Dash buttons (source social-dash...) ask for early access; every other button books a discovery call
+    // SocialDash buttons (source social-dash...) ask for early access; every other button books a discovery call
     const sd = (source || "").startsWith("social-dash");
-    cal.querySelector("#cal-title").textContent = sd ? "Request early access to Social Dash" : "Book a free discovery call";
+    cal.querySelector("#cal-title").textContent = sd ? "Request early access to SocialDash" : "Book a free discovery call";
     const frame = cal.querySelector(".cal-frame");
     frame.querySelector("iframe")?.remove();
-    frame.append(Object.assign(document.createElement("iframe"), { src: `${BOOKING_PAGE}?${params}`, title: sd ? "Pick a time to talk about Social Dash" : "Pick a time for your discovery call" }));
+    frame.append(Object.assign(document.createElement("iframe"), { src: `${BOOKING_PAGE}?${params}`, title: sd ? "Pick a time to talk about SocialDash" : "Pick a time for your discovery call" }));
     cal.showModal();
     cal.querySelector("[data-close]").focus();
     return true;
@@ -90,7 +90,7 @@
     wide.addEventListener("change", () => setDd(false));
   }
 
-  // /dash (Social Dash): "I'm a content creator" / "I'm an agency owner". Fades one view out and the other in,
+  // /dash (SocialDash): "I'm a content creator" / "I'm an agency owner". Fades one view out and the other in,
   // and puts ?for= in the address so each audience can be sent its own link.
   const picks = document.querySelectorAll("[data-sd-pick]");
   if (picks.length) {

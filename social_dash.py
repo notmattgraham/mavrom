@@ -1,4 +1,4 @@
-"""Copy for mavrom.com/dash (the old /social-dash redirects here). Social Dash is in early access: never say it is live or open a checkout.
+"""Copy for mavrom.com/dash (the old /social-dash redirects here). SocialDash is in early access: never say it is live or open a checkout.
 Prices are Matt's planned prices, shown as planned. Laptop screenshots use made-up demo data. Phone screenshots are real:
 Matt's own white-labeled instance (The Matt Graham Podcast), with the iOS status bar cleaned off. The record
 shots (sd-p-record-*) are the real in-app recorder, built but not yet deployed: fine under Early access."""
@@ -25,7 +25,7 @@ def phone(name, alt, lazy=True):
 # Two views of one page: ?for=creator (the default) and ?for=agency. Elements marked data-for show in one
 # view only (css: html[data-sd-for]); js/site.js swaps them with a short fade and keeps the URL in step.
 # Only real screens appear. Where a real screenshot doesn't exist yet, the page says it in words and shows nothing.
-PICK = '''<div class="sd-pick" role="group" aria-label="Show Social Dash for">
+PICK = '''<div class="sd-pick" role="group" aria-label="Show SocialDash for">
 <a href="?for=creator" data-sd-pick="creator">I'm a content creator</a><a href="?for=agency" data-sd-pick="agency">I'm an agency owner</a>
 </div>'''
 # Runs before the page paints, so a link to ?for=agency never flashes the creator view first
@@ -70,16 +70,16 @@ plans = ''.join(
 
 MAIN = f'''<section class="band sd-hero">{EARLY}
 <div class="sd-intro">
-<div class="sd-lock"><img src="{IMG}sd-wordmark.webp" width="1440" height="410" alt="Social Dash"><span class="sd-byline">by <img class="sd-mark" src="assets/mavrom-logo-white.webp" width="480" height="76" alt="Mavrom"></span></div>
+<div class="sd-lock"><img src="{IMG}sd-wordmark.webp" width="1440" height="410" alt="SocialDash"><span class="sd-byline">by <img class="sd-mark" src="assets/mavrom-logo-white.webp" width="480" height="76" alt="Mavrom"></span></div>
 <h1>{TAGLINE}</h1>
 {PICK}
 </div>
 <div class="sd-stage sd-v" data-for="creator">
-{browser("review-matt", "Social Dash on a laptop: Review, playing Matt Graham's video, with his notes and Approve and Revise buttons", "(max-width: 760px) 92vw, (max-width: 1240px) 52vw, 640px", lazy=False)}
-{phone("review", "Social Dash on a phone, white-labeled for The Matt Graham Podcast: Review, with Matt's video full screen, its captions, and Approve, Reject, Revise, Trim and Caption", lazy=False)}
+{browser("review-matt", "SocialDash on a laptop: Review, playing Matt Graham's video, with his notes and Approve and Revise buttons", "(max-width: 760px) 92vw, (max-width: 1240px) 52vw, 640px", lazy=False)}
+{phone("review", "SocialDash on a phone, white-labeled for The Matt Graham Podcast: Review, with Matt's video full screen, its captions, and Approve, Reject, Revise, Trim and Caption", lazy=False)}
 </div>
 <div class="sd-stage sd-v" data-for="agency">
-{browser("clients", "Social Dash on a laptop: the Clients list, each client with videos to review, in editing and approved, and unread messages", "(max-width: 760px) 92vw, (max-width: 1240px) 52vw, 640px")}
+{browser("clients", "SocialDash on a laptop: the Clients list, each client with videos to review, in editing and approved, and unread messages", "(max-width: 760px) 92vw, (max-width: 1240px) 52vw, 640px")}
 {phone("record-entry", "The client portal on a phone: Record and Upload buttons, a notes field for the editor, and the client's videos by stage")}
 </div>
 </section>
@@ -115,7 +115,7 @@ MAIN = f'''<section class="band sd-hero">{EARLY}
 <figure>{phone("schedule", "Schedule on a phone: posting on, with trial reels set for Instagram, TikTok, YouTube and Facebook at set times")}<figcaption><strong>Schedule</strong></figcaption></figure>
 <figure>{phone("accounts", "Accounts on a phone: each social account with its stats and settings, and views and followers gained this month")}<figcaption><strong>Accounts</strong></figcaption></figure>
 </div>
-<p class="sd-note">Matt Graham's own Social Dash, for The Matt Graham Podcast.</p>
+<p class="sd-note">Matt Graham's own SocialDash, for The Matt Graham Podcast.</p>
 </section>
 <section class="band sd-screens sd-v" data-for="agency" id="backend">
 <div class="sd-head"><h2>Your agency's backend</h2>
@@ -146,7 +146,7 @@ MAIN = f'''<section class="band sd-hero">{EARLY}
 </section>
 <section class="band sd-pricing" id="pricing">
 <div class="sd-head"><h2>Pricing</h2>
-<p>Social Dash isn't open to the public yet. These are the planned prices.</p></div>
+<p>SocialDash isn't open to the public yet. These are the planned prices.</p></div>
 <div class="sd-plans">{plans}</div>
 </section>'''
 
@@ -154,8 +154,8 @@ BAND = f'''<section class="band sd-cta" id="access">
 <div><p class="kicker">Early access</p>
 <h2 class="sd-v" data-for="creator">Want it for your channel?</h2>
 <h2 class="sd-v" data-for="agency">Want it for your agency?</h2>
-<p class="sd-v" data-for="creator">Social Dash isn't open to the public yet. Tell us what you make and we'll walk you through it.</p>
-<p class="sd-v" data-for="agency">Social Dash isn't open to the public yet. Tell us about your agency and we'll walk you through it.</p></div>
+<p class="sd-v" data-for="creator">SocialDash isn't open to the public yet. Tell us what you make and we'll walk you through it.</p>
+<p class="sd-v" data-for="agency">SocialDash isn't open to the public yet. Tell us about your agency and we'll walk you through it.</p></div>
 <div><a class="btn" href="#access" data-book="social-dash">{CTA}</a></div>
 <p class="sd-by">Powered by <img class="sd-mark" src="assets/mavrom-logo-navy.webp" width="480" height="76" alt="Mavrom"></p>
 </section>'''
