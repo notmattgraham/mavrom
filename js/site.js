@@ -67,6 +67,29 @@
     matchMedia("(min-width: 1024px)").addEventListener("change", (e) => { if (e.matches) setMenu(false); });
   }
 
+  // Header "Software" dropdown (desktop only): hover opens it and a short delay lets the mouse reach the panel;
+  // click and keyboard focus open it too, Esc closes it and puts focus back on the button
+  const dd = document.querySelector(".dd"), ddBtn = dd?.querySelector(".dd-btn");
+  if (dd && ddBtn) {
+    const wide = matchMedia("(min-width: 1024px)");
+    let ddWait, ddHover = false, ddQuiet = false;
+    const setDd = (open) => { clearTimeout(ddWait); dd.classList.toggle("open", open); ddBtn.setAttribute("aria-expanded", open); };
+    dd.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse" && wide.matches) { ddHover = true; setDd(true); } });
+    dd.addEventListener("pointerleave", (e) => {
+      if (e.pointerType !== "mouse") return;
+      ddHover = false; clearTimeout(ddWait); ddWait = setTimeout(() => setDd(false), 250);
+    });
+    ddBtn.addEventListener("click", () => setDd(ddHover || !dd.classList.contains("open")));
+    ddBtn.addEventListener("focus", () => { if (!ddQuiet && ddBtn.matches(":focus-visible")) setDd(true); });
+    dd.addEventListener("focusout", (e) => { if (!dd.contains(e.relatedTarget) && !ddHover) setDd(false); });
+    document.addEventListener("keydown", (e) => {
+      if (e.key !== "Escape" || !dd.classList.contains("open")) return;
+      setDd(false); ddQuiet = true; ddBtn.focus(); ddQuiet = false;
+    });
+    document.addEventListener("click", (e) => { if (!dd.contains(e.target)) setDd(false); });
+    wide.addEventListener("change", () => setDd(false));
+  }
+
   // /social-dash: "I'm a content creator" / "I'm an agency owner". Fades one view out and the other in,
   // and puts ?for= in the address so each audience can be sent its own link.
   const picks = document.querySelectorAll("[data-sd-pick]");

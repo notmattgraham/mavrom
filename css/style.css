@@ -476,3 +476,23 @@ html:not([data-sd-for=agency]) .sd-plan[data-plan=creator] :focus-visible,html[d
 .sd-plans{grid-template-columns:1fr;margin-top:32px}.sd-plan{padding:28px 24px}
 html[data-sd-for=agency] .sd-plan[data-plan=agency]{order:-1}}
 @media(prefers-reduced-motion:reduce){.sd-v,.sd-pick::before,.sd-plan{transition:none}}
+
+/* Header "Software" dropdown. Desktop: opens on hover, click or keyboard focus. Phone menu: a small label over its links */
+.dd{position:relative;display:flex;align-items:center}
+.dd-btn{display:inline-flex;align-items:center;gap:6px;padding:8px 0;background:none;border:0;color:#fff;font:inherit;cursor:pointer}
+.dd-btn svg{transition:transform .15s ease-out}
+.dd.open .dd-btn svg{transform:rotate(180deg)}
+.dd-label{display:none}
+.dd-panel{position:absolute;z-index:80;top:100%;left:50%;width:272px;padding-top:12px;opacity:0;visibility:hidden;transform:translate(-50%,-4px);transition:opacity .15s ease-out,transform .15s ease-out,visibility 0s linear .15s}
+.dd.open .dd-panel{opacity:1;visibility:visible;transform:translate(-50%,0);transition:opacity .15s ease-out,transform .15s ease-out}
+.top nav .dd-panel a:not(.btn){display:block;padding:14px 16px;background:#000;border:1px solid var(--hair);text-decoration:none}
+.dd-panel strong{display:block;font:500 15px var(--head);color:#fff}
+.dd-panel a span{display:block;margin-top:4px;font:400 13px/1.4 var(--body);color:#fff}
+.dd-panel a:hover strong,.dd-panel a:focus-visible strong{color:var(--blue)}
+@media(max-width:1023px){
+.dd{display:block}.dd-btn{display:none}
+.dd-label{display:block;padding:20px 0 2px;font:500 12px var(--body);letter-spacing:.08em;text-transform:uppercase;color:#fff}
+.dd-panel{position:static;width:auto;padding:0;opacity:1;visibility:visible;transform:none;transition:none}
+.top nav .dd-panel a:not(.btn){padding:13px 0;background:none;border:0;border-bottom:1px solid var(--hair)}
+.dd-panel strong{font:inherit}.dd-panel a span{display:none}}
+@media(prefers-reduced-motion:reduce){.dd-panel,.dd.open .dd-panel,.dd-btn svg{transition:none}}

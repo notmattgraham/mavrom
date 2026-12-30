@@ -75,7 +75,7 @@ def page(name, title, desc, search, main, band=None, cta=None, noindex=False, bo
 <header class="band top">
 <a class="logo" href="/"><img src="assets/mavrom-logo.png" width="912" height="209" alt="Mavrom home"></a>
 <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Open menu">{MENU}</button>
-<nav id="site-menu" aria-label="Main"><button class="menu-x" type="button" aria-label="Close menu">{CLOSE}</button><span class="n-left"><a href="/about"{cur("about")}>About</a><a href="/social-dash"{cur("social-dash")}>Social Dash</a></span><span class="n-right"><a href="/quiz"{cur("quiz")}>Quiz</a>{header_btn}{menu_btn}</span></nav>
+<nav id="site-menu" aria-label="Main"><button class="menu-x" type="button" aria-label="Close menu">{CLOSE}</button><span class="n-left"><a href="/about"{cur("about")}>About</a><span class="dd"><button class="dd-btn" type="button" aria-expanded="false" aria-controls="dd-software">Software{CHEVRON}</button><span class="dd-label">Software</span><span class="dd-panel" id="dd-software"><a href="/social-dash"{cur("social-dash")}><strong>Social Dash</strong><span>Your content agency in your pocket.</span></a></span></span></span><span class="n-right"><a href="/quiz"{cur("quiz")}>Quiz</a>{header_btn}{menu_btn}</span></nav>
 <div class="menu-scrim" aria-hidden="true"></div>
 </header>
 <main id="main">
@@ -98,6 +98,7 @@ def page(name, title, desc, search, main, band=None, cta=None, noindex=False, bo
     (ROOT / (name + '.html')).write_text(curly(out), encoding='utf-8')
 
 MENU = '<svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path class="m-open" d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2"/><path class="m-close" d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2.2"/></svg>'
+CHEVRON = '<svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>'
 CLOSE = '<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2.5"/></svg>'
 
 def quiz(h, source):
