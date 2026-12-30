@@ -186,7 +186,7 @@ FLOW = [
     ('review', 'Edited for you', 'It comes back cut and captioned. Approve it, or ask for changes.', "Review: Matt's edited clip with its hook caption, and Approve, Reject, Revise, Trim and Caption"),
     ('schedule', 'Posted everywhere', 'Every platform at once, or scheduled ahead.', 'Schedule: approved videos going out at 8 AM and 8 PM to Instagram, TikTok, YouTube and Facebook'),
     ('home', 'Tracked', 'Views, followers and likes from every account, in one place.', "Home: followers across platforms, the week's views, likes, reach and comments, and the hottest videos"),
-    ('comments', 'Interact with your community', 'Read and answer comments from every platform in one place.', 'Community: comments from every platform in one list, with Reply, Hide and Delete'),
+    ('comments', 'Interact with your community', 'Read and answer comments from every platform in one place.', 'Community: comments from Instagram, TikTok, YouTube and Facebook in one inbox, with Reply, Hide and Delete'),
 ]
 # The comments tab shows only once its demo-data screenshot (sd-p-comments.webp) is in place: the real one has real people's names
 import pathlib as _pl
