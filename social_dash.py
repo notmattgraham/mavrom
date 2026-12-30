@@ -1,4 +1,4 @@
-"""Copy for mavrom.com/dash (the old /social-dash redirects here). BrandBuddy is in early access: never say it is live or open a checkout.
+"""Copy for mavrom.com/brandbuddy (the old /dash and /social-dash redirect here). BrandBuddy is in early access: never say it is live or open a checkout.
 Prices are Matt's planned prices, shown as planned. Laptop screenshots use made-up demo data. Phone screenshots are real:
 Matt's own white-labeled instance (The Matt Graham Podcast), with the iOS status bar cleaned off. The record
 shots (sd-p-record-*) are the real in-app recorder, built but not yet deployed: fine under Early access."""
@@ -172,7 +172,7 @@ BAND = f'''<section class="band sd-cta" id="access">
 </section>'''
 
 
-# Every load of /dash, refreshes included: the BrandBuddy buddy hops, grins and blinks, then winks and pops away. A web
+# Every load of /brandbuddy, refreshes included: the BrandBuddy buddy hops, grins and blinks, then winks and pops away. A web
 # copy of the app's own opening screen (BuddySplash in the iOS app's WebSheet.swift): same shape, colors, sizes and timings.
 # INTRO_HEAD runs in <head>, before anything paints: no splash with reduced motion.
 # CSS hides it after 4s whatever happens, so a script error can never leave the page covered.

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Builds index.html, about.html, quiz.html, start.html and dash.html (BrandBuddy; social-dash.html redirects to it). Run: python3 build.py"""
+"""Builds index.html, about.html, quiz.html, start.html and brandbuddy.html (BrandBuddy; dash.html and social-dash.html redirect to it). Run: python3 build.py"""
 import re, html, pathlib, hashlib
 import start, social_dash
 ROOT = pathlib.Path(__file__).parent
@@ -61,7 +61,7 @@ def page(name, title, desc, search, main, band=None, cta=None, noindex=False, bo
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="{desc}">
 {robots}<meta name="theme-color" content="#000000">
-{QUIZ_GO if name == "quiz" else social_dash.INTRO_HEAD if name == "dash" else ""}
+{QUIZ_GO if name == "quiz" else social_dash.INTRO_HEAD if name == "brandbuddy" else ""}
 <meta property="og:title" content="{title}">
 <meta name="twitter:title" content="{title}">
 <meta property="og:description" content="{desc}">
@@ -72,12 +72,12 @@ def page(name, title, desc, search, main, band=None, cta=None, noindex=False, bo
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap">
 <link rel="stylesheet" href="css/style.css?v={ver("css/style.css")}">
 </head>
-<body{' class="bb"' if name == 'dash' else ''}>
-{social_dash.INTRO + chr(10) if name == 'dash' else ''}<a class="skip" href="#main">Skip to content</a>
+<body{' class="bb"' if name == 'brandbuddy' else ''}>
+{social_dash.INTRO + chr(10) if name == 'brandbuddy' else ''}<a class="skip" href="#main">Skip to content</a>
 <header class="band top">
 <a class="logo" href="/"><img src="assets/mavrom-logo.png" width="912" height="209" alt="Mavrom home"></a>
 <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Open menu">{MENU}</button>
-<nav id="site-menu" aria-label="Main"><button class="menu-x" type="button" aria-label="Close menu">{CLOSE}</button><span class="n-left"><a href="/about"{cur("about")}>About</a><span class="dd"><button class="dd-btn" type="button" aria-expanded="false" aria-controls="dd-software">Software{CHEVRON}</button><span class="dd-label">Software</span><span class="dd-panel" id="dd-software"><a href="/dash"{cur("dash")}><strong>BrandBuddy</strong></a></span></span></span><span class="n-right"><a href="/quiz"{cur("quiz")}>Quiz</a>{header_btn}{menu_btn}</span></nav>
+<nav id="site-menu" aria-label="Main"><button class="menu-x" type="button" aria-label="Close menu">{CLOSE}</button><span class="n-left"><a href="/about"{cur("about")}>About</a><span class="dd"><button class="dd-btn" type="button" aria-expanded="false" aria-controls="dd-software">Software{CHEVRON}</button><span class="dd-label">Software</span><span class="dd-panel" id="dd-software"><a href="/brandbuddy"{cur("brandbuddy")}><strong>BrandBuddy</strong></a></span></span></span><span class="n-right"><a href="/quiz"{cur("quiz")}>Quiz</a>{header_btn}{menu_btn}</span></nav>
 <div class="menu-scrim" aria-hidden="true"></div>
 </header>
 <main id="main">
@@ -87,12 +87,12 @@ def page(name, title, desc, search, main, band=None, cta=None, noindex=False, bo
 <footer class="band foot">
 <img src="assets/mavrom-logo.png" width="912" height="209" alt="Mavrom">
 <p class="tag">A future that still values you.</p>
-<nav aria-label="Footer"><a href="/">Home</a><a href="/quiz">AI risk assessment</a><a href="/about">About</a><a href="/dash">BrandBuddy</a></nav>
+<nav aria-label="Footer"><a href="/">Home</a><a href="/quiz">AI risk assessment</a><a href="/about">About</a><a href="/brandbuddy">BrandBuddy</a></nav>
 <p>&copy; 2026 Mavrom</p>
 </footer>
 {DIALOG}
 {CAL}
-{"" if name in ("quiz", "dash") else INVITE}
+{"" if name in ("quiz", "brandbuddy") else INVITE}
 <script src="js/site.js?v={ver("js/site.js")}"></script>
 </body>
 </html>
@@ -225,22 +225,23 @@ f'''<section class="band qz-hero" data-field>
 page('start', 'Building a future that values you', "Worried AI is coming for your job? Learn to hand AI the routine parts of the job you already have, and keep the work only you can do.",
  'Landing page for a done-with-you program that helps working people add AI to the job they already have.',
  start.MAIN.replace('{WEDGE}', WEDGE).replace('{VSL}', vsl(VSL_URL)), band=start.BAND, cta=('#join', 'Get started'), noindex=True)
-page('dash', 'BrandBuddy by Mavrom', "A fully automated content agency in your pocket.",
+page('brandbuddy', 'BrandBuddy by Mavrom', "A fully automated content agency in your pocket.",
  'Product page for BrandBuddy, a video editing and posting hub by Mavrom, in early access, shown to content creators: their screens, features and the Creator plan. (social_dash.AGENCY turns on a second view for agency owners.)',
  social_dash.MAIN, band=social_dash.BAND, book=(social_dash.CTA, 'social-dash'), image='assets/brandbuddy/link-preview.jpg')
-# The old address: /social-dash forwards to /dash and keeps ?for= (and any #anchor)
-(ROOT / 'social-dash.html').write_text('''<!DOCTYPE html>
+# Old addresses: /dash and /social-dash forward to /brandbuddy and keep ?for= (and any #anchor)
+for old in ('dash', 'social-dash'):
+    (ROOT / f'{old}.html').write_text('''<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <title>BrandBuddy by Mavrom</title>
 <meta name="robots" content="noindex">
-<link rel="canonical" href="https://mavrom.com/dash">
-<script>location.replace("/dash" + location.search + location.hash)</script>
-<meta http-equiv="refresh" content="0; url=/dash">
+<link rel="canonical" href="https://mavrom.com/brandbuddy">
+<script>location.replace("/brandbuddy" + location.search + location.hash)</script>
+<meta http-equiv="refresh" content="0; url=/brandbuddy">
 </head>
 <body>
-<p><a href="/dash">BrandBuddy is now at mavrom.com/dash</a></p>
+<p><a href="/brandbuddy">BrandBuddy is now at mavrom.com/brandbuddy</a></p>
 </body>
 </html>
 ''', encoding='utf-8')
