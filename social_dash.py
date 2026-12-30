@@ -160,12 +160,12 @@ BAND = f'''<section class="band sd-cta" id="access">
 </section>'''
 
 
-# First visit only: the BrandBuddy buddy hops, grins and blinks, then winks and pops away. A web copy of the app's
-# own opening screen (BuddySplash in the iOS app's WebSheet.swift): same shape, colors, sizes and timings.
-# INTRO_HEAD runs in <head>, before anything paints: no splash with reduced motion, or after the first visit.
+# Every load of /dash, refreshes included: the BrandBuddy buddy hops, grins and blinks, then winks and pops away. A web
+# copy of the app's own opening screen (BuddySplash in the iOS app's WebSheet.swift): same shape, colors, sizes and timings.
+# INTRO_HEAD runs in <head>, before anything paints: no splash with reduced motion.
 # CSS hides it after 4s whatever happens, so a script error can never leave the page covered.
-INTRO_HEAD = ("<script>try{if(!localStorage.getItem('bb-intro')&&!matchMedia('(prefers-reduced-motion: reduce)').matches)"
-              "{document.documentElement.classList.add('bb-intro');localStorage.setItem('bb-intro','1')}}catch(e){}</script>")
+INTRO_HEAD = ("<script>try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches)"
+              "document.documentElement.classList.add('bb-intro')}catch(e){}</script>")
 # The buddy in the logo's own 90 x 104 space: the kit's B outline (Symbol.svg), with the face drawn on top to animate
 INTRO = '''<div class="bb-splash" aria-hidden="true"><svg viewBox="0 0 90 104" width="112" height="129">
 <g class="bb-rig"><path fill="#79C4FD" transform="translate(1 1)" d="M3 20A18 18 0 0 1 21 2H59C72.255 2 83 12.745 83 26C83 33.167 79.858 39.6 74.88 44C79.858 48.4 83 54.833 83 62C83 75.255 72.255 86 59 86H30Q28 86 26.4 87.2L9.4 99.95A4 4 0 0 1 3 96.75Z"/>

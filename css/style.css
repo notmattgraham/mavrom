@@ -496,7 +496,7 @@ html[data-sd-for=agency] .sd-plan[data-plan=agency]{order:-1}}
 .bb .sd-feat{background:var(--bb-ice)}
 .bb .sd-list li::before{background:var(--bb-blue)}
 .bb .sd-brand .kicker,.bb .sd-side .kicker{color:var(--bb-blue)}
-/* BrandBuddy opening screen (first visit to /dash): the buddy on midnight over everything, gone after 4s at the latest */
+/* BrandBuddy opening screen (every load of /dash): the buddy on midnight over everything, gone after 4s at the latest */
 .bb-splash{display:none}
 html.bb-intro .bb-splash{display:flex;position:fixed;inset:0;z-index:1000;align-items:center;justify-content:center;background:#00102B;animation:bb-gone .3s 4s forwards}
 .bb-splash svg{overflow:visible}
