@@ -158,3 +158,34 @@ BAND = f'''<section class="band sd-cta" id="access">
 <div><a class="btn" href="#access" data-book="social-dash">{CTA}</a></div>
 <p class="sd-by">Powered by <img class="sd-mark" src="assets/mavrom-logo-navy.webp" width="480" height="76" alt="Mavrom"></p>
 </section>'''
+
+
+# First visit only: the BrandBuddy buddy hops, grins and blinks, then winks and pops away. A web copy of the app's
+# own opening screen (BuddySplash in the iOS app's WebSheet.swift): same shape, colors, sizes and timings.
+# INTRO_HEAD runs in <head>, before anything paints: no splash with reduced motion, or after the first visit.
+# CSS hides it after 4s whatever happens, so a script error can never leave the page covered.
+INTRO_HEAD = ("<script>try{if(!localStorage.getItem('bb-intro')&&!matchMedia('(prefers-reduced-motion: reduce)').matches)"
+              "{document.documentElement.classList.add('bb-intro');localStorage.setItem('bb-intro','1')}}catch(e){}</script>")
+# The buddy in the logo's own 90 x 104 space: the kit's B outline (Symbol.svg), with the face drawn on top to animate
+INTRO = '''<div class="bb-splash" aria-hidden="true"><svg viewBox="0 0 90 104" width="112" height="129">
+<g class="bb-rig"><path fill="#79C4FD" transform="translate(1 1)" d="M3 20A18 18 0 0 1 21 2H59C72.255 2 83 12.745 83 26C83 33.167 79.858 39.6 74.88 44C79.858 48.4 83 54.833 83 62C83 75.255 72.255 86 59 86H30Q28 86 26.4 87.2L9.4 99.95A4 4 0 0 1 3 96.75Z"/>
+<rect class="bb-eye" x="26" y="23" width="10" height="21" rx="5" fill="#00102B"/><rect class="bb-eye" x="50" y="23" width="10" height="21" rx="5" fill="#00102B"/>
+<path class="bb-smile" d="M24.67 57A22 22 0 0 0 61.33 57" fill="none" stroke="#00102B" stroke-width="10" stroke-linecap="round"><animate attributeName="d" begin="indefinite" dur="0.6s" values="M24.67 57A22 22 0 0 0 61.33 57;M19.82 51.87A25 25 0 0 0 66.18 51.87;M19.82 51.87A25 25 0 0 0 66.18 51.87;M24.67 57A22 22 0 0 0 61.33 57" keyTimes="0;.3;.7;1"/></path></g></svg></div>
+<script>(function(){var h=document.documentElement;if(!h.classList.contains('bb-intro'))return;
+var box=document.querySelector('.bb-splash'),rig=box.querySelector('.bb-rig'),eyes=box.querySelectorAll('.bb-eye'),grin=box.querySelector('animate');
+var born=performance.now(),ready=false,leaving=false,hops=0;
+addEventListener('load',function(){ready=true});setTimeout(function(){ready=true},2600);
+function T(dy,sx,sy,tilt){return 'translateY('+(dy||0)+'px) rotate('+(tilt||0)+'rad) scale('+sx+','+sy+')'}
+function smile(){try{grin.beginElement()}catch(e){}}
+function blink(after,only,hold){hold=hold||.04;var d=(.24+hold)*1000,k=.35+hold/.24*.3;
+[].forEach.call(only?[only]:eyes,function(e){e.animate([{transform:'scaleY(1)'},{transform:'scaleY(.12)',offset:.35},{transform:'scaleY(.12)',offset:k},{transform:'scaleY(1)'}],{duration:d,delay:after*1000})})}
+function hop(){if(leaving)return;if(ready&&hops>0&&performance.now()-born>1000)return leave();
+hops++;var tilt=(hops%2?-1:1)*.07;setTimeout(smile,120);
+rig.animate([{transform:T(0,1,1)},{transform:T(0,1.12,.86),offset:.16},{transform:T(-38,.94,1.08,tilt),offset:.46},{transform:T(0,.98,1.03),offset:.74},{transform:T(0,1.1,.9),offset:.86},{transform:T(0,1,1)}],{duration:820,easing:'ease-in-out'})
+.onfinish=function(){blink(.12);setTimeout(hop,ready?150:550)}}
+function leave(){leaving=true;blink(0,eyes[0],.22);smile();
+var a=rig.animate([{transform:T(0,1,1)},{transform:T(-6,1.06,1.06,-.06)}],{duration:220,easing:'ease-out',fill:'forwards'});
+a.onfinish=function(){rig.animate([{transform:T(-6,1.06,1.06,-.06),opacity:1},{transform:T(-4,1.5,1.5),opacity:0}],{duration:320,delay:180,easing:'ease-in',fill:'forwards'});
+box.animate([{backgroundColor:'rgba(0,16,43,1)'},{backgroundColor:'rgba(0,16,43,0)'}],{duration:320,delay:180,easing:'ease-in',fill:'forwards'})
+.onfinish=function(){h.classList.remove('bb-intro');box.remove()}}}
+setTimeout(hop,150)})()</script>'''

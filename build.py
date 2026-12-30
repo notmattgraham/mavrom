@@ -61,7 +61,7 @@ def page(name, title, desc, search, main, band=None, cta=None, noindex=False, bo
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="{desc}">
 {robots}<meta name="theme-color" content="#000000">
-{QUIZ_GO if name == "quiz" else ""}
+{QUIZ_GO if name == "quiz" else social_dash.INTRO_HEAD if name == "dash" else ""}
 <meta property="og:title" content="{title}">
 <meta name="twitter:title" content="{title}">
 <meta property="og:description" content="{desc}">
@@ -73,7 +73,7 @@ def page(name, title, desc, search, main, band=None, cta=None, noindex=False, bo
 <link rel="stylesheet" href="css/style.css?v={ver("css/style.css")}">
 </head>
 <body{' class="bb"' if name == 'dash' else ''}>
-<a class="skip" href="#main">Skip to content</a>
+{social_dash.INTRO + chr(10) if name == 'dash' else ''}<a class="skip" href="#main">Skip to content</a>
 <header class="band top">
 <a class="logo" href="/"><img src="assets/mavrom-logo.png" width="912" height="209" alt="Mavrom home"></a>
 <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Open menu">{MENU}</button>
