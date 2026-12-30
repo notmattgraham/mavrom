@@ -127,7 +127,7 @@ def plan_lists(groups):
 plans = ''.join(
     f'<div class="sd-plan" data-plan="{k}"><h3>{n}</h3><p class="sd-for">{who}</p>'
     f'<p class="sd-price"><span>${p}</span>/month</p>{pfs}<div class="sd-plan-body">{plan_lists(groups)}</div>'
-    f'<a class="btn" href="#access" data-book="social-dash-plan-{k}">{CTA}</a></div>'
+    f'<a class="btn" href="#pricing" data-book="social-dash-plan-{k}">{CTA}</a></div>'
     for k, n, p, who, pfs, groups in PLANS if AGENCY or k == 'creator')
 
 # Agency-only parts of the page, shown only while AGENCY is on
@@ -213,22 +213,12 @@ MAIN = f'''<section class="band sd-hero">{EARLY if AGENCY else ""}
 <div class="sd-v" data-for="creator">{feats(C_FEAT, ['Works on any phone', 'Monthly PDF reports'])}</div>
 {AG_FEAT}</section>
 <section class="band sd-pricing" id="pricing">
-<div class="sd-head"><h2>Pricing</h2>
-<p>BrandBuddy isn't open to the public yet. These are the planned prices.</p></div>
+<div class="sd-head"><h2>Pricing</h2></div>
 <div class="sd-plans">{plans}</div>
 </section>'''
 
-AG_CTA_H = '''<h2 class="sd-v" data-for="agency">Want it for your agency?</h2>
-''' if AGENCY else ''
-AG_CTA_P = '''<p class="sd-v" data-for="agency">BrandBuddy isn't open to the public yet. Tell us about your agency and we'll walk you through it.</p>''' if AGENCY else ''
-BAND = f'''<section class="band sd-cta" id="access">
-<div><p class="kicker">Early access</p>
-<h2 class="sd-v" data-for="creator">Build your brand with one tap.</h2>
-{AG_CTA_H}<p class="sd-v" data-for="creator">BrandBuddy isn't open to the public yet. Tell us what you make and we'll walk you through it.</p>
-{AG_CTA_P}</div>
-<div><a class="btn" href="#access" data-book="social-dash">{CTA}</a></div>
-<p class="sd-by">Powered by <img class="sd-mark" src="assets/mavrom-logo-navy.webp" width="480" height="76" alt="Mavrom"></p>
-</section>'''
+# No closing band: the page ends on pricing
+BAND = ''
 
 
 # Every load of /brandbuddy, refreshes included: the BrandBuddy buddy hops, grins and blinks, then winks and pops away. A web

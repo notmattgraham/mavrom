@@ -49,8 +49,8 @@ def page(name, title, desc, search, main, band=None, cta=None, noindex=False, bo
     robots = '<meta name="robots" content="noindex">\n' if noindex else ''
     # book=(label, source): this page's booking buttons in the header and menu, e.g. BrandBuddy early access
     label, src = book or ('Book a free call', '')
-    header_btn = f'<a class="btn" href="{cta[0]}">{cta[1]}</a>' if cta else f'<a class="btn" href="{"#access" if book else "#book"}" data-book="{src + "-" if src else ""}header">{label}</a>'
-    menu_btn = f'<a class="btn n-book" href="#access" data-book="{src}-menu">{label}</a>' if book else '<a class="btn n-book" href="#book" data-book="menu">Book a free discovery call</a>'
+    header_btn = f'<a class="btn" href="{cta[0]}">{cta[1]}</a>' if cta else f'<a class="btn" href="{"#pricing" if book else "#book"}" data-book="{src + "-" if src else ""}header">{label}</a>'
+    menu_btn = f'<a class="btn n-book" href="#pricing" data-book="{src}-menu">{label}</a>' if book else '<a class="btn n-book" href="#book" data-book="menu">Book a free discovery call</a>'
     # image: a 1200x630 link preview for this page (absolute URL, as social sites need)
     og_img = (f'<meta property="og:image" content="https://mavrom.com/{image}">\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n<meta name="twitter:card" content="summary_large_image">\n<meta name="twitter:image" content="https://mavrom.com/{image}">\n') if image else ''
     # The tab icon: the Mavrom mark everywhere, the BrandBuddy B (from the brand kit) on its own page
