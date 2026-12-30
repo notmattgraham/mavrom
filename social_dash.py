@@ -36,6 +36,27 @@ def phone(name, alt, lazy=True):
             f'alt="{alt}"{load} decoding="async"></div></div>')
 
 
+# The hero demo: one iPhone spins in beside the headline, then plays the app's real screens in order, from
+# recording to posting (js/site.js runs it). Mobile only for now: the desktop app comes later. Each frame is a
+# real screenshot; a real screen recording of the app can replace them later. Never AI-generated app footage.
+DEMO_STEPS = [
+    ('camera', 'Record', 1700, "The app's camera, aimed at Matt at his podcast mic"),
+    ('recording', 'Record', 2000, 'Recording in the app, 0:08 of 60 seconds'),
+    ('takes', 'Record', 1700, "Matt's takes, with Reshoot, Delete and Next"),
+    ('review', 'Review', 2800, "Review: Matt's edited clip with its hook caption, and Approve, Reject, Revise, Trim and Caption"),
+    ('style', 'Review', 2200, 'Style: six caption looks to pick from'),
+    ('schedule', 'Post', 2800, 'Schedule: approved cuts going out at 8 AM and 8 PM to Instagram, TikTok, YouTube and Facebook'),
+]
+_shots = ''.join(
+    f'<img src="{v(f"sd-p-{n}.webp")}" width="600" height="1304" alt="{alt}" data-step="{lab}" data-ms="{ms}" decoding="async"'
+    + (' class="on" fetchpriority="high"' if i == 0 else ' aria-hidden="true"') + '>'
+    for i, (n, lab, ms, alt) in enumerate(DEMO_STEPS))
+_chips = ''.join(f'<button type="button" data-go="{lab}">{lab}</button>' for lab in dict.fromkeys(l for _, l, _, _ in DEMO_STEPS))
+DEMO = f'''<div class="sd-demo sd-v" data-for="creator">
+<div class="sd-spin"><div class="sd-phone"><div class="sd-screen">{_shots}</div></div></div>
+<div class="sd-steps" role="group" aria-label="App demo">{_chips}<button type="button" class="sd-pause" aria-label="Pause the demo" aria-pressed="false"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path class="i-pause" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/><path class="i-play" d="M8 5v14l11-7z"/></svg></button></div>
+</div>'''
+
 # Two views of one page: ?for=creator (the default) and ?for=agency. Elements marked data-for show in one
 # view only (css: html[data-sd-for]); js/site.js swaps them with a short fade and keeps the URL in step.
 # Only real screens appear. Where a real screenshot doesn't exist yet, the page says it in words and shows nothing.
@@ -155,10 +176,7 @@ MAIN = f'''<section class="band sd-hero">{EARLY if AGENCY else ""}
 {STORE}
 {PICK if AGENCY else ""}
 </div>
-<div class="sd-stage sd-v" data-for="creator">
-{browser("review-matt", "BrandBuddy on a laptop: Review, playing Matt Graham's video, with his notes and Approve and Revise buttons", "(max-width: 760px) 92vw, (max-width: 1240px) 52vw, 640px", lazy=False)}
-{phone("review", "BrandBuddy on a phone: Review, playing Matt's clip with the hook Why criticism never gets to some people, and Approve, Reject, Revise, Trim and Caption", lazy=False)}
-</div>
+{DEMO}
 {AG_STAGE}</section>
 {AG_BRAND}<section class="band sd-side sd-rec sd-v" data-for="creator" id="record">
 <div class="sd-head"><h2>Hit record. That's your part.</h2>

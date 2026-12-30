@@ -90,6 +90,42 @@
     wide.addEventListener("change", () => setDd(false));
   }
 
+  // /brandbuddy hero demo: once the Buddy splash is gone, the phone spins in and steps through the app's real
+  // screens (Record, Review, Post) on a loop. The chips jump to a step; the last button pauses and plays.
+  // Reduced motion: no spin and no autoplay, the chips still work.
+  const demo = document.querySelector(".sd-demo");
+  if (demo) {
+    const shots = [...demo.querySelectorAll(".sd-screen img")];
+    const chips = [...demo.querySelectorAll("[data-go]")];
+    const pause = demo.querySelector(".sd-pause");
+    const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let i = 0, timer = 0, paused = still, hover = false;
+    const show = (n) => {
+      i = (n + shots.length) % shots.length;
+      shots.forEach((s, k) => { s.classList.toggle("on", k === i); s.setAttribute("aria-hidden", k === i ? "false" : "true"); });
+      chips.forEach((c) => c.classList.toggle("on", c.dataset.go === shots[i].dataset.step));
+    };
+    const tick = () => { clearTimeout(timer); if (!paused && !hover) timer = setTimeout(() => { show(i + 1); tick(); }, +shots[i].dataset.ms); };
+    const setPaused = (p) => { paused = p; pause.setAttribute("aria-pressed", p); pause.setAttribute("aria-label", p ? "Play the demo" : "Pause the demo"); tick(); };
+    chips.forEach((c) => c.addEventListener("click", () => { show(shots.findIndex((s) => s.dataset.step === c.dataset.go)); tick(); }));
+    pause.addEventListener("click", () => setPaused(!paused));
+    demo.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") { hover = true; tick(); } });
+    demo.addEventListener("pointerleave", () => { hover = false; tick(); });
+    show(0);
+    if (still) { setPaused(true); }
+    else {
+      const html = document.documentElement;
+      demo.classList.add("wait");
+      let started = false;
+      const start = () => { if (started) return; started = true; demo.classList.remove("wait"); demo.classList.add("go"); setTimeout(tick, 1100); };
+      if (!html.classList.contains("bb-intro")) start();
+      else {
+        new MutationObserver((m, o) => { if (!html.classList.contains("bb-intro")) { o.disconnect(); start(); } }).observe(html, { attributes: true, attributeFilter: ["class"] });
+        setTimeout(start, 4300);
+      }
+    }
+  }
+
   // /brandbuddy (BrandBuddy): "I'm a content creator" / "I'm an agency owner". Fades one view out and the other in,
   // and puts ?for= in the address so each audience can be sent its own link.
   const picks = document.querySelectorAll("[data-sd-pick]");

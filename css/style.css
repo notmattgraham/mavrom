@@ -517,3 +517,20 @@ html.bb-intro .bb-splash{display:flex;position:fixed;inset:0;z-index:1000;align-
 @media(max-width:760px){.sd-sub{margin:-12px auto 24px;text-align:center}}
 /* BrandBuddy: pill buttons, like the app's own, to match the page's rounded cards, phones and badge */
 body.bb .btn{border-radius:99px}
+/* BrandBuddy hero demo: one phone spins in, then steps through the app's real screens (js/site.js) */
+.sd-demo{display:flex;flex-direction:column;align-items:center;gap:22px;perspective:1600px}
+.sd-spin{width:min(280px,64vw);transform-style:preserve-3d}
+.sd-demo .sd-screen img{position:absolute;inset:0;opacity:0;transform:scale(1.03);transition:opacity .45s ease,transform .6s ease}
+.sd-demo .sd-screen img.on{opacity:1;transform:none}
+.sd-demo.wait .sd-spin{opacity:0}
+.sd-demo.go .sd-spin{animation:sd-spin-in 1.4s cubic-bezier(.3,.7,.2,1) both}
+@keyframes sd-spin-in{0%{opacity:0;transform:translate3d(45%,8%,-200px) rotateY(-120deg) rotateZ(-10deg) scale(.7)}35%{opacity:1}100%{opacity:1;transform:none}}
+.sd-steps{display:flex;align-items:center;gap:6px;padding:4px;border-radius:99px;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
+.sd-steps button{min-height:34px;padding:0 16px;border:0;border-radius:99px;background:transparent;color:#fff;font-family:inherit;font-size:14px;font-weight:500;line-height:1;cursor:pointer;transition:background-color .3s,color .3s}
+.sd-steps button.on{background:var(--sd-blue);color:var(--sd-navy)}
+.sd-steps .sd-pause{display:grid;place-items:center;width:34px;padding:0}.sd-steps svg{fill:currentColor}
+.sd-pause .i-play,.sd-pause[aria-pressed=true] .i-pause{display:none}.sd-pause[aria-pressed=true] .i-play{display:block}
+.sd-steps button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.sd-hero{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
+@media(max-width:760px){.sd-hero{grid-template-columns:1fr}.sd-demo{margin-top:8px}}
+@media(prefers-reduced-motion:reduce){.sd-demo.go .sd-spin{animation:none}.sd-demo .sd-screen img{transition:none}}
