@@ -1,4 +1,4 @@
-"""Copy for mavrom.com/social-dash. Social Dash is in early access: never say it is live or open a checkout.
+"""Copy for mavrom.com/dash (the old /social-dash redirects here). Social Dash is in early access: never say it is live or open a checkout.
 Prices are Matt's planned prices, shown as planned. Laptop screenshots use made-up demo data. Phone screenshots are real:
 Matt's own white-labeled instance (The Matt Graham Podcast), with the iOS status bar cleaned off. The record
 shots (sd-p-record-*) are the real in-app recorder, built but not yet deployed: fine under Early access."""
@@ -32,29 +32,11 @@ PICK = '''<div class="sd-pick" role="group" aria-label="Show Social Dash for">
 EARLY = "<script>if(/[?&]for=agency\\b/.test(location.search))document.documentElement.dataset.sdFor='agency'</script>"
 
 
-def rail(steps):
-    return '<ol class="sd-flow">' + ''.join(f'<li><h3>{t}</h3><p>{d}</p></li>' for t, d in steps) + '</ol>'
-
-
 def feats(items, also):
     return ('<dl>' + ''.join(f'<div><dt>{t}</dt><dd>{d}</dd></div>' for t, d in items) + '</dl>'
             '<div class="sd-also"><h3>Also in the hub</h3><ul>' + ''.join(f'<li>{a}</li>' for a in also) + '</ul></div>')
 
 
-C_FLOW = [
-    ('Record it', 'Record right in the app. Or upload from your camera roll.'),
-    ('Edit', 'Tap Use video and it goes to editing. Social Dash edits it for you.'),
-    ('Approve', 'Watch the cut. Approve it, or send it back with a note.'),
-    ('Post', 'Approved videos post to each account at the times you set.'),
-    ('Track', 'See the views and followers each account gains.'),
-]
-A_FLOW = [
-    ('Send', 'Your client records or uploads raw footage in their portal, with a note.'),
-    ('Edit', 'Each video is edited to the note.'),
-    ('Team review', 'Your team approves the cut, or sends it back.'),
-    ('Client approval', 'Your client approves it, or asks for changes.'),
-    ('Post', 'Approved videos post to the client\'s accounts on schedule.'),
-]
 C_FEAT = [
     ('Record in the app', 'Record right in the app, or upload from your camera roll.'),
     ('Edited for you', 'Each video comes back edited, ready for you to review.'),
@@ -88,20 +70,9 @@ plans = ''.join(
 
 MAIN = f'''<section class="band sd-hero">{EARLY}
 <div class="sd-intro">
-<p class="sd-pill">Early access</p>
-<div class="sd-lock"><img src="{IMG}sd-wordmark.webp" width="720" height="205" alt="Social Dash"><span class="sd-byline">by <img class="sd-mark" src="assets/mavrom-logo-white.webp" width="480" height="76" alt="Mavrom"></span></div>
+<div class="sd-lock"><img src="{IMG}sd-wordmark.webp" width="1440" height="410" alt="Social Dash"><span class="sd-byline">by <img class="sd-mark" src="assets/mavrom-logo-white.webp" width="480" height="76" alt="Mavrom"></span></div>
 <h1>{TAGLINE}</h1>
 {PICK}
-<div class="sd-v" data-for="creator">
-<h2>Record it. Approve&nbsp;it. It&nbsp;posts.</h2>
-<p>Record right in the app, or upload from your camera roll. Social Dash edits each video for you. Nothing posts until you approve it, then it goes out to every account on your schedule.</p>
-<div class="sd-go"><a class="btn" href="#access" data-book="social-dash-hero-creator">{CTA}</a><a class="sd-more" href="#how">See how it works</a></div>
-</div>
-<div class="sd-v" data-for="agency">
-<h2>Client videos, edited and approved under your name.</h2>
-<p>Give each client their own branded portal. They record or upload raw footage from their phone and chat with your team there. Your team and your client approve each video, and it posts on schedule.</p>
-<div class="sd-go"><a class="btn" href="#access" data-book="social-dash-hero-agency">{CTA}</a><a class="sd-more" href="#how-agency">See how it works</a></div>
-</div>
 </div>
 <div class="sd-stage sd-v" data-for="creator">
 {browser("review-matt", "Social Dash on a laptop: Review, playing Matt Graham's video, with his notes and Approve and Revise buttons", "(max-width: 760px) 92vw, (max-width: 1240px) 52vw, 640px", lazy=False)}
@@ -136,10 +107,6 @@ MAIN = f'''<section class="band sd-hero">{EARLY}
 <figure>{phone("record-review", "The take on a phone after recording, with Retake and Use video buttons")}<figcaption><strong>Use video</strong></figcaption></figure>
 </div>
 </section>
-<section class="band sd-how sd-v" data-for="creator" id="how">
-<h2>How a video moves</h2>
-{rail(C_FLOW)}
-</section>
 <section class="band sd-screens sd-v" data-for="creator">
 <div class="sd-head"><h2>Your phone does the work</h2>
 <p>Review, schedule and track from anywhere.</p></div>
@@ -160,7 +127,7 @@ MAIN = f'''<section class="band sd-hero">{EARLY}
 <figcaption><strong>Team review.</strong> Approve or revise each cut before your client sees it.</figcaption></figure>
 </div>
 </section>
-<section class="band sd-side sd-v" data-for="agency" id="client">
+<section class="band sd-side sd-client sd-v" data-for="agency" id="client">
 <div class="sd-head"><h2>What your client sees</h2>
 <p>A private portal with your name on it. Nothing else.</p></div>
 <div class="sd-desk">
@@ -171,10 +138,6 @@ MAIN = f'''<section class="band sd-hero">{EARLY}
 <figure>{browser("chat", "Client chat on a laptop: the client and the agency's editor talking about a video, in the client's portal", "(max-width: 760px) 92vw, (max-width: 960px) 45vw, (max-width: 1240px) 36vw, 470px")}
 <figcaption><strong>Chat.</strong> One thread with your team, inside the app.</figcaption></figure>
 </div>
-</section>
-<section class="band sd-how sd-v" data-for="agency" id="how-agency">
-<h2>How a video moves</h2>
-{rail(A_FLOW)}
 </section>
 <section class="band sd-feat" id="features">
 <h2>What's in it</h2>

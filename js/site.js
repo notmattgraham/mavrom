@@ -90,7 +90,7 @@
     wide.addEventListener("change", () => setDd(false));
   }
 
-  // /social-dash: "I'm a content creator" / "I'm an agency owner". Fades one view out and the other in,
+  // /dash (Social Dash): "I'm a content creator" / "I'm an agency owner". Fades one view out and the other in,
   // and puts ?for= in the address so each audience can be sent its own link.
   const picks = document.querySelectorAll("[data-sd-pick]");
   if (picks.length) {

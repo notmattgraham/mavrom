@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Builds index.html, about.html, quiz.html, start.html and social-dash.html. Run: python3 build.py"""
+"""Builds index.html, about.html, quiz.html, start.html and dash.html (Social Dash; social-dash.html redirects to it). Run: python3 build.py"""
 import re, html, pathlib, hashlib
 import start, social_dash
 ROOT = pathlib.Path(__file__).parent
@@ -75,7 +75,7 @@ def page(name, title, desc, search, main, band=None, cta=None, noindex=False, bo
 <header class="band top">
 <a class="logo" href="/"><img src="assets/mavrom-logo.png" width="912" height="209" alt="Mavrom home"></a>
 <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Open menu">{MENU}</button>
-<nav id="site-menu" aria-label="Main"><button class="menu-x" type="button" aria-label="Close menu">{CLOSE}</button><span class="n-left"><a href="/about"{cur("about")}>About</a><span class="dd"><button class="dd-btn" type="button" aria-expanded="false" aria-controls="dd-software">Software{CHEVRON}</button><span class="dd-label">Software</span><span class="dd-panel" id="dd-software"><a href="/social-dash"{cur("social-dash")}><strong>Social Dash</strong><span>Your content agency in your pocket.</span></a></span></span></span><span class="n-right"><a href="/quiz"{cur("quiz")}>Quiz</a>{header_btn}{menu_btn}</span></nav>
+<nav id="site-menu" aria-label="Main"><button class="menu-x" type="button" aria-label="Close menu">{CLOSE}</button><span class="n-left"><a href="/about"{cur("about")}>About</a><span class="dd"><button class="dd-btn" type="button" aria-expanded="false" aria-controls="dd-software">Software{CHEVRON}</button><span class="dd-label">Software</span><span class="dd-panel" id="dd-software"><a href="/dash"{cur("dash")}><strong>Social Dash</strong><span>Your content agency in your pocket.</span></a></span></span></span><span class="n-right"><a href="/quiz"{cur("quiz")}>Quiz</a>{header_btn}{menu_btn}</span></nav>
 <div class="menu-scrim" aria-hidden="true"></div>
 </header>
 <main id="main">
@@ -85,12 +85,12 @@ def page(name, title, desc, search, main, band=None, cta=None, noindex=False, bo
 <footer class="band foot">
 <img src="assets/mavrom-logo.png" width="912" height="209" alt="Mavrom">
 <p class="tag">A future that still values you.</p>
-<nav aria-label="Footer"><a href="/">Home</a><a href="/quiz">AI risk assessment</a><a href="/about">About</a><a href="/social-dash">Social Dash</a></nav>
+<nav aria-label="Footer"><a href="/">Home</a><a href="/quiz">AI risk assessment</a><a href="/about">About</a><a href="/dash">Social Dash</a></nav>
 <p>&copy; 2026 Mavrom</p>
 </footer>
 {DIALOG}
 {CAL}
-{"" if name in ("quiz", "social-dash") else INVITE}
+{"" if name in ("quiz", "dash") else INVITE}
 <script src="js/site.js?v={ver("js/site.js")}"></script>
 </body>
 </html>
@@ -223,7 +223,23 @@ f'''<section class="band qz-hero" data-field>
 page('start', 'Building a future that values you', "Worried AI is coming for your job? Learn to hand AI the routine parts of the job you already have, and keep the work only you can do.",
  'Landing page for a done-with-you program that helps working people add AI to the job they already have.',
  start.MAIN.replace('{WEDGE}', WEDGE).replace('{VSL}', vsl(VSL_URL)), band=start.BAND, cta=('#join', 'Get started'), noindex=True)
-page('social-dash', 'Social Dash by Mavrom', "A fully automated content agency in your pocket.",
+page('dash', 'Social Dash by Mavrom', "A fully automated content agency in your pocket.",
  'Product page for Social Dash, a video editing and posting hub by Mavrom, in early access. A toggle switches between a view for content creators and a view for agency owners, each with its own screens, features and the matching plan in the pricing.',
  social_dash.MAIN, band=social_dash.BAND, book=(social_dash.CTA, 'social-dash'))
+# The old address: /social-dash forwards to /dash and keeps ?for= (and any #anchor)
+(ROOT / 'social-dash.html').write_text('''<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Social Dash by Mavrom</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://mavrom.com/dash">
+<script>location.replace("/dash" + location.search + location.hash)</script>
+<meta http-equiv="refresh" content="0; url=/dash">
+</head>
+<body>
+<p><a href="/dash">Social Dash is now at mavrom.com/dash</a></p>
+</body>
+</html>
+''', encoding='utf-8')
 print('built')
