@@ -451,14 +451,18 @@ html:not([data-sd-for=agency]) [data-sd-pick=creator],html[data-sd-for=agency] [
 .sd-plan h3{font-size:22px;font-weight:500;letter-spacing:-.01em}
 .sd-for{margin-top:6px;font-size:15px}
 .sd-price{margin-top:28px;font-size:16px}.sd-price span{margin-right:4px;font:500 52px/1 var(--head);letter-spacing:-.03em}
-.sd-plan ul{list-style:none;padding:0;margin:28px 0 32px;flex:1}
-.sd-plan li{position:relative;padding:10px 0 10px 28px;border-top:1px solid rgba(255,255,255,.16);font-size:16px}
-.sd-plan li::before{content:"";position:absolute;left:0;top:21px;width:14px;height:3px;border-radius:2px;background:var(--sd-blue);transition:background-color .35s}
+.sd-plan-body{flex:1;margin-bottom:32px}
+.sd-plan .sd-list{list-style:none;padding:0;margin:20px 0 0}
+.sd-plan-label{margin-top:28px;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.sd-plan-label+.sd-list{margin-top:10px}
+.sd-pfs{display:flex;gap:18px;list-style:none;padding:0;margin:14px 0 0}.sd-pfs svg{display:block}
+.sd-list li{position:relative;padding:10px 0 10px 28px;border-top:1px solid rgba(255,255,255,.16);font-size:16px}
+.sd-list li::before{content:"";position:absolute;left:0;top:21px;width:14px;height:3px;border-radius:2px;background:var(--sd-blue);transition:background-color .35s}
 .sd-plan .btn{align-self:flex-start;background:transparent;color:#fff;box-shadow:inset 0 0 0 1px #fff;transition:background-color .35s,color .35s}
 .sd-plan .btn:hover{background:#fff;color:var(--sd-navy)}
-html:not([data-sd-for=agency]) .sd-plan[data-plan=creator],html[data-sd-for=agency] .sd-plan[data-plan=agency]{background:var(--sd-blue);border-color:var(--sd-blue);color:var(--sd-navy)}
-html:not([data-sd-for=agency]) .sd-plan[data-plan=creator] li,html[data-sd-for=agency] .sd-plan[data-plan=agency] li{border-top-color:rgba(0,16,43,.2)}
-html:not([data-sd-for=agency]) .sd-plan[data-plan=creator] li::before,html[data-sd-for=agency] .sd-plan[data-plan=agency] li::before{background:var(--sd-navy)}
+html:not([data-sd-for=agency]) .sd-plan[data-plan=creator],html[data-sd-for=agency] .sd-plan[data-plan=agency]{background:#fff;border-color:#fff;color:var(--sd-navy)}
+html:not([data-sd-for=agency]) .sd-plan[data-plan=creator] .sd-list li,html[data-sd-for=agency] .sd-plan[data-plan=agency] .sd-list li{border-top-color:rgba(0,16,43,.14)}
+html:not([data-sd-for=agency]) .sd-plan[data-plan=creator] .sd-list li::before,html[data-sd-for=agency] .sd-plan[data-plan=agency] .sd-list li::before{background:#1477CB}
 html:not([data-sd-for=agency]) .sd-plan[data-plan=creator] .btn,html[data-sd-for=agency] .sd-plan[data-plan=agency] .btn{background:var(--sd-navy);color:#fff;box-shadow:none}
 html:not([data-sd-for=agency]) .sd-plan[data-plan=creator] .btn:hover,html[data-sd-for=agency] .sd-plan[data-plan=agency] .btn:hover{background:#000}
 html:not([data-sd-for=agency]) .sd-plan[data-plan=creator] :focus-visible,html[data-sd-for=agency] .sd-plan[data-plan=agency] :focus-visible{outline-color:var(--sd-navy)}
