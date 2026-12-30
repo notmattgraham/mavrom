@@ -126,12 +126,13 @@
     }
   }
 
-  // /brandbuddy: the Buddy hops off the logo as the page scrolls, lands beside each section's heading, and ends on
-  // the closing Request early access button, which it nudges. Perches are page positions, so a landed Buddy
-  // scrolls with its section. Navy on light sections. With reduced motion it stays in the logo.
+  // /brandbuddy: the Buddy hops off the logo as the page scrolls and zig-zags down the page, landing on each
+  // divider between sections, right side, then left, then right, and ends on the closing Request early access
+  // button, which it nudges. Perches are page positions, so a landed Buddy scrolls with the page. Its eyes
+  // follow the mouse. Same sky blue everywhere. With reduced motion it stays in the logo.
   const logoBuddy = document.querySelector(".sd-buddy");
   if (logoBuddy && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    const box = logoBuddy.parentElement;
+    const box = logoBuddy.parentElement, hero = box.closest("section");
     const hopper = document.createElement("div");
     hopper.className = "bb-hop";
     hopper.setAttribute("aria-hidden", "true");
@@ -139,75 +140,78 @@
     art.removeAttribute("class");
     hopper.appendChild(art);
     document.body.appendChild(hopper);
-    const rig = art.querySelector(".bb-rig"), eyes = art.querySelectorAll(".bb-eye"), grin = art.querySelector("animate");
+    const rig = art.querySelector(".bb-rig"), face = art.querySelector(".bb-face");
+    const eyes = art.querySelectorAll(".bb-eye"), grin = art.querySelector("animate");
     const W = 90, H = 104;
-    const lum = (el) => {
-      const m = getComputedStyle(el).backgroundColor.match(/[\d.]+/g);
-      return m && (m[3] === undefined || +m[3] > 0.5) ? (0.2126 * m[0] + 0.7152 * m[1] + 0.0722 * m[2]) / 255 : 0;
-    };
-    // Every stop: the logo, then each shown section after the hero by its heading, the closing band by its button
+    // Every stop: the logo, the top edge of each shown section after the hero (alternating right, left), the button
     const stops = () => {
-      const list = [{ kind: "logo", sec: box.closest("section") }];
-      box.closest("section").parentElement.querySelectorAll(":scope > section").forEach((sec, i) => {
-        if (!i || !sec.offsetParent) return;
-        const btn = sec.classList.contains("sd-cta") && sec.querySelector(".btn");
-        const head = [...sec.querySelectorAll("h2")].find((h) => h.offsetParent);
-        if (btn) list.push({ kind: "btn", el: btn, sec });
-        else if (head) list.push({ kind: "head", el: head, sec });
+      const list = [{ kind: "logo" }];
+      let side = "right";
+      [...hero.parentElement.children].forEach((sec) => {
+        if (sec.tagName !== "SECTION" || sec === hero || !sec.offsetParent) return;
+        list.push({ kind: "line", sec, side });
+        side = side === "right" ? "left" : "right";
       });
+      const btn = document.querySelector(".sd-cta .btn");
+      if (btn && btn.offsetParent) list.push({ kind: "btn", el: btn });
       return list;
     };
-    const range = document.createRange();
     const perch = (s) => {
-      const vw = document.documentElement.clientWidth, small = vw < 760;
+      const small = document.documentElement.clientWidth < 760;
       let x, y, w;
       if (s.kind === "logo") {
         const r = box.getBoundingClientRect();
         w = (r.width * 90) / 640; x = r.left + (r.width * 1) / 640; y = r.top + (r.height * 2) / 106;
-      } else if (s.kind === "btn") {
-        const r = s.el.getBoundingClientRect();
+      } else if (s.kind === "line") {
+        // standing on the divider, at the edge of the page's content column
+        const r = s.sec.getBoundingClientRect(), cs = getComputedStyle(s.sec);
+        w = small ? 36 : 48;
+        x = s.side === "right" ? r.right - parseFloat(cs.paddingRight) - w : r.left + parseFloat(cs.paddingLeft);
+        y = r.top - (w * H) / W + 1;
+      } else {
         // on top of the button; on phones the text sits right above it, so beside it instead
+        const r = s.el.getBoundingClientRect();
         w = small ? 38 : 44;
         if (small) { x = r.right + 12; y = r.bottom - (w * H) / W; }
         else { x = r.right - w - r.height * 0.45; y = r.top - (w * H) / W + 3; }
-      } else {
-        range.selectNodeContents(s.el);
-        const rs = [...range.getClientRects()].filter((r) => r.width), fs = parseFloat(getComputedStyle(s.el).fontSize);
-        const last = rs[rs.length - 1], first = rs[0];
-        w = small ? 34 : 46;
-        const h = (w * H) / W;
-        x = last.right + w * 0.35; y = last.bottom - fs * 0.2 - h;
-        if (x + w > vw - 14) { x = first.left; y = first.top + fs * 0.12 - h; }
       }
       return { x: x + scrollX, y: y + scrollY, w };
     };
-    // Navy over light sections, sky blue over dark ones: judged by the section under the Buddy's middle
-    const sections = [...document.querySelectorAll("main > section")];
-    const shade = () => {
-      const r = hopper.getBoundingClientRect(), mid = r.top + r.height / 2;
-      const sec = sections.find((s) => { const q = s.getBoundingClientRect(); return q.height && mid >= q.top && mid < q.bottom; });
-      hopper.classList.toggle("bb-onlight", !!sec && lum(sec) > 0.5);
-    };
-    const place = (p) => { hopper.style.transform = `translate(${p.x}px,${p.y}px) scale(${p.w / W})`; shade(); };
+    const place = (p) => { hopper.style.transform = `translate(${p.x}px,${p.y}px) scale(${p.w / W})`; };
     const T = (dy, sx, sy, tilt) => `translateY(${dy || 0}px) rotate(${tilt || 0}rad) scale(${sx},${sy})`;
     const smile = () => { try { grin.beginElement(); } catch (e) {} };
     const blink = (after) => eyes.forEach((e) => e.animate([{ transform: "scaleY(1)" }, { transform: "scaleY(.12)", offset: 0.4 }, { transform: "scaleY(1)" }], { duration: 260, delay: after }));
+
+    // Eyes on the mouse: the face slides toward the pointer, further the further away it is
+    let px = null, py = null, fraf = 0;
+    const look = () => {
+      fraf = 0;
+      if (px === null) { face.style.transform = ""; return; }
+      const r = hopper.getBoundingClientRect();
+      const dx = px - (r.left + r.width * 0.48), dy = py - (r.top + r.height * 0.4), d = Math.hypot(dx, dy) || 1, k = Math.min(1, d / 160);
+      face.style.transform = `translate(${((dx / d) * 7 * k).toFixed(2)}px,${((dy / d) * 6 * k).toFixed(2)}px)`;
+    };
+    const aim = () => { if (!fraf) fraf = requestAnimationFrame(look); };
+    addEventListener("pointermove", (e) => { if (e.pointerType !== "mouse") return; px = e.clientX; py = e.clientY; aim(); }, { passive: true });
+    document.documentElement.addEventListener("mouseleave", () => { px = null; aim(); });
+
     let list = stops(), cur = 0, at = null, busy = false, idle = 0;
     const want = () => {
       const doc = document.documentElement;
       if (scrollY + innerHeight >= doc.scrollHeight - 4) return list.length - 1;
-      // the next stop is taken once its heading (or the button) is well into view, so the hop is seen landing;
-      // nothing moves until the visitor has scrolled a little
       if (scrollY < 40) return 0;
-      // it leaves the logo as the logo nears the top of the screen, so the jump itself is seen
+      // it leaves the logo as the logo nears the top of the screen; each later stop is taken once it's well into view
       let k = box.getBoundingClientRect().top < 90 ? 1 : 0;
-      list.forEach((s, i) => { if (i && s.el.getBoundingClientRect().top < innerHeight * 0.82) k = i; });
+      list.forEach((s, i) => {
+        if (!i) return;
+        const top = s.kind === "line" ? s.sec.getBoundingClientRect().top : s.el.getBoundingClientRect().top;
+        if (top < innerHeight * 0.8) k = Math.max(k, i);
+      });
       return k;
     };
-    const cta = () => list[cur] && list[cur].kind === "btn";
     const settle = () => {
       clearInterval(idle);
-      if (!cta()) return;
+      if (!list[cur] || list[cur].kind !== "btn") return;
       const b = list[cur].el;
       b.classList.remove("bb-nudge"); void b.offsetWidth; b.classList.add("bb-nudge");
       idle = setInterval(() => {
@@ -222,23 +226,24 @@
       const dx = b.x - a.x, dist = Math.hypot(dx, b.y - a.y);
       // the arc's top: above the higher end, but kept on screen so the hop is seen
       const top = Math.min(a.y, b.y);
-      const peak = Math.min(top - 20, Math.max(top - (50 + Math.min(110, Math.abs(dx) * 0.2)), scrollY + 16));
+      const peak = Math.min(top - 24, Math.max(top - (60 + Math.min(140, Math.abs(dx) * 0.18)), scrollY + 16));
       const c = 2 * peak - (a.y + b.y) / 2;
-      const dur = 620 + Math.min(620, dist * 0.32), frames = [];
-      for (let i = 0; i <= 20; i++) {
-        const t = i / 20, u = 1 - t;
+      const dur = 700 + Math.min(600, dist * 0.3), frames = [];
+      for (let i = 0; i <= 24; i++) {
+        const t = i / 24, u = 1 - t;
         const x = a.x + dx * t, y = u * u * a.y + 2 * t * u * c + t * t * b.y, w = a.w + (b.w - a.w) * t;
         frames.push({ transform: `translate(${x}px,${y}px) scale(${w / W})` });
       }
       smile();
       rig.animate([{ transform: T(0, 1, 1) }, { transform: T(0, 1.12, 0.86) }], { duration: 130, easing: "ease-out" });
       setTimeout(() => {
-        rig.animate([{ transform: T(0, 0.92, 1.1, dx < 0 ? 0.08 : -0.08) }, { transform: T(0, 1, 1), offset: 0.5 }, { transform: T(0, 0.96, 1.05) }], { duration: dur, easing: "ease-in-out" });
+        // leans into the jump, a little spin toward where it's going
+        rig.animate([{ transform: T(0, 0.92, 1.1, dx < 0 ? 0.12 : -0.12) }, { transform: T(0, 1, 1, dx < 0 ? -0.1 : 0.1), offset: 0.55 }, { transform: T(0, 0.96, 1.05) }], { duration: dur, easing: "ease-in-out" });
         const flight = hopper.animate(frames, { duration: dur, easing: "linear" });
-        const tint = () => { if (flight.playState === "running" || flight.playState === "paused") { shade(); requestAnimationFrame(tint); } };
-        requestAnimationFrame(tint);
+        const follow = () => { if (flight.playState === "running" || flight.playState === "paused") { look(); requestAnimationFrame(follow); } };
+        requestAnimationFrame(follow);
         flight.onfinish = () => {
-          cur = to; at = perch(list[to]); place(at);
+          cur = to; at = perch(list[to]); place(at); aim();
           rig.animate([{ transform: T(0, 1.14, 0.84) }, { transform: T(0, 1, 1) }], { duration: 260, easing: "ease-out" });
           blink(300);
           busy = false; settle();
@@ -249,6 +254,7 @@
     };
     // Also re-measures the perch, so a Buddy that landed before the page shifted (images, fonts) stays put
     const check = () => {
+      aim();
       if (busy || !at) return;
       const next = want();
       if (next !== cur) return go(next);

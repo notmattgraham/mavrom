@@ -543,7 +543,8 @@ body.bb .btn{border-radius:99px}
 body.bb{position:relative}
 .bb-hop{position:absolute;top:0;left:0;z-index:5;width:90px;transform-origin:0 0;pointer-events:none;will-change:transform}
 .bb-hop svg{display:block;width:90px;height:104px;overflow:visible}
-.bb-hop .bb-body,.bb-hop .bb-eye{transition:fill .25s}.bb-hop .bb-smile{transition:stroke .25s}
-.bb-hop.bb-onlight .bb-body{fill:#00102B}.bb-hop.bb-onlight .bb-eye{fill:#fff}.bb-hop.bb-onlight .bb-smile{stroke:#fff}
+/* always the brand sky blue; a hairline of navy round the edge (unseen on navy) keeps it clear on the light sections */
+.bb-hop .bb-body{stroke:#00102B;stroke-width:5;stroke-linejoin:round;paint-order:stroke}
+.bb-hop .bb-face{transition:transform .14s ease-out}
 .sd-cta .btn.bb-nudge{animation:bb-nudge 1.4s ease-out 3}
 @keyframes bb-nudge{0%{box-shadow:0 0 0 0 rgba(0,16,43,.45)}100%{box-shadow:0 0 0 16px rgba(0,16,43,0)}}

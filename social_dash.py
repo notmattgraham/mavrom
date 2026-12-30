@@ -37,12 +37,12 @@ def phone(name, alt, lazy=True):
 
 
 # The Buddy of the logo, drawn on its own (the wordmark file has no icon) so it can hop off: js/site.js lifts a copy
-# of it and hops it from section to section as the page scrolls. Same shape as the splash Buddy (INTRO).
+# of it and zig-zags it down the page's section dividers as it scrolls. Same shape as the splash Buddy (INTRO).
 BUDDY = ('<svg class="sd-buddy" viewBox="0 0 90 104" aria-hidden="true"><g class="bb-rig">'
          '<path class="bb-body" fill="#79C4FD" transform="translate(1 1)" d="M3 20A18 18 0 0 1 21 2H59C72.255 2 83 12.745 83 26C83 33.167 79.858 39.6 74.88 44C79.858 48.4 83 54.833 83 62C83 75.255 72.255 86 59 86H30Q28 86 26.4 87.2L9.4 99.95A4 4 0 0 1 3 96.75Z"/>'
-         '<rect class="bb-eye" x="26" y="23" width="10" height="21" rx="5" fill="#00102B"/><rect class="bb-eye" x="50" y="23" width="10" height="21" rx="5" fill="#00102B"/>'
+         '<g class="bb-face"><rect class="bb-eye" x="26" y="23" width="10" height="21" rx="5" fill="#00102B"/><rect class="bb-eye" x="50" y="23" width="10" height="21" rx="5" fill="#00102B"/>'
          '<path class="bb-smile" d="M24.67 57A22 22 0 0 0 61.33 57" fill="none" stroke="#00102B" stroke-width="10" stroke-linecap="round">'
-         '<animate attributeName="d" begin="indefinite" dur="0.6s" values="M24.67 57A22 22 0 0 0 61.33 57;M19.82 51.87A25 25 0 0 0 66.18 51.87;M19.82 51.87A25 25 0 0 0 66.18 51.87;M24.67 57A22 22 0 0 0 61.33 57" keyTimes="0;.3;.7;1"/></path>'
+         '<animate attributeName="d" begin="indefinite" dur="0.6s" values="M24.67 57A22 22 0 0 0 61.33 57;M19.82 51.87A25 25 0 0 0 66.18 51.87;M19.82 51.87A25 25 0 0 0 66.18 51.87;M24.67 57A22 22 0 0 0 61.33 57" keyTimes="0;.3;.7;1"/></path></g>'
          '</g></svg>')
 
 # The hero demo: one iPhone spins in beside the headline, then plays the app's real screens in order, from
