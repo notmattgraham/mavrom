@@ -352,9 +352,12 @@ main>section.qz-live:first-child{justify-content:flex-start;padding-top:20px}
 .sd-hero,.sd-screens{background:var(--sd-navy)}
 .sd-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:48px 64px;align-items:center;background:radial-gradient(ellipse 55% 75% at 90% 0%,rgba(121,196,253,.2),transparent 70%),var(--sd-navy);padding-block:clamp(48px,6vw,96px)}
 /* Lockup: the BrandBuddy logo (up to 520px wide), with a small "by" + Mavrom logo right under it, lined up with the end of "Buddy" */
-.sd-lock{display:flex;flex-direction:column;align-items:flex-end;gap:8px;max-width:520px;margin:0 0 36px}
+.sd-lock{display:flex;flex-direction:column;align-items:flex-end;width:100%;max-width:520px;margin:0 0 36px;container-type:inline-size}
 .sd-lock>img{width:100%}
-.sd-lock .sd-byline{color:#fff;font-size:clamp(13px,1.1vw,15px);font-weight:500;letter-spacing:.02em;white-space:nowrap}
+/* Sized and placed in logo widths (cqw), so it scales with the logo: it tucks into the space under "Budd",
+   just below the letters' baseline (82 of the logo's 106 units), and ends where the second "d" ends (581 of 640) */
+.sd-lock .sd-byline{display:flex;align-items:center;margin:-2.6cqw 9.2cqw 0 0;color:#fff;font-size:max(9px,2.3cqw);font-weight:500;line-height:1;letter-spacing:.02em;white-space:nowrap}
+.sd-lock .sd-mark{height:1.25em;margin-left:.35em;vertical-align:0}
 .sd-hero h1{font-size:clamp(34px,4.4vw,56px);max-width:14em;margin-bottom:28px}
 .sd-hero .btn,.sd-screens .btn{background:var(--sd-blue);color:var(--sd-navy)}.sd-hero .btn:hover{background:#fff}
 .sd-stage{position:relative;padding:0 13% 9% 0}
