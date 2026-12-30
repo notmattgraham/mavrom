@@ -1,9 +1,16 @@
 """Copy for mavrom.com/brandbuddy (the old /dash and /social-dash redirect here). BrandBuddy is in early access: never say it is live or open a checkout.
-Prices are Matt's planned prices, shown as planned. Laptop screenshots use made-up demo data. Phone screenshots are real:
-Matt's own white-labeled instance (The Matt Graham Podcast), with the iOS status bar cleaned off. The record
-shots (sd-p-record-*) are the real in-app recorder, built but not yet deployed: fine under Early access."""
+Prices are Matt's planned prices, shown as planned. Every screenshot is a real screen of the rebranded app (retaken
+30 Dec 2026), no status bar. Laptop shots and the phone Review use demo data (Northside Fitness, Joe's Coffee); phone
+Schedule and Accounts are Matt's own account. sd-p-record-recording and -review are the older web camera: the app now
+uses the phone's own camera, which the simulator can't show. Retake them from a real phone when possible."""
 
 IMG = 'assets/social-dash/'
+
+
+# Each image link carries a short hash of the file, so a retaken screenshot under the same name shows at once
+def v(name):
+    import hashlib, pathlib
+    return f"{IMG}{name}?v={hashlib.sha1((pathlib.Path(__file__).parent / IMG / name).read_bytes()).hexdigest()[:8]}"
 CTA = 'Request early access'
 # The agency owner view (toggle, agency sections, Agency plan) is off for now: the page shows the creator view only.
 # Set True to bring back the toggle and ?for=agency.
@@ -13,14 +20,14 @@ AGENCY = False
 def browser(name, alt, sizes, lazy=True):
     load = ' loading="lazy"' if lazy else ' fetchpriority="high"'
     return (f'<div class="sd-browser"><div class="sd-bar" aria-hidden="true"><i></i><i></i><i></i></div>'
-            f'<img src="{IMG}sd-{name}-1000.webp" srcset="{IMG}sd-{name}-1000.webp 1000w, {IMG}sd-{name}-2000.webp 2000w" '
+            f'<img src="{v(f"sd-{name}-1000.webp")}" srcset="{v(f"sd-{name}-1000.webp")} 1000w, {v(f"sd-{name}-2000.webp")} 2000w" '
             f'sizes="{sizes}" width="2000" height="1250" alt="{alt}"{load} decoding="async"></div>')
 
 
 # An iPhone: the full 19.5:9 screen, edge to edge, with the Dynamic Island drawn on top (css .sd-screen::after)
 def phone(name, alt, lazy=True):
     load = ' loading="lazy"' if lazy else ''
-    return (f'<div class="sd-phone"><div class="sd-screen"><img src="{IMG}sd-p-{name}.webp" width="600" height="1304" '
+    return (f'<div class="sd-phone"><div class="sd-screen"><img src="{v(f"sd-p-{name}.webp")}" width="600" height="1304" '
             f'alt="{alt}"{load} decoding="async"></div></div>')
 
 
@@ -73,7 +80,7 @@ plans = ''.join(
 # Agency-only parts of the page, shown only while AGENCY is on
 AG_STAGE = f'''<div class="sd-stage sd-v" data-for="agency">
 {browser("clients", "BrandBuddy on a laptop: the Clients list, each client with videos to review, in editing and approved, and unread messages", "(max-width: 760px) 92vw, (max-width: 1240px) 52vw, 640px")}
-{phone("record-entry", "The client portal on a phone: Record and Upload buttons, a notes field for the editor, and the client's videos by stage")}
+{phone("review", "Review on a phone: a cut for the client Northside Fitness, a trainer intro, with Approve and Revise")}
 </div>
 ''' if AGENCY else ''
 AG_BRAND = f'''<section class="band sd-brand sd-v" data-for="agency" id="white-label">
@@ -88,7 +95,7 @@ AG_BRAND = f'''<section class="band sd-brand sd-v" data-for="agency" id="white-l
 <li>Clients add your portal to their home screen, with your icon</li>
 </ul>
 </div>
-<figure>{browser("branding", "Settings, Branding: a demo agency called Joe's Agency, with its own logo, an orange look and the live preview applied to the whole app", "(max-width: 760px) 92vw, (max-width: 1240px) 54vw, 680px")}
+<figure>{browser("branding", "Settings, Branding: the app's name, logo and app icon, six looks, an accent color, and light, dark or auto mode", "(max-width: 760px) 92vw, (max-width: 1240px) 54vw, 680px")}
 <figcaption>Settings, Branding. The whole app takes on your look as you choose it.</figcaption></figure>
 </section>
 ''' if AGENCY else ''
@@ -127,14 +134,14 @@ MAIN = f'''<section class="band sd-hero">{EARLY if AGENCY else ""}
 </div>
 <div class="sd-stage sd-v" data-for="creator">
 {browser("review-matt", "BrandBuddy on a laptop: Review, playing Matt Graham's video, with his notes and Approve and Revise buttons", "(max-width: 760px) 92vw, (max-width: 1240px) 52vw, 640px", lazy=False)}
-{phone("review", "BrandBuddy on a phone, white-labeled for The Matt Graham Podcast: Review, with Matt's video full screen, its captions, and Approve, Reject, Revise, Trim and Caption", lazy=False)}
+{phone("review", "BrandBuddy on a phone: Review, playing a demo client's trainer intro full screen, with Approve and Revise", lazy=False)}
 </div>
 {AG_STAGE}</section>
 {AG_BRAND}<section class="band sd-side sd-rec sd-v" data-for="creator" id="record">
 <div class="sd-head"><h2>Record it right in the app</h2>
 <p>Tap Record, film, then tap Use video. It goes straight to editing.</p></div>
 <div class="sd-phones">
-<figure>{phone("record-entry", "Videos on a phone: Record and Upload buttons, a notes field for the editor, and Matt's videos by stage")}<figcaption><strong>Record or upload</strong></figcaption></figure>
+<figure>{phone("record-entry", "Review on a phone with nothing left to review: You're all caught up, with View schedule, Record a video and Your style buttons, and the record button in the tab bar")}<figcaption><strong>Record a video</strong></figcaption></figure>
 <figure>{phone("record-recording", "The in-app camera on a phone, recording Matt Graham at his podcast mic, 0:05 on the timer")}<figcaption><strong>Recording</strong></figcaption></figure>
 <figure>{phone("record-review", "The take on a phone after recording, with Retake and Use video buttons")}<figcaption><strong>Use video</strong></figcaption></figure>
 </div>
@@ -143,11 +150,11 @@ MAIN = f'''<section class="band sd-hero">{EARLY if AGENCY else ""}
 <div class="sd-head"><h2>Your phone does the work</h2>
 <p>Review, schedule and track from anywhere.</p></div>
 <div class="sd-phones">
-<figure>{phone("review", "Review on a phone: Matt's video full screen, its captions, and Approve, Reject, Revise, Trim and Caption")}<figcaption><strong>Review</strong></figcaption></figure>
-<figure>{phone("schedule", "Schedule on a phone: posting on, with trial reels set for Instagram, TikTok, YouTube and Facebook at set times")}<figcaption><strong>Schedule</strong></figcaption></figure>
-<figure>{phone("accounts", "Accounts on a phone: each social account with its stats and settings, and views and followers gained this month")}<figcaption><strong>Accounts</strong></figcaption></figure>
+<figure>{phone("review", "Review on a phone: a demo client's trainer intro full screen, with Approve and Revise")}<figcaption><strong>Review</strong></figcaption></figure>
+<figure>{phone("schedule", "Schedule on a phone: posting on, and Matt's approved videos set for 8 AM and 8 PM as trial reels and main feed posts on Instagram, TikTok, YouTube and Facebook")}<figcaption><strong>Schedule</strong></figcaption></figure>
+<figure>{phone("accounts", "Accounts on a phone: Matt's connected Facebook, Instagram, TikTok, YouTube and X accounts, each with its stats and settings")}<figcaption><strong>Accounts</strong></figcaption></figure>
 </div>
-<p class="sd-note">Matt Graham's own BrandBuddy, for The Matt Graham Podcast.</p>
+<p class="sd-note">Schedule and Accounts show Matt Graham's own account.</p>
 </section>
 {AG_BACKEND}{AG_CLIENT}<section class="band sd-feat" id="features">
 <h2>What's in it</h2>
