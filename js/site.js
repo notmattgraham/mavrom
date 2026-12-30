@@ -91,7 +91,7 @@
   }
 
   // /brandbuddy hero demo: once the Buddy splash is gone, the phone spins in and steps through the app's real
-  // screens (Record, Review, Post) on a loop. The chips jump to a step; the last button pauses and plays.
+  // screens (Record, Review, Post, Track) on a loop. The chips jump to a step; the last button pauses and plays.
   // Reduced motion: no spin and no autoplay, the chips still work.
   const demo = document.querySelector(".sd-demo");
   if (demo) {

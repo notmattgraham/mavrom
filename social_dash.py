@@ -37,7 +37,7 @@ def phone(name, alt, lazy=True):
 
 
 # The hero demo: one iPhone spins in beside the headline, then plays the app's real screens in order, from
-# recording to posting (js/site.js runs it). Mobile only for now: the desktop app comes later. Each frame is a
+# recording to posting to tracking (js/site.js runs it). Mobile only for now: the desktop app comes later. Each frame is a
 # real screenshot; a real screen recording of the app can replace them later. Never AI-generated app footage.
 DEMO_STEPS = [
     ('camera', 'Record', 1700, "The app's camera, aimed at Matt at his podcast mic"),
@@ -46,6 +46,7 @@ DEMO_STEPS = [
     ('review', 'Review', 2800, "Review: Matt's edited clip with its hook caption, and Approve, Reject, Revise, Trim and Caption"),
     ('style', 'Review', 2200, 'Style: six caption looks to pick from'),
     ('schedule', 'Post', 2800, 'Schedule: approved cuts going out at 8 AM and 8 PM to Instagram, TikTok, YouTube and Facebook'),
+    ('home', 'Track', 3000, "Home: Matt's 1,148,696 followers across platforms, his views, likes, reach and comments for the week, and his hottest videos"),
 ]
 _shots = ''.join(
     f'<img src="{v(f"sd-p-{n}.webp")}" width="600" height="1304" alt="{alt}" data-step="{lab}" data-ms="{ms}" decoding="async"'
