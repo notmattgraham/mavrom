@@ -1,8 +1,8 @@
 """Copy for mavrom.com/brandbuddy (the old /dash and /social-dash redirect here). BrandBuddy is in early access: never say it is live or open a checkout.
-Prices are Matt's planned prices, shown as planned. Every screenshot is a real screen of the rebranded app (retaken
-30 Dec 2026), no status bar. Laptop shots and the phone Review use demo data (Northside Fitness, Joe's Coffee); phone
-Schedule and Accounts are Matt's own account. sd-p-record-recording and -review are the older web camera: the app now
-uses the phone's own camera, which the simulator can't show. Retake them from a real phone when possible."""
+Prices are Matt's planned prices, shown as planned. Every screenshot is a real screen of the app. Laptop shots use
+demo data (Northside Fitness, Joe's Coffee). Phone shots are Matt's own account on the iPhone app (30 Dec 2026), with a
+clean 9:41 status bar; the camera shots are the app's real camera filming a clip of Matt. Raw PNGs live, untracked, in
+assets/brandbuddy/source/. Never show the Community screen: it carries real commenters' names."""
 
 IMG = 'assets/social-dash/'
 
@@ -85,7 +85,7 @@ plans = ''.join(
 # Agency-only parts of the page, shown only while AGENCY is on
 AG_STAGE = f'''<div class="sd-stage sd-v" data-for="agency">
 {browser("clients", "BrandBuddy on a laptop: the Clients list, each client with videos to review, in editing and approved, and unread messages", "(max-width: 760px) 92vw, (max-width: 1240px) 52vw, 640px")}
-{phone("review", "Review on a phone: a cut for the client Northside Fitness, a trainer intro, with Approve and Revise")}
+{phone("review", "Review on a phone: a cut playing full screen, with Approve, Reject, Revise, Trim and Caption")}
 </div>
 ''' if AGENCY else ''
 AG_BRAND = f'''<section class="band sd-brand sd-v" data-for="agency" id="white-label">
@@ -141,27 +141,27 @@ MAIN = f'''<section class="band sd-hero">{EARLY if AGENCY else ""}
 </div>
 <div class="sd-stage sd-v" data-for="creator">
 {browser("review-matt", "BrandBuddy on a laptop: Review, playing Matt Graham's video, with his notes and Approve and Revise buttons", "(max-width: 760px) 92vw, (max-width: 1240px) 52vw, 640px", lazy=False)}
-{phone("review", "BrandBuddy on a phone: Review, playing a demo client's trainer intro full screen, with Approve and Revise", lazy=False)}
+{phone("review", "BrandBuddy on a phone: Review, playing Matt's clip with the hook Why criticism never gets to some people, and Approve, Reject, Revise, Trim and Caption", lazy=False)}
 </div>
 {AG_STAGE}</section>
 {AG_BRAND}<section class="band sd-side sd-rec sd-v" data-for="creator" id="record">
 <div class="sd-head"><h2>Hit record. That's your part.</h2>
-<p>Film in the app and tap Use video. Editing, captions and posting happen from there.</p></div>
+<p>Film in the app, keep your best take and tap Next. Editing, captions and posting happen from there.</p></div>
 <div class="sd-phones">
-<figure>{phone("record-entry", "Review on a phone with nothing left to review: You're all caught up, with View schedule, Record a video and Your style buttons, and the record button in the tab bar")}<figcaption><strong>Record a video</strong></figcaption></figure>
-<figure>{phone("record-recording", "The in-app camera on a phone, recording Matt Graham at his podcast mic, 0:05 on the timer")}<figcaption><strong>Recording</strong></figcaption></figure>
-<figure>{phone("record-review", "The take on a phone after recording, with Retake and Use video buttons")}<figcaption><strong>Use video</strong></figcaption></figure>
+<figure>{phone("camera", "The app's camera on a phone, aimed at Matt at his podcast mic, with lengths from 15 seconds to 3 minutes, zoom, flash and flip")}<figcaption><strong>Camera</strong></figcaption></figure>
+<figure>{phone("recording", "Recording in the app: 0:08 of 60 seconds, with the red stop button")}<figcaption><strong>Recording</strong></figcaption></figure>
+<figure>{phone("takes", "Matt's takes after recording, with Reshoot, Delete and Next")}<figcaption><strong>Your takes</strong></figcaption></figure>
 </div>
 </section>
 <section class="band sd-screens sd-v" data-for="creator">
 <div class="sd-head"><h2>Posting takes one tap</h2>
 <p>Approve a cut and it's scheduled to every account. Nothing goes out without your OK.</p></div>
 <div class="sd-phones">
-<figure>{phone("review", "Review on a phone: a demo client's trainer intro full screen, with Approve and Revise")}<figcaption><strong>Review</strong></figcaption></figure>
+<figure>{phone("review", "Review on a phone: Matt's clip full screen with its hook caption, and Approve, Reject, Revise, Trim and Caption")}<figcaption><strong>Review</strong></figcaption></figure>
 <figure>{phone("schedule", "Schedule on a phone: posting on, and Matt's approved videos set for 8 AM and 8 PM as trial reels and main feed posts on Instagram, TikTok, YouTube and Facebook")}<figcaption><strong>Schedule</strong></figcaption></figure>
-<figure>{phone("accounts", "Accounts on a phone: Matt's connected Facebook, Instagram, TikTok, YouTube and X accounts, each with its stats and settings")}<figcaption><strong>Accounts</strong></figcaption></figure>
+<figure>{phone("style", "Style on a phone: a preview of the captions, and six looks to pick from: Clean, Punch, Tall, Heavy, Podcast and Highlight")}<figcaption><strong>Your style</strong></figcaption></figure>
 </div>
-<p class="sd-note">Schedule and Accounts show Matt Graham's own account.</p>
+<p class="sd-note">Matt Graham's own BrandBuddy.</p>
 </section>
 {AG_BACKEND}{AG_CLIENT}<section class="band sd-feat" id="features">
 <h2>What's in it</h2>
