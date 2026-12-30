@@ -49,25 +49,15 @@ BUDDY = ('<svg class="sd-buddy" viewBox="0 0 90 104" aria-hidden="true"><g class
 # The hero demo: one iPhone spins in beside the headline, then plays the app's real screens in order, from
 # recording to posting to tracking (js/site.js runs it). Mobile only for now: the desktop app comes later. Each frame is a
 # real screenshot; a real screen recording of the app can replace them later. Never AI-generated app footage.
-# The hero phone plays real screen recordings of the app (demo data, Matt's face and clips), one after another, each cut
-# to 3 to 5 seconds: show the feature and move on.
-# Each starts on its own first frame (the poster), so nothing jumps when it begins to play.
-DEMO_STEPS = [
-    ('record', 'Record', 'Recording a video in the app'),
-    ('send', 'Record', 'Tapping Next, then Send to BrandBuddy'),
-    ('editing', 'Review', 'BrandBuddy editing the video'),
-    ('review', 'Review', 'The edited clip in Review, with its hook caption, and Approve, Reject and Revise'),
-    ('report', 'Review', 'The BrandBuddy Report: hook, engagement and retention scores, with a tip'),
-    ('schedule', 'Post', 'Schedule: each video going to Instagram, TikTok, YouTube and Facebook, then the Posted tab with views on each'),
-    ('home', 'Track', "Home: 425,018 followers across platforms, the week's views, likes, reach and comments, and a tip from BrandBuddy"),
-    ('comments', 'Track', 'Community: comments from Instagram, TikTok, YouTube and Facebook in one inbox'),
-]
-_shots = ''.join(
-    f'<video src="{v(f"sd-v-{n}.mp4")}" poster="{v(f"sd-v-{n}.webp")}" width="600" height="1304" muted playsinline '
-    f'preload="{"auto" if i == 0 else "none"}" data-step="{lab}" aria-label="{alt}"'
-    + (' class="on"' if i == 0 else ' aria-hidden="true"') + '></video>'
-    for i, (n, lab, alt) in enumerate(DEMO_STEPS))
-_chips = ''.join(f'<button type="button" data-go="{lab}">{lab}</button>' for lab in dict.fromkeys(l for _, l, _ in DEMO_STEPS))
+# The hero phone plays one video of the whole flow (record, send, editing, review, report, schedule, home,
+# comments), cut from BrandBuddy's demo-data screen recordings by tools/make_demo_video.py, on a seamless loop.
+# The chips jump to a moment in it: their start times are what that script prints.
+DEMO_CHIPS = [('Record', 0.0), ('Review', 6.4), ('Post', 13.9), ('Track', 17.4)]
+DEMO_ALT = ("BrandBuddy in use: recording a video, sending it to BrandBuddy, the edit coming back for review with its "
+            "report scores, the schedule posting it to Instagram, TikTok, YouTube and Facebook, then the stats and the comments")
+_shots = (f'<video class="on" src="{v("sd-demo.mp4")}" poster="{v("sd-demo.webp")}" width="600" height="1304" muted playsinline loop '
+          f'preload="auto" aria-label="{DEMO_ALT}"></video>')
+_chips = ''.join(f'<button type="button" data-go="{lab}" data-t="{t}">{lab}</button>' for lab, t in DEMO_CHIPS)
 DEMO = f'''<div class="sd-demo sd-v" data-for="creator">
 <div class="sd-spin"><div class="sd-phone"><div class="sd-screen">{_shots}</div></div></div>
 <div class="sd-steps" role="group" aria-label="App demo">{_chips}<button type="button" class="sd-pause" aria-label="Pause the demo" aria-pressed="false"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path class="i-pause" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/><path class="i-play" d="M8 5v14l11-7z"/></svg></button></div>

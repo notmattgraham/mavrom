@@ -90,58 +90,41 @@
     wide.addEventListener("change", () => setDd(false));
   }
 
-  // /brandbuddy hero demo: once the Buddy splash is gone, the phone spins in and plays real screen recordings of
-  // the app (Record, Review, Post, Track) one after another, on a loop. The chips jump to a step; the last button
-  // pauses and plays. With the mouse over the phone the current clip repeats instead of moving on.
-  // Reduced motion: no spin and no autoplay, the chips still work (each shows its clip's first frame).
+  // /brandbuddy hero demo: one video of the whole flow, on a seamless loop. It starts playing the moment the phone
+  // spins in (once the Buddy splash is gone), so the screen is never still. The chips jump to a step and light up
+  // as the video reaches it; the last button pauses and plays.
+  // Reduced motion: no spin and no autoplay, the chips still work (each shows its moment, paused).
   const demo = document.querySelector(".sd-demo");
   if (demo) {
-    const clips = [...demo.querySelectorAll(".sd-screen video")];
+    const vid = demo.querySelector(".sd-screen video");
     const chips = [...demo.querySelectorAll("[data-go]")];
     const pause = demo.querySelector(".sd-pause");
     const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    let i = 0, paused = true, hover = false, live = false, fallback = 0;
-    // if the browser won't autoplay (iPhone low power mode), step through the first frames instead
-    const play = () => {
-      clearTimeout(fallback);
-      if (paused || !live) return;
-      const c = clips[i];
-      const p = c.play();
-      if (p) p.catch(() => { fallback = setTimeout(() => { if (!paused && !hover) show(i + 1); }, 3000); });
+    let paused = true, live = false;
+    const mark = () => {
+      const t = vid.currentTime;
+      let on = chips[0];
+      chips.forEach((c) => { if (t >= +c.dataset.t - 0.05) on = c; });
+      chips.forEach((c) => c.classList.toggle("on", c === on));
     };
-    const show = (n) => {
-      i = (n + clips.length) % clips.length;
-      clips.forEach((c, k) => {
-        const on = k === i;
-        c.classList.toggle("on", on); c.setAttribute("aria-hidden", on ? "false" : "true");
-        if (!on) { c.pause(); if (c.currentTime) c.currentTime = 0; }
-      });
-      clips[i].preload = "auto"; clips[(i + 1) % clips.length].preload = "auto";
-      chips.forEach((c) => c.classList.toggle("on", c.dataset.go === clips[i].dataset.step));
-      play();
-    };
-    clips.forEach((c) => c.addEventListener("ended", () => {
-      if (paused) return;
-      if (hover) { c.currentTime = 0; play(); } else show(i + 1);
-    }));
+    const tick = () => { mark(); if (!vid.paused) requestAnimationFrame(tick); };
     const setPaused = (p) => {
       paused = p; pause.setAttribute("aria-pressed", p); pause.setAttribute("aria-label", p ? "Play the demo" : "Pause the demo");
-      if (p) { clearTimeout(fallback); clips[i].pause(); } else play();
+      if (p) vid.pause();
+      else if (live) { const r = vid.play(); if (r) r.catch(() => {}); }
     };
-    chips.forEach((c) => c.addEventListener("click", () => show(clips.findIndex((s) => s.dataset.step === c.dataset.go))));
+    vid.addEventListener("play", tick);
+    vid.addEventListener("seeked", mark);
+    chips.forEach((c) => c.addEventListener("click", () => { vid.currentTime = +c.dataset.t; mark(); if (!paused) setPaused(false); }));
     pause.addEventListener("click", () => setPaused(!paused));
-    demo.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") hover = true; });
-    demo.addEventListener("pointerleave", () => { hover = false; });
-    show(0);
+    mark();
     if (still) { live = true; setPaused(true); }
     else {
       const html = document.documentElement;
       demo.classList.add("wait");
       let started = false;
-      const start = () => {
-        if (started) return; started = true; demo.classList.remove("wait"); demo.classList.add("go");
-        setTimeout(() => { live = true; setPaused(false); }, 1100);
-      };
+      // the video starts with the spin: it's already playing while the phone turns to face you
+      const start = () => { if (started) return; started = true; live = true; demo.classList.remove("wait"); demo.classList.add("go"); setPaused(false); };
       if (!html.classList.contains("bb-intro")) start();
       else {
         new MutationObserver((m, o) => { if (!html.classList.contains("bb-intro")) { o.disconnect(); start(); } }).observe(html, { attributes: true, attributeFilter: ["class"] });
