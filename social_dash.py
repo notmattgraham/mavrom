@@ -1,8 +1,9 @@
 """Copy for mavrom.com/brandbuddy (the old /dash and /social-dash redirect here). BrandBuddy is in early access: never say it is live or open a checkout.
 Prices are Matt's planned prices, shown as planned. Every screenshot is a real screen of the app. Laptop shots use
-demo data (Northside Fitness, Joe's Coffee). Phone shots are Matt's own account on the iPhone app (30 Dec 2026), with a
-clean 9:41 status bar; the camera shots are the app's real camera filming a clip of Matt. Raw PNGs live, untracked, in
-assets/brandbuddy/source/. Never show the Community screen: it carries real commenters' names."""
+demo data (Northside Fitness, Joe's Coffee). Phone shots are the iPhone app with demo data (30 Dec 2026): Matt's face and
+clips are real, every number, handle (@thecreatorlab) and commenter is made up. Raw PNGs live, untracked, in
+assets/brandbuddy/source/screens-demo/. Never use the older assets/brandbuddy/source/screens/phone-community.png: it
+carries real commenters' names."""
 
 IMG = 'assets/social-dash/'
 
@@ -50,12 +51,12 @@ BUDDY = ('<svg class="sd-buddy" viewBox="0 0 90 104" aria-hidden="true"><g class
 # real screenshot; a real screen recording of the app can replace them later. Never AI-generated app footage.
 DEMO_STEPS = [
     ('camera', 'Record', 1700, "The app's camera, aimed at Matt at his podcast mic"),
-    ('recording', 'Record', 2000, 'Recording in the app, 0:08 of 60 seconds'),
+    ('recording', 'Record', 2000, 'Recording in the app, 0:04 of 30 seconds'),
     ('takes', 'Record', 1700, "Matt's takes, with Reshoot, Delete and Next"),
     ('review', 'Review', 2800, "Review: Matt's edited clip with its hook caption, and Approve, Reject, Revise, Trim and Caption"),
     ('style', 'Review', 2200, 'Style: six caption looks to pick from'),
     ('schedule', 'Post', 2800, 'Schedule: approved cuts going out at 8 AM and 8 PM to Instagram, TikTok, YouTube and Facebook'),
-    ('home', 'Track', 3000, "Home: Matt's 1,148,696 followers across platforms, his views, likes, reach and comments for the week, and his hottest videos"),
+    ('home', 'Track', 3000, "Home: 425,018 followers across platforms, the week's views, likes, reach and comments, and a tip from BrandBuddy"),
 ]
 _shots = ''.join(
     f'<img src="{v(f"sd-p-{n}.webp")}" width="600" height="1304" alt="{alt}" data-step="{lab}" data-ms="{ms}" decoding="async"'
@@ -182,11 +183,14 @@ AG_FEAT = f'''<div class="sd-v" data-for="agency">{feats(A_FEAT, ['Team roles', 
 # Section two: the whole job, from record to comments, as one row of real phone screens joined by a line (no step numbers)
 FLOW = [
     ('camera', 'Record', 'Film in the app, or upload from your camera roll.', "The app's camera, aimed at Matt at his podcast mic"),
-    ('takes', 'Pick your take', 'Keep your best one and tap Next.', "Matt's takes after recording, with Reshoot, Delete and Next"),
     ('review', 'Edited for you', 'It comes back cut and captioned. Approve it, or ask for changes.', "Review: Matt's edited clip with its hook caption, and Approve, Reject, Revise, Trim and Caption"),
     ('schedule', 'Posted everywhere', 'Every platform at once, or scheduled ahead.', 'Schedule: approved videos going out at 8 AM and 8 PM to Instagram, TikTok, YouTube and Facebook'),
-    ('home', 'Tracked', 'Views, followers, likes and comments from every account, in one place.', "Home: followers across platforms, the week's views, likes, reach and comments, and the hottest videos"),
+    ('home', 'Tracked', 'Views, followers and likes from every account, in one place.', "Home: followers across platforms, the week's views, likes, reach and comments, and the hottest videos"),
+    ('comments', 'Interact with your community', 'Read and answer comments from every platform in one place.', 'Community: comments from every platform in one list, with Reply, Hide and Delete'),
 ]
+# The comments tab shows only once its demo-data screenshot (sd-p-comments.webp) is in place: the real one has real people's names
+import pathlib as _pl
+FLOW = [f for f in FLOW if (_pl.Path(__file__).parent / IMG / f"sd-p-{f[0]}.webp").exists()]
 FLOW_ITEMS = ''.join(f'<li><figure>{phone(n, alt)}<figcaption><strong>{t}</strong>{d}</figcaption></figure></li>' for n, t, d, alt in FLOW)
 EVERY = ('Instagram', 'TikTok', 'YouTube', 'Facebook')
 EVERY_PF = ''.join(f'<li><svg viewBox="0 0 24 24" width="40" height="40" fill="currentColor" aria-hidden="true"><path d="{d}"/></svg><span>{n}</span></li>'
@@ -206,7 +210,7 @@ MAIN = f'''<section class="band sd-hero">{EARLY if AGENCY else ""}
 <div class="sd-head"><h2>You hit record. That's it.</h2>
 <p>No more jumping between apps, editing videos, checking numbers on every platform and answering comments one by one.<br class="sd-br"> BrandBuddy does all of it, in <strong>one place</strong>.</p></div>
 <ol class="sd-path">{FLOW_ITEMS}</ol>
-<p class="sd-note">Matt Graham's own BrandBuddy.</p>
+<p class="sd-note">Shown with demo data.</p>
 </section>
 <section class="band sd-every sd-v" data-for="creator" id="post">
 <div class="sd-every-copy"><h2>One video. Every platform. Same time.</h2>
