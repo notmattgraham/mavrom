@@ -53,6 +53,9 @@ def page(name, title, desc, search, main, band=None, cta=None, noindex=False, bo
     menu_btn = f'<a class="btn n-book" href="#access" data-book="{src}-menu">{label}</a>' if book else '<a class="btn n-book" href="#book" data-book="menu">Book a free discovery call</a>'
     # image: a 1200x630 link preview for this page (absolute URL, as social sites need)
     og_img = (f'<meta property="og:image" content="https://mavrom.com/{image}">\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n<meta name="twitter:card" content="summary_large_image">\n<meta name="twitter:image" content="https://mavrom.com/{image}">\n') if image else ''
+    # The tab icon: the Mavrom mark everywhere, the BrandBuddy B (from the brand kit) on its own page
+    icon = ('<link rel="icon" href="assets/brandbuddy/favicon.svg" type="image/svg+xml">\n<link rel="apple-touch-icon" href="assets/brandbuddy/apple-touch-icon.png">'
+            if name == 'brandbuddy' else '<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">')
     out = f'''<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -66,7 +69,7 @@ def page(name, title, desc, search, main, band=None, cta=None, noindex=False, bo
 <meta name="twitter:title" content="{title}">
 <meta property="og:description" content="{desc}">
 <meta property="og:type" content="website">
-{og_img}<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+{og_img}{icon}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap">
