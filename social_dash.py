@@ -1,6 +1,7 @@
 """Copy for mavrom.com/social-dash. Social Dash is in early access: never say it is live or open a checkout.
 Prices are Matt's planned prices, shown as planned. Laptop screenshots use made-up demo data. Phone screenshots are real:
-Matt's own white-labeled instance (The Matt Graham Podcast), with the iOS status bar cleaned off."""
+Matt's own white-labeled instance (The Matt Graham Podcast), with the iOS status bar cleaned off. The record
+shots (sd-p-record-*) are the real in-app recorder, built but not yet deployed: fine under Early access."""
 
 IMG = 'assets/social-dash/'
 CTA = 'Request early access'
@@ -23,8 +24,7 @@ def phone(name, alt, lazy=True):
 
 # Two views of one page: ?for=creator (the default) and ?for=agency. Elements marked data-for show in one
 # view only (css: html[data-sd-for]); js/site.js swaps them with a short fade and keeps the URL in step.
-# Only real screens appear. Where a real screenshot doesn't exist yet (an in-app recorder isn't built;
-# uploads take video files only), the page says it in words and shows nothing.
+# Only real screens appear. Where a real screenshot doesn't exist yet, the page says it in words and shows nothing.
 PICK = '''<div class="sd-pick" role="group" aria-label="Show Social Dash for">
 <a href="?for=creator" data-sd-pick="creator">I'm a content creator</a><a href="?for=agency" data-sd-pick="agency">I'm an agency owner</a>
 </div>'''
@@ -42,21 +42,21 @@ def feats(items, also):
 
 
 C_FLOW = [
-    ('Shoot', 'Film on your phone and send it straight in.'),
-    ('Edit', 'Social Dash edits each one for you.'),
+    ('Record it', 'Record right in the app. Or upload from your camera roll.'),
+    ('Edit', 'Tap Use video and it goes to editing. Social Dash edits it for you.'),
     ('Approve', 'Watch the cut. Approve it, or send it back with a note.'),
     ('Post', 'Approved videos post to each account at the times you set.'),
     ('Track', 'See the views and followers each account gains.'),
 ]
 A_FLOW = [
-    ('Send', 'Your client sends raw footage to their portal, with a note.'),
+    ('Send', 'Your client records or uploads raw footage in their portal, with a note.'),
     ('Edit', 'Each video is edited to the note.'),
     ('Team review', 'Your team approves the cut, or sends it back.'),
     ('Client approval', 'Your client approves it, or asks for changes.'),
     ('Post', 'Approved videos post to the client\'s accounts on schedule.'),
 ]
 C_FEAT = [
-    ('Straight from your phone', 'Upload from your camera roll, or film something new.'),
+    ('Record in the app', 'Record right in the app, or upload from your camera roll.'),
     ('Edited for you', 'Each video comes back edited, ready for you to review.'),
     ('Nothing posts without you', 'Approve, reject or revise each cut. Trim it or fix its captions first.'),
     ('Scheduling', 'Approved videos post to Instagram, TikTok, YouTube and Facebook on a schedule, including trial reels.'),
@@ -67,7 +67,7 @@ A_FEAT = [
     ('Your own branded app', 'Your name, logo, icon and colors. Clients never see ours.'),
     ('A portal for each client', 'Each client gets a private portal and sees only their own videos.'),
     ('One client list', "Every client's videos and unread messages, in one place."),
-    ('Clients send you everything', 'Raw footage goes straight into their portal, with notes for your editor.'),
+    ('Clients send you everything', 'Clients record or upload raw footage from their phone, right in their portal, with notes for your editor.'),
     ('Chat in the app', 'Each client talks to your team in their portal, not over email.'),
     ('Two approvals', 'Your team signs off first. Then your client approves.'),
     ('Posting and scheduling', "Approved videos post to each client's Instagram, TikTok, YouTube and Facebook on schedule."),
@@ -75,9 +75,9 @@ A_FEAT = [
 ]
 PLANS = [
     ('creator', 'Creator', '49', 'For one creator.',
-     ['Upload from your phone', 'Edited for you', 'You approve every post', 'Scheduling to every account', 'Analytics']),
+     ['Record in the app', 'Edited for you', 'You approve every post', 'Scheduling to every account', 'Analytics']),
     ('agency', 'Agency', '399', 'For an agency and its clients.',
-     ['Your own white-labeled app', 'A portal for each client', 'Client chat and uploads', 'Team review and client approval',
+     ['Your own white-labeled app', 'A portal for each client', 'Client recording, uploads and chat', 'Team review and client approval',
       'Scheduling and analytics per client']),
 ]
 plans = ''.join(
@@ -93,13 +93,13 @@ MAIN = f'''<section class="band sd-hero">{EARLY}
 <h1>{TAGLINE}</h1>
 {PICK}
 <div class="sd-v" data-for="creator">
-<h2>Shoot it. Approve&nbsp;it. It&nbsp;posts.</h2>
-<p>Send videos straight from your phone. Social Dash edits them for you. Nothing posts until you approve it, then it goes out to every account on your schedule.</p>
+<h2>Record it. Approve&nbsp;it. It&nbsp;posts.</h2>
+<p>Record right in the app, or upload from your camera roll. Social Dash edits each video for you. Nothing posts until you approve it, then it goes out to every account on your schedule.</p>
 <div class="sd-go"><a class="btn" href="#access" data-book="social-dash-hero-creator">{CTA}</a><a class="sd-more" href="#how">See how it works</a></div>
 </div>
 <div class="sd-v" data-for="agency">
 <h2>Client videos, edited and approved under your name.</h2>
-<p>Give each client their own branded portal. They send raw footage and chat with your team there. Your team and your client approve each video, and it posts on schedule.</p>
+<p>Give each client their own branded portal. They record or upload raw footage from their phone and chat with your team there. Your team and your client approve each video, and it posts on schedule.</p>
 <div class="sd-go"><a class="btn" href="#access" data-book="social-dash-hero-agency">{CTA}</a><a class="sd-more" href="#how-agency">See how it works</a></div>
 </div>
 </div>
@@ -109,7 +109,7 @@ MAIN = f'''<section class="band sd-hero">{EARLY}
 </div>
 <div class="sd-stage sd-v" data-for="agency">
 {browser("clients", "Social Dash on a laptop: the Clients list, each client with videos to review, in editing and approved, and unread messages", "(max-width: 760px) 92vw, (max-width: 1240px) 52vw, 640px")}
-{phone("review", "Social Dash on a phone, white-labeled for The Matt Graham Podcast: Review, with a video full screen and Approve, Reject, Revise, Trim and Caption")}
+{phone("record-entry", "The client portal on a phone: Record and Upload buttons, a notes field for the editor, and the client's videos by stage")}
 </div>
 </section>
 <section class="band sd-brand sd-v" data-for="agency" id="white-label">
@@ -126,6 +126,15 @@ MAIN = f'''<section class="band sd-hero">{EARLY}
 </div>
 <figure>{browser("branding", "Settings, Branding: a demo agency called Joe's Agency, with its own logo, an orange look and the live preview applied to the whole app", "(max-width: 760px) 92vw, (max-width: 1240px) 54vw, 680px")}
 <figcaption>Settings, Branding. The whole app takes on your look as you choose it.</figcaption></figure>
+</section>
+<section class="band sd-side sd-rec sd-v" data-for="creator" id="record">
+<div class="sd-head"><h2>Record it right in the app</h2>
+<p>Tap Record, film, then tap Use video. It goes straight to editing.</p></div>
+<div class="sd-phones">
+<figure>{phone("record-entry", "Videos on a phone: Record and Upload buttons, a notes field for the editor, and Matt's videos by stage")}<figcaption><strong>Record or upload</strong></figcaption></figure>
+<figure>{phone("record-recording", "The in-app camera on a phone, recording Matt Graham at his podcast mic, 0:05 on the timer")}<figcaption><strong>Recording</strong></figcaption></figure>
+<figure>{phone("record-review", "The take on a phone after recording, with Retake and Use video buttons")}<figcaption><strong>Use video</strong></figcaption></figure>
+</div>
 </section>
 <section class="band sd-how sd-v" data-for="creator" id="how">
 <h2>How a video moves</h2>
@@ -156,7 +165,7 @@ MAIN = f'''<section class="band sd-hero">{EARLY}
 <p>A private portal with your name on it. Nothing else.</p></div>
 <div class="sd-desk">
 <figure class="wide">{browser("portal", "The client portal on a laptop: a drop zone for raw videos, a notes field, and the client's videos grouped by stage", "(max-width: 960px) 92vw, (max-width: 1240px) 56vw, 740px")}
-<figcaption><strong>Send footage.</strong> Clients drop in raw videos, with notes for your editor.</figcaption></figure>
+<figcaption><strong>Send footage.</strong> Clients record or upload raw videos, with notes for your editor.</figcaption></figure>
 <figure>{browser("player", "The client review player on a laptop: a cut playing, with its notes, version history, Approve and Request changes", "(max-width: 760px) 92vw, (max-width: 960px) 45vw, (max-width: 1240px) 36vw, 470px")}
 <figcaption><strong>Approve.</strong> Approve each cut, or ask for changes.</figcaption></figure>
 <figure>{browser("chat", "Client chat on a laptop: the client and the agency's editor talking about a video, in the client's portal", "(max-width: 760px) 92vw, (max-width: 960px) 45vw, (max-width: 1240px) 36vw, 470px")}
