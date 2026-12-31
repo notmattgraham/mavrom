@@ -567,6 +567,8 @@ html.bb-intro .sd-buddy,html.bb-intro .bb-hop{animation:bb-wait 5s}
 /* Apple's App Store badge under the BrandBuddy headline: Apple's artwork, shown whole at 40px tall or more, with clear space around it */
 .sd-store{display:block;width:auto;height:48px;margin:4px 0 8px}
 .sd-store-link{display:inline-block}
+/* until Apple approves the app, a Join the waitlist button stands where the badge goes */
+.sd-hero .btn.sd-wait{min-height:52px;padding:0 28px;font-size:16px;font-weight:700;margin:4px 0 8px}
 @media(max-width:760px){.sd-store{height:44px}}
 /* BrandBuddy hero: one short line under the headline */
 .sd-sub{max-width:30em;margin:-8px 0 26px;color:#fff;font-size:clamp(17px,1.5vw,20px);line-height:1.45;text-wrap:balance}

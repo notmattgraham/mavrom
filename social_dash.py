@@ -18,9 +18,12 @@ CTA = 'Join the waitlist'  # opens the waitlist pop-up (build.py NOTIFY), never 
 AGENCY = False
 # Apple's official "Download on the App Store" badge (black, US English), as downloaded from Apple's marketing tools.
 # Never redraw or alter it. It links nowhere until BrandBuddy has an App Store page: put that address in APP_STORE_URL.
+# Until Apple approves the app, the badge stays off and the same spots show a Join the waitlist button (Matt, 2026-12-30).
+# Once it is approved: put the App Store address in APP_STORE_URL and the badge comes back, linked.
 APP_STORE_URL = ''
 _badge = '<img class="sd-store" src="assets/brandbuddy/app-store-badge.svg" width="120" height="40" alt="Download on the App Store">'
-STORE = f'<a class="sd-store-link" href="{APP_STORE_URL}">{_badge}</a>' if APP_STORE_URL else _badge
+STORE = f'<a class="sd-store-link" href="{APP_STORE_URL}">{_badge}</a>' if APP_STORE_URL else None
+WAIT_BTN = lambda where: f'<a class="btn sd-wait" href="#pricing" data-book="brandbuddy-{where}">{CTA}</a>'
 
 
 def browser(name, alt, sizes, lazy=True):
@@ -61,7 +64,7 @@ _chips = ''.join(f'<button type="button" data-go="{lab}" data-t="{t}">{lab}</but
 DEMO = f'''<div class="sd-demo sd-v" data-for="creator">
 <div class="sd-spin"><div class="sd-phone"><div class="sd-screen">{_shots}</div></div></div>
 <div class="sd-steps" role="group" aria-label="App demo">{_chips}<button type="button" class="sd-pause" aria-label="Pause the demo" aria-pressed="false"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path class="i-pause" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/><path class="i-play" d="M8 5v14l11-7z"/></svg></button></div>
-<div class="sd-store-low">{STORE}</div>
+<div class="sd-store-low">{STORE or WAIT_BTN("hero-low")}</div>
 </div>'''
 
 # Two views of one page: ?for=creator (the default) and ?for=agency. Elements marked data-for show in one
@@ -207,7 +210,7 @@ MAIN = f'''<section class="band sd-hero">{EARLY if AGENCY else ""}
 <div class="sd-lock"><span class="sd-logo-box"><img class="sd-logo" src="assets/brandbuddy/brandbuddy-wordmark-on-navy.svg" width="640" height="106" alt="BrandBuddy">{BUDDY}</span><span class="sd-byline">by <img class="sd-mark" src="assets/mavrom-logo-white.webp" width="480" height="76" alt="Mavrom"></span></div>
 <h1>A fully automated content agency <span class="bb-key">in your pocket.</span></h1>
 <p class="sd-sub sd-v" data-for="creator">Record, review, and everything else is done for you.</p>
-<div class="sd-store-top">{STORE}</div>
+<div class="sd-store-top">{STORE or WAIT_BTN("hero-top")}</div>
 {PICK if AGENCY else ""}
 </div>
 {DEMO}
