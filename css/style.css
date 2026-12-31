@@ -470,7 +470,8 @@ main>section.sd-hero:first-child{align-items:stretch}
 @keyframes sd-together{0%,62%,100%{color:#fff;transform:none}72%{color:var(--sd-blue);transform:scale(1.14)}84%{color:var(--sd-blue);transform:none}}
 @media(prefers-reduced-motion:reduce){.sd-every-pf svg{animation:none}}
 @media(max-width:760px){
-.sd-path{justify-content:flex-start;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;margin:48px calc(-1*max(20px,4vw)) 0;padding:0 max(20px,4vw) 8px}
+/* the phone row moves sideways only: up and down swipes on it scroll the page (the reveal offset made it scroll a little vertically) */
+.sd-path{justify-content:flex-start;gap:20px;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;touch-action:pan-x pan-y;scroll-snap-type:x mandatory;margin:48px calc(-1*max(20px,4vw)) 0;padding:0 max(20px,4vw) 8px}
 .sd-path li{flex:0 0 62%;max-width:none;scroll-snap-align:center}
 .sd-path li::after{width:calc(100% + 20px)}
 .sd-br{display:none}
