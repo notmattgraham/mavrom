@@ -95,6 +95,7 @@ def page(name, title, desc, search, main, band=None, cta=None, noindex=False, bo
 </footer>
 {DIALOG}
 {CAL}
+{NOTIFY if name == "brandbuddy" else ""}
 {"" if name in ("quiz", "brandbuddy") else INVITE}
 <script src="js/site.js?v={ver("js/site.js")}"></script>
 </body>
@@ -145,6 +146,24 @@ DIALOG = f'''<dialog id="book-dialog" aria-labelledby="bk-title">
 </form>
 </div>
 <div id="bk-done" hidden><h2 tabindex="-1">Thanks, <span id="bk-who"></span>.</h2><p>We'll reach out soon to set a time.</p><button class="btn" type="button" data-close>Close</button></div>
+</dialog>'''
+
+# BrandBuddy's buttons open this instead of Calendly: name and email for a launch note, sent to the same sheet as
+# bookings (js/site.js), marked with the button it came from (brandbuddy-header, -menu, -creator) and the plan
+NOTIFY = f'''<dialog id="notify-dialog" aria-labelledby="nt-title">
+<button class="x" type="button" data-close aria-label="Close">{CLOSE}</button>
+<div id="nt-body">
+<h2 id="nt-title">Get notified when it launches.</h2>
+<p>We'll email you the day it's out.</p>
+<form id="notify-form" novalidate>
+<label for="nt-name">Name</label><input id="nt-name" name="name" autocomplete="name" autocapitalize="words" autocorrect="off" spellcheck="false" enterkeyhint="next" maxlength="120" required>
+<label for="nt-email">Email</label><input id="nt-email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="send" maxlength="200" required>
+<div class="hp" aria-hidden="true"><label for="nt-co">Company</label><input id="nt-co" name="company" tabindex="-1" autocomplete="off"></div>
+<button class="btn" type="submit">Get notified</button>
+<p id="nt-status" role="status"></p>
+</form>
+</div>
+<div id="nt-done" hidden><h2 tabindex="-1">Thanks, <span id="nt-who"></span>.</h2><p>You're on the list. We'll email you when BrandBuddy launches.</p><button class="btn" type="button" data-close>Close</button></div>
 </dialog>'''
 
 # Calendly scheduling, opened by every booking button (js/site.js loads the page inside on open)
@@ -230,7 +249,7 @@ page('start', 'Building a future that values you', "Worried AI is coming for you
  start.MAIN.replace('{WEDGE}', WEDGE).replace('{VSL}', vsl(VSL_URL)), band=start.BAND, cta=('#join', 'Get started'), noindex=True)
 page('brandbuddy', 'BrandBuddy by Mavrom', "A fully automated content agency in your pocket.",
  'Product page for BrandBuddy, a video editing and posting hub by Mavrom, in early access, shown to content creators: their screens, features and the Creator plan. (social_dash.AGENCY turns on a second view for agency owners.)',
- social_dash.MAIN, band=social_dash.BAND, book=(social_dash.CTA, 'social-dash'), image='assets/brandbuddy/link-preview.jpg')
+ social_dash.MAIN, band=social_dash.BAND, book=(social_dash.CTA, 'brandbuddy'), image='assets/brandbuddy/link-preview.jpg')
 # Old addresses: /dash and /social-dash forward to /brandbuddy and keep ?for= (and any #anchor)
 for old in ('dash', 'social-dash'):
     (ROOT / f'{old}.html').write_text('''<!DOCTYPE html>

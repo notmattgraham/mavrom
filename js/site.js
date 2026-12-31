@@ -18,12 +18,10 @@
       utm_source: "mavrom.com", utm_content: source || "" });
     if (who?.name) params.set("name", who.name);
     if (who?.email) params.set("email", who.email);
-    // BrandBuddy buttons (source social-dash...) ask for early access; every other button books a discovery call
-    const sd = (source || "").startsWith("social-dash");
-    cal.querySelector("#cal-title").textContent = sd ? "Request early access to BrandBuddy" : "Book a free discovery call";
+    cal.querySelector("#cal-title").textContent = "Book a free discovery call";
     const frame = cal.querySelector(".cal-frame");
     frame.querySelector("iframe")?.remove();
-    frame.append(Object.assign(document.createElement("iframe"), { src: `${BOOKING_PAGE}?${params}`, title: sd ? "Pick a time to talk about BrandBuddy" : "Pick a time for your discovery call" }));
+    frame.append(Object.assign(document.createElement("iframe"), { src: `${BOOKING_PAGE}?${params}`, title: "Pick a time for your discovery call" }));
     cal.showModal();
     cal.querySelector("[data-close]").focus();
     return true;
@@ -33,7 +31,58 @@
   });
   cal?.addEventListener("close", () => cal.querySelector("iframe")?.remove());
 
+  // BrandBuddy's buttons (source brandbuddy-...): a short launch sign-up, name and email, instead of booking a call
+  const notify = document.getElementById("notify-dialog");
+  const nForm = document.getElementById("notify-form");
+  let nSource = "";
+  function openNotify(source) {
+    nSource = source;
+    notify.querySelector("#nt-body").hidden = false;
+    notify.querySelector("#nt-done").hidden = true;
+    notify.querySelector("#nt-status").textContent = "";
+    notify.showModal();
+    nForm.elements.name.focus();
+    return true;
+  }
+  notify?.addEventListener("click", (e) => {
+    if (e.target === notify || e.target.closest("[data-close]")) notify.close();
+  });
+  nForm?.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const f = nForm.elements, status = notify.querySelector("#nt-status");
+    const email = f.email.value.trim();
+    if (!f.name.value.trim()) { status.textContent = "Add your name."; return f.name.focus(); }
+    if (!f.email.checkValidity() || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+      status.textContent = "Enter an email address, like name@example.com.";
+      return f.email.focus();
+    }
+    if (f.company.value) return; // filled in by a bot
+    const plan = document.documentElement.dataset.sdFor || "creator";
+    const button = nForm.querySelector("button[type=submit]");
+    button.disabled = true;
+    status.textContent = "Sending";
+    try {
+      const r = await fetch(BOOKING_ENDPOINT, { method: "POST", body: new URLSearchParams({
+        name: f.name.value.trim(), email, phone: "", company: "", plan,
+        source: nSource || "brandbuddy",
+        message: `BrandBuddy launch list. Plan: ${plan[0].toUpperCase() + plan.slice(1)}.`,
+      }) });
+      const res = await r.json();
+      if (!res.ok) throw new Error();
+      notify.querySelector("#nt-who").textContent = f.name.value.trim().split(/\s+/)[0];
+      nForm.reset();
+      notify.querySelector("#nt-body").hidden = true;
+      notify.querySelector("#nt-done").hidden = false;
+      notify.querySelector("#nt-done h2").focus();
+    } catch {
+      status.textContent = "That didn't go through. Please try again in a minute.";
+    } finally {
+      button.disabled = false;
+    }
+  });
+
   function openBooking(source, message, who) {
+    if (notify?.showModal && (source || "").startsWith("brandbuddy")) return openNotify(source);
     if (BOOKING_PAGE && cal?.showModal) return openCalendly(source, who);
     if (!dialog?.showModal) return false;
     body.hidden = false;
@@ -162,8 +211,8 @@
     // Where it can be: the logo, the top edge of each shown section after the hero (alternating right, left), the button
     const stops = () => {
       const list = [{ kind: "logo", side: "left" }];
-      // the journey ends at the pricing card's Request early access button
-      const btn = document.querySelector('.sd-pricing [data-book="social-dash-plan-creator"]') || document.querySelector(".sd-pricing .btn");
+      // the journey ends at the pricing card's Get notified button
+      const btn = document.querySelector('.sd-pricing [data-book="brandbuddy-creator"]') || document.querySelector(".sd-pricing .btn");
       let side = "right", done = false;
       [...hero.parentElement.children].forEach((sec) => {
         if (done || sec.tagName !== "SECTION" || sec === hero || !sec.offsetParent) return;

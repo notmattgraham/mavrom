@@ -310,6 +310,7 @@ dialog>div>p,#quiz-invite>p:not(.kicker){font-size:15px}
 .x{width:40px;height:40px;top:10px;right:10px}.x svg{width:18px;height:18px}.x path{stroke-width:1.5}
 input,textarea{min-height:44px;font-size:15px;border-radius:2px}
 #cal-dialog{border:0;border-top:2px solid var(--blue)}
+#notify-dialog{width:min(440px,calc(100% - 32px))}#notify-dialog input{font-size:16px}#nt-status{font-size:15px;margin-top:8px;min-height:1.5em}
 .cal-bar{padding:4px 4px 4px 20px}#cal-dialog .cal-bar h2{font-size:15px;font-weight:500;letter-spacing:0}
 
 /* Phones and tablets: thinner header, smaller sidebar */

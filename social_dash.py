@@ -12,7 +12,7 @@ IMG = 'assets/social-dash/'
 def v(name):
     import hashlib, pathlib
     return f"{IMG}{name}?v={hashlib.sha1((pathlib.Path(__file__).parent / IMG / name).read_bytes()).hexdigest()[:8]}"
-CTA = 'Request early access'
+CTA = 'Get notified'  # opens the launch sign-up pop-up (build.py NOTIFY), never Calendly
 # The agency owner view (toggle, agency sections, Agency plan) is off for now: the page shows the creator view only.
 # Set True to bring back the toggle and ?for=agency.
 AGENCY = False
@@ -134,7 +134,7 @@ def plan_lists(groups):
 plans = ''.join(
     f'<div class="sd-plan" data-plan="{k}"><h3>{n}</h3><p class="sd-for">{who}</p>'
     f'<p class="sd-price"><span>${p}</span>/month</p>{pfs}<div class="sd-plan-body">{plan_lists(groups)}</div>'
-    f'<a class="btn" href="#pricing" data-book="social-dash-plan-{k}">{CTA}</a></div>'
+    f'<a class="btn" href="#pricing" data-book="brandbuddy-{k}">{CTA}</a></div>'
     for k, n, p, who, pfs, groups in PLANS if AGENCY or k == 'creator')
 
 # Agency-only parts of the page, shown only while AGENCY is on
