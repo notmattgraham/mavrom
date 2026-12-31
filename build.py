@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Builds index.html, about.html, quiz.html, start.html and brandbuddy.html (BrandBuddy; dash.html and social-dash.html redirect to it). Run: python3 build.py"""
 import re, html, pathlib, hashlib
-import start, social_dash
+import start, social_dash, brandbuddy_legal
 ROOT = pathlib.Path(__file__).parent
 esc = html.escape
 WEDGE = '<svg class="wedge" viewBox="0 0 657 22" preserveAspectRatio="none" aria-hidden="true"><path d="M0 22 23 0H657z"/></svg>'
@@ -54,8 +54,9 @@ def page(name, title, desc, search, main, band=None, cta=None, noindex=False, bo
     # image: a 1200x630 link preview for this page (absolute URL, as social sites need)
     og_img = (f'<meta property="og:image" content="https://mavrom.com/{image}">\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n<meta name="twitter:card" content="summary_large_image">\n<meta name="twitter:image" content="https://mavrom.com/{image}">\n') if image else ''
     # The tab icon: the Mavrom mark everywhere, the BrandBuddy B (from the brand kit) on its own page
+    bb = name.startswith('brandbuddy')  # the BrandBuddy page and its privacy, terms and support pages
     icon = ('<link rel="icon" href="assets/brandbuddy/favicon.svg" type="image/svg+xml">\n<link rel="apple-touch-icon" href="assets/brandbuddy/apple-touch-icon.png">'
-            if name == 'brandbuddy' else '<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">')
+            if bb else '<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">')
     out = f'''<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -75,7 +76,7 @@ def page(name, title, desc, search, main, band=None, cta=None, noindex=False, bo
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap">
 <link rel="stylesheet" href="css/style.css?v={ver("css/style.css")}">
 </head>
-<body{' class="bb"' if name == 'brandbuddy' else ''}>
+<body{' class="bb"' if bb else ''}>
 {social_dash.INTRO + chr(10) if name == 'brandbuddy' else ''}<a class="skip" href="#main">Skip to content</a>
 <header class="band top">
 <a class="logo" href="/"><img src="assets/mavrom-logo.png" width="912" height="209" alt="Mavrom home"></a>
@@ -90,19 +91,20 @@ def page(name, title, desc, search, main, band=None, cta=None, noindex=False, bo
 <footer class="band foot">
 <img src="assets/mavrom-logo.png" width="912" height="209" alt="Mavrom">
 <p class="tag">A future that still values you.</p>
-<nav aria-label="Footer"><a href="/">Home</a><a href="/quiz">AI risk assessment</a><a href="/about">About</a><a href="/brandbuddy">BrandBuddy</a></nav>
+<nav aria-label="Footer"><a href="/">Home</a><a href="/quiz">AI risk assessment</a><a href="/about">About</a><a href="/brandbuddy">BrandBuddy</a>{BB_LEGAL if bb else ""}</nav>
 <p>&copy; 2026 Mavrom</p>
 </footer>
 {DIALOG}
 {CAL}
-{NOTIFY if name == "brandbuddy" else ""}
-{"" if name in ("quiz", "brandbuddy") else INVITE}
+{NOTIFY if bb else ""}
+{"" if name == "quiz" or bb else INVITE}
 <script src="js/site.js?v={ver("js/site.js")}"></script>
 </body>
 </html>
 '''
     (ROOT / (name + '.html')).write_text(curly(out), encoding='utf-8')
 
+BB_LEGAL = ''.join(f'<a href="/brandbuddy-{k}">{v[1]}</a>' for k, v in brandbuddy_legal.PAGES.items())
 MENU = '<svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path class="m-open" d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2"/><path class="m-close" d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2.2"/></svg>'
 CHEVRON = '<svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>'
 CLOSE = '<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2.5"/></svg>'
@@ -251,6 +253,10 @@ page('start', 'Building a future that values you', "Worried AI is coming for you
 page('brandbuddy', 'BrandBuddy by Mavrom', "A fully automated content agency in your pocket.",
  'Product page for BrandBuddy, a video editing and posting hub by Mavrom, in early access, shown to content creators: their screens, features and the Creator plan. (social_dash.AGENCY turns on a second view for agency owners.)',
  social_dash.MAIN, band=social_dash.BAND, book=(social_dash.CTA, 'brandbuddy'), image='assets/brandbuddy/link-preview.jpg')
+# BrandBuddy's Privacy Policy, Terms of Service and Support, word for word (brandbuddy_legal.py), at /brandbuddy-privacy, -terms and -support
+for k, (t, _, d) in brandbuddy_legal.PAGES.items():
+    page(f'brandbuddy-{k}', t, d, f'BrandBuddy {k} page: the text as written, nothing else.',
+         f'<section class="band lg"><div class="lg-in">\n{brandbuddy_legal.render(k)}\n</div></section>', band='', book=(social_dash.CTA, 'brandbuddy'))
 # Old addresses: /dash and /social-dash forward to /brandbuddy and keep ?for= (and any #anchor)
 for old in ('dash', 'social-dash'):
     (ROOT / f'{old}.html').write_text('''<!DOCTYPE html>

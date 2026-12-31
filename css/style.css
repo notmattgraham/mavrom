@@ -604,3 +604,17 @@ body.bb{position:relative}
 .bb-hop .bb-face{transition:transform .14s ease-out}
 .btn.bb-nudge{animation:bb-nudge 1.2s ease-out}
 @keyframes bb-nudge{0%{box-shadow:0 0 0 0 rgba(121,196,253,.75)}100%{box-shadow:0 0 0 16px rgba(121,196,253,0)}}
+
+/* BrandBuddy's privacy, terms and support pages: plain reading pages in the BrandBuddy type */
+main>section.lg{display:block;min-height:68vh;box-sizing:border-box;background:#fff;color:var(--sd-navy);padding-block:64px 88px;text-align:left}
+.lg-in{max-width:720px;margin-inline:auto}
+.lg h1{margin:0 0 10px;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:700;font-size:clamp(32px,5vw,48px);line-height:1.08;letter-spacing:-.01em}
+.lg h2{margin:36px 0 10px;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:700;font-size:20px}
+.lg p,.lg li{font-size:16px;line-height:1.65;color:var(--sd-navy)}
+.lg p{margin:0 0 14px}
+.lg .lg-date{margin-bottom:28px;font-size:14px}
+.lg ul,.lg ol{margin:0 0 14px;padding-left:22px}
+.lg li{margin-bottom:8px;padding-left:4px}
+.lg li::marker{color:var(--bb-blue);font-weight:700}
+.lg a{color:var(--bb-blue);text-underline-offset:3px}
+@media(max-width:600px){.lg{padding-block:44px 64px}.lg p,.lg li{font-size:15.5px}}

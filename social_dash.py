@@ -124,8 +124,8 @@ PF_ROW = ('<p class="sd-plan-label">Plan limits</p><ul class="sd-pfs">' + ''.joi
     for n, d in PLATFORMS) + '</ul>')
 # Each plan: key, name, monthly price, who it's for, platforms row or '', then (label or '', items) groups
 PLANS = [
-    ('creator', 'Creator', '49', 'For one creator.', PF_ROW, [
-        ('', ['2 videos per day, posted to every platform', '1 account per platform']),
+    ('creator', 'Creator', '39', 'For one creator. Billed monthly, cancel anytime.', PF_ROW, [
+        ('', ['1 video a day, on the days and time you pick, posted to every platform', '1 account per platform']),
         ('Features', ['Automated video editing', 'Cross-platform analytics', 'Monthly reports', 'All your comments in one inbox'])]),
     ('agency', 'Agency', '399', 'For an agency and its clients.', '', [
         ('', ['Your own white-labeled app', 'A portal for each client', 'Client recording, uploads and chat', 'Team review and client approval',
