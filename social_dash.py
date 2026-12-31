@@ -12,7 +12,7 @@ IMG = 'assets/social-dash/'
 def v(name):
     import hashlib, pathlib
     return f"{IMG}{name}?v={hashlib.sha1((pathlib.Path(__file__).parent / IMG / name).read_bytes()).hexdigest()[:8]}"
-CTA = 'Get notified'  # opens the launch sign-up pop-up (build.py NOTIFY), never Calendly
+CTA = 'Join the waitlist'  # opens the waitlist pop-up (build.py NOTIFY), never Calendly
 # The agency owner view (toggle, agency sections, Agency plan) is off for now: the page shows the creator view only.
 # Set True to bring back the toggle and ?for=agency.
 AGENCY = False

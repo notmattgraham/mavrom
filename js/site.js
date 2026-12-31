@@ -76,7 +76,7 @@
       const r = await fetch(BOOKING_ENDPOINT, { method: "POST", body: new URLSearchParams({
         name: f.name.value.trim(), email, phone: "", company: "", plan,
         source: nSource || "brandbuddy",
-        message: `BrandBuddy launch list. Plan: ${plan[0].toUpperCase() + plan.slice(1)}.`,
+        message: `BrandBuddy waitlist. Plan: ${plan[0].toUpperCase() + plan.slice(1)}.`,
       }) });
       const res = await r.json();
       if (!res.ok) throw new Error();
@@ -223,7 +223,7 @@
     // Where it can be: the logo, the top edge of each shown section after the hero (alternating right, left), the button
     const stops = () => {
       const list = [{ kind: "logo", side: "left" }];
-      // the journey ends at the pricing card's Get notified button
+      // the journey ends at the pricing card's Join the waitlist button
       const btn = document.querySelector('.sd-pricing [data-book="brandbuddy-creator"]') || document.querySelector(".sd-pricing .btn");
       let side = "right", done = false;
       [...hero.parentElement.children].forEach((sec) => {

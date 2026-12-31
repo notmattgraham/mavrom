@@ -154,17 +154,17 @@ NOTIFY = f'''<dialog id="notify-dialog" aria-labelledby="nt-title">
 <button class="x" type="button" data-close aria-label="Close">{CLOSE}</button>
 <span class="nt-lock"><img class="nt-logo" src="assets/brandbuddy/brandbuddy-wordmark-on-navy.svg" width="640" height="106" alt="BrandBuddy">{social_dash.BUDDY.replace('class="sd-buddy"', 'class="nt-buddy"')}</span>
 <div id="nt-body">
-<h2 id="nt-title">Get notified when it launches.</h2>
-<p>We'll email you the day it's out.</p>
+<h2 id="nt-title">Join the waitlist.</h2>
+<p>We'll email you the day BrandBuddy launches.</p>
 <form id="notify-form" novalidate>
 <label for="nt-name">Name</label><input id="nt-name" name="name" autocomplete="name" autocapitalize="words" autocorrect="off" spellcheck="false" enterkeyhint="next" maxlength="120" required>
 <label for="nt-email">Email</label><input id="nt-email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="send" maxlength="200" required>
 <div class="hp" aria-hidden="true"><label for="nt-co">Company</label><input id="nt-co" name="company" tabindex="-1" autocomplete="off"></div>
-<button class="btn" type="submit">Get notified</button>
+<button class="btn" type="submit">Join the waitlist</button>
 <p id="nt-status" role="status"></p>
 </form>
 </div>
-<div id="nt-done" hidden><h2 tabindex="-1">Thanks, <span id="nt-who"></span>.</h2><p>You're on the list. We'll email you when BrandBuddy launches.</p><button class="btn" type="button" data-close>Close</button></div>
+<div id="nt-done" hidden><h2 tabindex="-1">Thanks, <span id="nt-who"></span>.</h2><p>You're on the waitlist. We'll email you the day BrandBuddy launches.</p><button class="btn" type="button" data-close>Close</button></div>
 </dialog>'''
 
 # Calendly scheduling, opened by every booking button (js/site.js loads the page inside on open)
