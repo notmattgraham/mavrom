@@ -35,6 +35,16 @@
   const notify = document.getElementById("notify-dialog");
   const nForm = document.getElementById("notify-form");
   let nSource = "";
+  // BrandBuddy hops into the pop-up beside his wordmark, lands, and smiles
+  const nBuddy = notify?.querySelector(".nt-buddy");
+  function hopIn() {
+    if (!nBuddy) return;
+    nBuddy.classList.remove("hop");
+    void nBuddy.getBoundingClientRect();
+    nBuddy.classList.add("hop");
+    const grin = nBuddy.querySelector("animate");
+    setTimeout(() => { try { grin.beginElement(); } catch (e) {} }, matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 1000);
+  }
   function openNotify(source) {
     nSource = source;
     notify.querySelector("#nt-body").hidden = false;
@@ -42,6 +52,7 @@
     notify.querySelector("#nt-status").textContent = "";
     notify.showModal();
     nForm.elements.name.focus();
+    hopIn();
     return true;
   }
   notify?.addEventListener("click", (e) => {
@@ -74,6 +85,7 @@
       notify.querySelector("#nt-body").hidden = true;
       notify.querySelector("#nt-done").hidden = false;
       notify.querySelector("#nt-done h2").focus();
+      hopIn();
     } catch {
       status.textContent = "That didn't go through. Please try again in a minute.";
     } finally {

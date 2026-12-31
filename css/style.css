@@ -310,7 +310,32 @@ dialog>div>p,#quiz-invite>p:not(.kicker){font-size:15px}
 .x{width:40px;height:40px;top:10px;right:10px}.x svg{width:18px;height:18px}.x path{stroke-width:1.5}
 input,textarea{min-height:44px;font-size:15px;border-radius:2px}
 #cal-dialog{border:0;border-top:2px solid var(--blue)}
-#notify-dialog{width:min(440px,calc(100% - 32px))}#notify-dialog input{font-size:16px}#nt-status{font-size:15px;margin-top:8px;min-height:1.5em}
+/* BrandBuddy's Get notified pop-up: the brand kit (midnight, sky, Helvetica Neue bold, rounded), not Mavrom's white box */
+#notify-dialog{width:min(440px,calc(100% - 32px));padding:28px 28px 26px;border:1px solid rgba(121,196,253,.28);border-radius:22px;background:radial-gradient(ellipse 90% 60% at 100% 0%,rgba(121,196,253,.16),transparent 70%),var(--sd-navy);color:#fff;color-scheme:dark;font-family:var(--head);box-shadow:0 24px 80px rgba(0,0,0,.5)}
+#notify-dialog::backdrop{background:rgba(0,16,43,.82)}
+/* the wordmark with BrandBuddy in his spot; he hops in each time the pop-up opens (js/site.js adds .hop) */
+#notify-dialog .nt-lock{position:relative;display:block;width:182px;margin-bottom:22px}
+#notify-dialog .nt-logo{display:block;width:100%;height:auto}
+.nt-buddy{position:absolute;left:.156%;top:1.887%;width:14.0625%;height:auto;overflow:visible;transform-origin:50% 100%}
+.nt-buddy.hop{animation:nt-hop .95s .12s both}
+@keyframes nt-hop{0%{opacity:0;transform:translate(-40%,170%) scale(.7)}
+22%{opacity:1;transform:translate(-20%,-30%) scale(.88,1.14);animation-timing-function:cubic-bezier(.2,.7,.4,1)}
+46%{transform:translate(0,-70%) scale(.96,1.06);animation-timing-function:cubic-bezier(.6,0,.9,.4)}
+66%{transform:translate(0,0) scale(1.2,.78)}
+80%{transform:translate(0,-14%) scale(.95,1.06)}
+92%{transform:translate(0,0) scale(1.05,.95)}
+100%{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.nt-buddy.hop{animation:none}}
+#notify-dialog h2{font-family:var(--head);font-weight:700;letter-spacing:-.02em;color:#fff}
+#notify-dialog #nt-body>p,#notify-dialog #nt-done>p{color:#fff;opacity:.85}
+#notify-dialog label{color:#fff;font-weight:700;font-size:15px}
+#notify-dialog input{font-size:16px;border:1px solid rgba(255,255,255,.22);border-radius:12px;background:rgba(255,255,255,.06);color:#fff;caret-color:var(--sd-blue)}
+#notify-dialog input:focus{border-color:var(--sd-blue);outline:0;box-shadow:0 0 0 3px rgba(121,196,253,.25)}
+#notify-dialog .btn{margin-top:6px;border-radius:99px;background:var(--sd-blue);color:var(--sd-navy);font-weight:700}
+#notify-dialog .btn:hover{background:#fff;color:var(--sd-navy)}
+#notify-dialog .x{color:#fff}
+#notify-dialog :focus-visible{outline-color:var(--sd-blue)}
+#nt-status{font-size:15px;margin-top:8px;min-height:1.5em;color:var(--sd-blue)}
 .cal-bar{padding:4px 4px 4px 20px}#cal-dialog .cal-bar h2{font-size:15px;font-weight:500;letter-spacing:0}
 
 /* Phones and tablets: thinner header, smaller sidebar */

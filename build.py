@@ -152,6 +152,7 @@ DIALOG = f'''<dialog id="book-dialog" aria-labelledby="bk-title">
 # bookings (js/site.js), marked with the button it came from (brandbuddy-header, -menu, -creator) and the plan
 NOTIFY = f'''<dialog id="notify-dialog" aria-labelledby="nt-title">
 <button class="x" type="button" data-close aria-label="Close">{CLOSE}</button>
+<span class="nt-lock"><img class="nt-logo" src="assets/brandbuddy/brandbuddy-wordmark-on-navy.svg" width="640" height="106" alt="BrandBuddy">{social_dash.BUDDY.replace('class="sd-buddy"', 'class="nt-buddy"')}</span>
 <div id="nt-body">
 <h2 id="nt-title">Get notified when it launches.</h2>
 <p>We'll email you the day it's out.</p>
