@@ -100,7 +100,7 @@ C_FEAT = [
     ('Nothing posts without you', 'Approve, reject or revise each cut. Trim it or fix its captions first.', 'approve'),
     ('Every platform at once', 'Approved videos go out to all the platforms you use at the same time, on the schedule you want, <strong>trial reels included</strong>.', 'every'),
     ('Analytics', 'Views, followers and engagement on every account, in one place.', 'stats'),
-    ('Comments', 'Read and answer comments from every platform without opening each app.', 'comments'),
+    ('Comments', 'See comments from every platform on one page. Reply, hide, or delete them without opening each app.', 'comments'),
 ]
 A_FEAT = [
     ('Your own branded app', 'Your name, logo, icon and colors. Clients never see ours.'),
@@ -119,14 +119,14 @@ PLATFORMS = [
     ('TikTok', 'M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z'),
     ('YouTube', 'M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z'),
 ]
-PF_ROW = ('<p class="sd-plan-label">Available Platforms</p><ul class="sd-pfs">' + ''.join(
+PF_ROW = ('<p class="sd-plan-label">Plan limits</p><ul class="sd-pfs">' + ''.join(
     f'<li><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" role="img" aria-label="{n}"><title>{n}</title><path d="{d}"/></svg></li>'
     for n, d in PLATFORMS) + '</ul>')
 # Each plan: key, name, monthly price, who it's for, platforms row or '', then (label or '', items) groups
 PLANS = [
     ('creator', 'Creator', '49', 'For one creator.', PF_ROW, [
-        ('', ['2 posts per day', '1 account per platform']),
-        ('Features', ['Automated video editing', 'Cross-platform analytics', 'Monthly reports', 'Cross-platform community management'])]),
+        ('', ['2 videos per day, posted to every platform', '1 account per platform']),
+        ('Features', ['Automated video editing', 'Cross-platform analytics', 'Monthly reports', 'All your comments in one inbox'])]),
     ('agency', 'Agency', '399', 'For an agency and its clients.', '', [
         ('', ['Your own white-labeled app', 'A portal for each client', 'Client recording, uploads and chat', 'Team review and client approval',
               'Scheduling and analytics per client'])]),
@@ -209,7 +209,7 @@ MAIN = f'''<section class="band sd-hero">{EARLY if AGENCY else ""}
 <div class="sd-intro">
 <div class="sd-lock"><span class="sd-logo-box"><img class="sd-logo" src="assets/brandbuddy/brandbuddy-wordmark-on-navy.svg" width="640" height="106" alt="BrandBuddy">{BUDDY}</span><span class="sd-byline">by <img class="sd-mark" src="assets/mavrom-logo-white.webp" width="480" height="76" alt="Mavrom"></span></div>
 <h1>A fully automated content agency <span class="bb-key">in your pocket.</span></h1>
-<p class="sd-sub sd-v" data-for="creator">Record, review, and everything else is done for you.</p>
+<p class="sd-sub sd-v" data-for="creator">You record and review. BrandBuddy edits, posts and tracks.</p>
 <div class="sd-store-top">{STORE or WAIT_BTN("hero-top")}</div>
 {PICK if AGENCY else ""}
 </div>
@@ -217,7 +217,7 @@ MAIN = f'''<section class="band sd-hero">{EARLY if AGENCY else ""}
 {AG_STAGE}</section>
 {AG_BRAND}<section class="band sd-flow sd-v" data-for="creator" id="record">
 <div class="sd-head"><h2>You hit record. That's it.</h2>
-<p>No more jumping between apps, editing videos, checking numbers on every platform and answering comments one by one.<br class="sd-br"> BrandBuddy does all of it, in <strong>one place</strong>.</p></div>
+<p>No more jumping between apps to edit videos, check numbers on every platform, and keep up with comments.<br class="sd-br"> BrandBuddy edits your videos and puts everything else in <strong>one place</strong>.</p></div>
 <ol class="sd-path">{FLOW_ITEMS}</ol>
 <p class="sd-note">Shown with demo data.</p>
 </section>
