@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Builds index.html, about.html, quiz.html, start.html and brandbuddy.html (BrandBuddy; dash.html and social-dash.html redirect to it). Run: python3 build.py"""
 import re, html, pathlib, hashlib
-import start, social_dash, brandbuddy_legal
+import start, social_dash, brandbuddy_legal, lookup
 ROOT = pathlib.Path(__file__).parent
 esc = html.escape
 WEDGE = '<svg class="wedge" viewBox="0 0 657 22" preserveAspectRatio="none" aria-hidden="true"><path d="M0 22 23 0H657z"/></svg>'
@@ -49,14 +49,16 @@ def page(name, title, desc, search, main, band=None, cta=None, noindex=False, bo
     robots = '<meta name="robots" content="noindex">\n' if noindex else ''
     # book=(label, source): this page's booking buttons in the header and menu, e.g. BrandBuddy early access
     label, src = book or ('Book a free call', '')
-    header_btn = f'<a class="btn" href="{cta[0]}">{cta[1]}</a>' if cta else f'<a class="btn" href="{"#pricing" if book else "#book"}" data-book="{src + "-" if src else ""}header">{label}</a>'
-    menu_btn = f'<a class="btn n-book" href="#pricing" data-book="{src}-menu">{label}</a>' if book else '<a class="btn n-book" href="#book" data-book="menu">Book a free discovery call</a>'
+    lu = name == 'lookup'  # LookUp's page: its own brand kit, fonts, icon and waitlist pop-up
+    header_btn = f'<a class="btn" href="{cta[0]}">{cta[1]}</a>' if cta else f'<a class="btn" href="{"#join" if lu else "#pricing" if book else "#book"}" data-book="{src + "-" if src else ""}header">{label}</a>'
+    menu_btn = f'<a class="btn n-book" href="{"#join" if lu else "#pricing"}" data-book="{src}-menu">{label}</a>' if book else '<a class="btn n-book" href="#book" data-book="menu">Book a free discovery call</a>'
     # image: a 1200x630 link preview for this page (absolute URL, as social sites need)
     og_img = (f'<meta property="og:image" content="https://mavrom.com/{image}">\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n<meta name="twitter:card" content="summary_large_image">\n<meta name="twitter:image" content="https://mavrom.com/{image}">\n') if image else ''
     # The tab icon: the Mavrom mark everywhere, the BrandBuddy B (from the brand kit) on its own page
     bb = name.startswith('brandbuddy')  # the BrandBuddy page and its privacy, terms and support pages
     icon = ('<link rel="icon" href="assets/brandbuddy/favicon.svg" type="image/svg+xml">\n<link rel="apple-touch-icon" href="assets/brandbuddy/apple-touch-icon.png">'
-            if bb else '<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">')
+            if bb else '<link rel="icon" href="assets/lookup/favicon.png" type="image/png">\n<link rel="apple-touch-icon" href="assets/lookup/apple-touch-icon.png">'
+            if lu else '<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">')
     out = f'''<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -73,15 +75,15 @@ def page(name, title, desc, search, main, band=None, cta=None, noindex=False, bo
 {og_img}{icon}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700{"&family=Nunito:wght@700;800" if lu else ""}&display=swap">
 <link rel="stylesheet" href="css/style.css?v={ver("css/style.css")}">
 </head>
-<body{' class="bb"' if bb else ''}>
+<body{' class="bb"' if bb else ' class="lu"' if lu else ''}>
 {social_dash.INTRO + chr(10) if name == 'brandbuddy' else ''}<a class="skip" href="#main">Skip to content</a>
 <header class="band top">
 <a class="logo" href="/"><img src="assets/mavrom-logo.png" width="912" height="209" alt="Mavrom home"></a>
 <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Open menu">{MENU}</button>
-<nav id="site-menu" aria-label="Main"><button class="menu-x" type="button" aria-label="Close menu">{CLOSE}</button><span class="n-left"><a href="/about"{cur("about")}>About</a><span class="dd"><button class="dd-btn" type="button" aria-expanded="false" aria-controls="dd-software">Software{CHEVRON}</button><span class="dd-label">Software</span><span class="dd-panel" id="dd-software"><a href="/brandbuddy"{cur("brandbuddy")}><strong>BrandBuddy</strong></a></span></span></span><span class="n-right"><a href="/quiz"{cur("quiz")}>Quiz</a>{header_btn}{menu_btn}</span></nav>
+<nav id="site-menu" aria-label="Main"><button class="menu-x" type="button" aria-label="Close menu">{CLOSE}</button><span class="n-left"><a href="/about"{cur("about")}>About</a><span class="dd"><button class="dd-btn" type="button" aria-expanded="false" aria-controls="dd-software">Software{CHEVRON}</button><span class="dd-label">Software</span><span class="dd-panel" id="dd-software"><a href="/brandbuddy"{cur("brandbuddy")}><strong>BrandBuddy</strong></a><a href="/lookup"{cur("lookup")}><strong>LookUp</strong></a></span></span></span><span class="n-right"><a href="/quiz"{cur("quiz")}>Quiz</a>{header_btn}{menu_btn}</span></nav>
 <div class="menu-scrim" aria-hidden="true"></div>
 </header>
 <main id="main">
@@ -91,13 +93,13 @@ def page(name, title, desc, search, main, band=None, cta=None, noindex=False, bo
 <footer class="band foot">
 <img src="assets/mavrom-logo.png" width="912" height="209" alt="Mavrom">
 <p class="tag">A future that still values you.</p>
-<nav aria-label="Footer"><a href="/">Home</a><a href="/quiz">AI risk assessment</a><a href="/about">About</a><a href="/brandbuddy">BrandBuddy</a>{BB_LEGAL if bb else ""}</nav>
+<nav aria-label="Footer"><a href="/">Home</a><a href="/quiz">AI risk assessment</a><a href="/about">About</a><a href="/brandbuddy">BrandBuddy</a>{BB_LEGAL if bb else ""}<a href="/lookup">LookUp</a></nav>
 <p>&copy; 2026 Mavrom</p>
 </footer>
 {DIALOG}
 {CAL}
-{NOTIFY if bb else ""}
-{"" if name == "quiz" or bb else INVITE}
+{NOTIFY if bb else lookup.notify(CLOSE) if lu else ""}
+{"" if name == "quiz" or bb or lu else INVITE}
 <script src="js/site.js?v={ver("js/site.js")}"></script>
 </body>
 </html>
@@ -253,6 +255,9 @@ page('start', 'Building a future that values you', "Worried AI is coming for you
 page('brandbuddy', 'BrandBuddy by Mavrom', "A fully automated content agency in your pocket.",
  'Product page for BrandBuddy, a video editing and posting hub by Mavrom, in early access, shown to content creators: their screens, features and the Creator plan. (social_dash.AGENCY turns on a second view for agency owners.)',
  social_dash.MAIN, band=social_dash.BAND, book=(social_dash.CTA, 'brandbuddy'), image='assets/brandbuddy/link-preview.jpg')
+page('lookup', 'LookUp: weather with personality | Mavrom', "Meet Sunny, the weather app's sun who dresses for the sky. LookUp is Mavrom's iPhone weather app, in early testing. Join the waitlist.",
+ 'Product page for LookUp, an iPhone weather app by Mavrom in early testing: Sunny the mascot, real screens, and a waitlist sign-up.',
+ lookup.MAIN, band=lookup.BAND, book=(lookup.CTA, 'lookup'), image='assets/lookup/link-preview.jpg')
 # BrandBuddy's Privacy Policy, Terms of Service and Support, word for word (brandbuddy_legal.py), at /brandbuddy-privacy, -terms and -support
 for k, (t, _, d) in brandbuddy_legal.PAGES.items():
     page(f'brandbuddy-{k}', t, d, f'BrandBuddy {k} page: the text as written, nothing else.',

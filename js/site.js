@@ -31,7 +31,8 @@
   });
   cal?.addEventListener("close", () => cal.querySelector("iframe")?.remove());
 
-  // BrandBuddy's buttons (source brandbuddy-...): a short launch sign-up, name and email, instead of booking a call
+  // BrandBuddy's and LookUp's buttons (source brandbuddy-... or lookup-...): a short waitlist sign-up, name and email,
+  // instead of booking a call. The page's dialog says which product (data-source, data-msg).
   const notify = document.getElementById("notify-dialog");
   const nForm = document.getElementById("notify-form");
   let nSource = "";
@@ -68,15 +69,15 @@
       return f.email.focus();
     }
     if (f.company.value) return; // filled in by a bot
-    const plan = document.documentElement.dataset.sdFor || "creator";
+    const plan = notify.dataset.msg ? "" : document.documentElement.dataset.sdFor || "creator"; // BrandBuddy only
     const button = nForm.querySelector("button[type=submit]");
     button.disabled = true;
     status.textContent = "Sending";
     try {
       const r = await fetch(BOOKING_ENDPOINT, { method: "POST", body: new URLSearchParams({
         name: f.name.value.trim(), email, phone: "", company: "", plan,
-        source: nSource || "brandbuddy",
-        message: `BrandBuddy waitlist. Plan: ${plan[0].toUpperCase() + plan.slice(1)}.`,
+        source: nSource || notify.dataset.source || "brandbuddy",
+        message: notify.dataset.msg || `BrandBuddy waitlist. Plan: ${plan[0].toUpperCase() + plan.slice(1)}.`,
       }) });
       const res = await r.json();
       if (!res.ok) throw new Error();
@@ -94,7 +95,7 @@
   });
 
   function openBooking(source, message, who) {
-    if (notify?.showModal && (source || "").startsWith("brandbuddy")) return openNotify(source);
+    if (notify?.showModal && /^(brandbuddy|lookup)/.test(source || "")) return openNotify(source);
     if (BOOKING_PAGE && cal?.showModal) return openCalendly(source, who);
     if (!dialog?.showModal) return false;
     body.hidden = false;
