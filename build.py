@@ -49,9 +49,9 @@ def page(name, title, desc, search, main, band=None, cta=None, noindex=False, bo
     robots = '<meta name="robots" content="noindex">\n' if noindex else ''
     # book=(label, source): this page's booking buttons in the header and menu, e.g. BrandBuddy early access
     label, src = book or ('Book a free call', '')
-    lu = name == 'lookup'  # LookUp's page: its own brand kit, fonts, icon and waitlist pop-up
-    header_btn = f'<a class="btn" href="{cta[0]}">{cta[1]}</a>' if cta else f'<a class="btn" href="{"#join" if lu else "#pricing" if book else "#book"}" data-book="{src + "-" if src else ""}header">{label}</a>'
-    menu_btn = f'<a class="btn n-book" href="{"#join" if lu else "#pricing"}" data-book="{src}-menu">{label}</a>' if book else '<a class="btn n-book" href="#book" data-book="menu">Book a free discovery call</a>'
+    lu = name == 'lookup'  # LookUp's page: its own brand kit, fonts, icon and a live Sunny (js/sunny.js); no sign-up button
+    header_btn = '' if lu else f'<a class="btn" href="{cta[0]}">{cta[1]}</a>' if cta else f'<a class="btn" href="{"#pricing" if book else "#book"}" data-book="{src + "-" if src else ""}header">{label}</a>'
+    menu_btn = '' if lu else f'<a class="btn n-book" href="#pricing" data-book="{src}-menu">{label}</a>' if book else '<a class="btn n-book" href="#book" data-book="menu">Book a free discovery call</a>'
     # image: a 1200x630 link preview for this page (absolute URL, as social sites need)
     og_img = (f'<meta property="og:image" content="https://mavrom.com/{image}">\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n<meta name="twitter:card" content="summary_large_image">\n<meta name="twitter:image" content="https://mavrom.com/{image}">\n') if image else ''
     # The tab icon: the Mavrom mark everywhere, the BrandBuddy B (from the brand kit) on its own page
@@ -98,9 +98,9 @@ def page(name, title, desc, search, main, band=None, cta=None, noindex=False, bo
 </footer>
 {DIALOG}
 {CAL}
-{NOTIFY if bb else lookup.notify(CLOSE) if lu else ""}
+{NOTIFY if bb else ""}
 {"" if name == "quiz" or bb or lu else INVITE}
-<script src="js/site.js?v={ver("js/site.js")}"></script>
+<script src="js/site.js?v={ver("js/site.js")}"></script>{chr(10) + f'<script src="js/sunny.js?v={ver("js/sunny.js")}"></script>' if lu else ""}
 </body>
 </html>
 '''
@@ -255,9 +255,9 @@ page('start', 'Building a future that values you', "Worried AI is coming for you
 page('brandbuddy', 'BrandBuddy by Mavrom', "A fully automated content agency in your pocket.",
  'Product page for BrandBuddy, a video editing and posting hub by Mavrom, in early access, shown to content creators: their screens, features and the Creator plan. (social_dash.AGENCY turns on a second view for agency owners.)',
  social_dash.MAIN, band=social_dash.BAND, book=(social_dash.CTA, 'brandbuddy'), image='assets/brandbuddy/link-preview.jpg')
-page('lookup', 'LookUp: weather with personality | Mavrom', "Meet Sunny, the weather app's sun who dresses for the sky. LookUp is Mavrom's iPhone weather app, in early testing. Join the waitlist.",
- 'Product page for LookUp, an iPhone weather app by Mavrom in early testing: Sunny the mascot, real screens, and a waitlist sign-up.',
- lookup.MAIN, band=lookup.BAND, book=(lookup.CTA, 'lookup'), image='assets/lookup/link-preview.jpg')
+page('lookup', 'LookUp: weather with personality | Mavrom', "Meet Sunny, the weather app's sun who dresses for the sky. LookUp is Mavrom's iPhone weather app. Coming soon to iPhone.",
+ 'Product page for LookUp, an iPhone weather app by Mavrom in early testing: Sunny the mascot, real screens, and coming soon to iPhone.',
+ lookup.MAIN, band=lookup.BAND, image='assets/lookup/link-preview.jpg')
 # BrandBuddy's Privacy Policy, Terms of Service and Support, word for word (brandbuddy_legal.py), at /brandbuddy-privacy, -terms and -support
 for k, (t, _, d) in brandbuddy_legal.PAGES.items():
     page(f'brandbuddy-{k}', t, d, f'BrandBuddy {k} page: the text as written, nothing else.',
