@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Privacy Policy | SunnySide</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="SunnySide's privacy policy: no accounts, no ads, no analytics, and what the app sends to show your weather.">
+<meta name="theme-color" content="#000000">
+
+<meta property="og:title" content="Privacy Policy | SunnySide">
+<meta name="twitter:title" content="Privacy Policy | SunnySide">
+<meta property="og:description" content="SunnySide's privacy policy: no accounts, no ads, no analytics, and what the app sends to show your weather.">
+<meta property="og:type" content="website">
+<link rel="icon" href="../assets/sunnyside/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="../assets/sunnyside/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Nunito:wght@700;800&display=swap">
+<link rel="stylesheet" href="../css/style.css?v=cb455613b9">
+</head>
+<body class="ss">
+<a class="skip" href="#main">Skip to content</a>
+<header class="band top">
+<a class="logo" href="/"><img src="../assets/mavrom-logo.png" width="912" height="209" alt="Mavrom home"></a>
+<button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Open menu"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path class="m-open" d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2"/><path class="m-close" d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2.2"/></svg></button>
+<nav id="site-menu" aria-label="Main"><button class="menu-x" type="button" aria-label="Close menu"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2.5"/></svg></button><span class="n-left"><a href="/about">About</a><span class="dd"><button class="dd-btn" type="button" aria-expanded="false" aria-controls="dd-software">Software<svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></button><span class="dd-label">Software</span><span class="dd-panel" id="dd-software"><a href="/brandbuddy"><strong>BrandBuddy</strong></a><a href="/sunnyside"><strong>SunnySide</strong></a></span></span></span><span class="n-right"><a href="/quiz">Quiz</a></span></nav>
+<div class="menu-scrim" aria-hidden="true"></div>
+</header>
+<main id="main">
+<section class="band lg"><div class="lg-in">
+<h1>SunnySide Privacy Policy</h1>
+<p class="lg-date">(effective January 1, 2027)</p>
+<p>SunnySide has no accounts, no ads and no analytics. We don’t run a server and we don’t receive your information.</p>
+<p><strong>Location.</strong> If you allow it, the app uses your location to show your weather. It is rounded to about a kilometer (half a mile) before it is used to request a forecast. If you allow widgets to use your location, they do the same. You can turn location off at any time in iPhone Settings and add cities by hand.</p>
+<p><strong>Who the app talks to.</strong> To show weather, the app sends requests directly to these services. Like any website, they can see your IP address.</p>
+<ul>
+<li>Open-Meteo receives the rounded location and saved places, to return forecasts. It says it deletes its logs after 90 days.</li>
+<li>Iowa State University and RainViewer receive the area of the radar map you are viewing.</li>
+<li>Apple provides the map, city search and city names.</li>
+</ul>
+<p><strong>What stays on your phone.</strong> Your saved places, settings and latest forecast. Deleting the app deletes them.</p>
+<p><strong>Children.</strong> The app does not knowingly collect personal information from children.</p>
+<p><strong>Contact.</strong> <a href="mailto:support@mavrom.com">support@mavrom.com</a></p>
+</div></section>
+
+</main>
+<footer class="band foot">
+<img src="../assets/mavrom-logo.png" width="912" height="209" alt="Mavrom">
+<p class="tag">A future that still values you.</p>
+<nav aria-label="Footer"><a href="/">Home</a><a href="/quiz">AI risk assessment</a><a href="/about">About</a><a href="/brandbuddy">BrandBuddy</a><a href="/sunnyside">SunnySide</a><a href="/sunnyside/privacy">Privacy</a><a href="/sunnyside/support">Support</a></nav>
+<p>&copy; 2026 Mavrom</p>
+</footer>
+<dialog id="book-dialog" aria-labelledby="bk-title">
+<button class="x" type="button" data-close aria-label="Close"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2.5"/></svg></button>
+<div id="bk-body">
+<h2 id="bk-title">Book a free discovery call</h2>
+<p>Leave your details. We’ll reach out to set a time.</p>
+<form id="book-form" novalidate>
+<label for="bk-msg">About your work <span>(optional)</span></label><textarea id="bk-msg" name="message" rows="3" maxlength="1000"></textarea>
+<label for="bk-name">Name</label><input id="bk-name" name="name" autocomplete="name" maxlength="120" required>
+<label for="bk-email">Email</label><input id="bk-email" name="email" type="email" autocomplete="email" maxlength="200" required>
+<label for="bk-phone">Phone</label><input id="bk-phone" name="phone" type="tel" autocomplete="tel" maxlength="40" required>
+<div class="hp" aria-hidden="true"><label for="bk-co">Company</label><input id="bk-co" name="company" tabindex="-1" autocomplete="off"></div>
+<input type="hidden" name="source" id="bk-source">
+<button class="btn" type="submit">Book my call</button>
+<p id="bk-status" role="status"></p>
+</form>
+</div>
+<div id="bk-done" hidden><h2 tabindex="-1">Thanks, <span id="bk-who"></span>.</h2><p>We’ll reach out soon to set a time.</p><button class="btn" type="button" data-close>Close</button></div>
+</dialog>
+<dialog id="cal-dialog" aria-labelledby="cal-title">
+<div class="cal-bar"><h2 id="cal-title">Book a free discovery call</h2><button class="x" type="button" data-close aria-label="Close"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2.5"/></svg></button></div>
+<div class="cal-frame"><p class="cal-wait">Loading times</p></div>
+</dialog>
+
+
+<script src="../js/site.js?v=7462e22ab2"></script>
+</body>
+</html>

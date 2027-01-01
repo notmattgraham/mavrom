@@ -687,3 +687,11 @@ main>section.ss-hero{grid-template-columns:1fr;text-align:center}
 .ss-phone{max-width:250px}
 }
 @media(max-width:560px){.ss-simple dl{grid-template-columns:1fr}}
+/* SunnySide's privacy and support pages: the legal page layout above, in SunnySide's type and colors */
+.ss main>section.lg{background:var(--ss-surface);color:var(--ss-ink)}
+.ss .lg h1{font-family:Nunito,var(--body);font-weight:800;color:var(--ss-ink)}
+.ss .lg p,.ss .lg li{color:var(--ss-ink)}
+.ss .lg strong{color:var(--ss-teal)}
+.ss .lg li::marker{color:var(--ss-gold)}
+.ss .lg a{color:var(--ss-teal);font-weight:600}
+.ss .lg li{font-size:clamp(16px,1.35vw,18px)}

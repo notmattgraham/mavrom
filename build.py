@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Builds index.html, about.html, quiz.html, start.html and brandbuddy.html (BrandBuddy; dash.html and social-dash.html redirect to it). Run: python3 build.py"""
 import re, html, pathlib, hashlib
-import start, social_dash, brandbuddy_legal, sunnyside
+import start, social_dash, brandbuddy_legal, sunnyside, sunnyside_legal
 ROOT = pathlib.Path(__file__).parent
 esc = html.escape
 WEDGE = '<svg class="wedge" viewBox="0 0 657 22" preserveAspectRatio="none" aria-hidden="true"><path d="M0 22 23 0H657z"/></svg>'
@@ -45,11 +45,11 @@ def ver(path):
 QUIZ_GO = '<script>if(/[?&]start=1/.test(location.search))document.documentElement.classList.add(/qz-go/.source)</script>'
 
 def page(name, title, desc, search, main, band=None, cta=None, noindex=False, book=None, image=None):
-    cur = lambda n: ' aria-current="page"' if n == name else ''
+    cur = lambda n: ' aria-current="page"' if n == name.removesuffix('/index') else ''
     robots = '<meta name="robots" content="noindex">\n' if noindex else ''
     # book=(label, source): this page's booking buttons in the header and menu, e.g. BrandBuddy early access
     label, src = book or ('Book a free call', '')
-    ss = name == 'sunnyside'  # SunnySide's page: its own brand kit, fonts, icon and a live Sunny (js/sunny.js); no sign-up button
+    ss = name.startswith('sunnyside')  # SunnySide's page and its privacy and support pages: its own brand kit, fonts and icon; no sign-up button
     header_btn = '' if ss else f'<a class="btn" href="{cta[0]}">{cta[1]}</a>' if cta else f'<a class="btn" href="{"#pricing" if book else "#book"}" data-book="{src + "-" if src else ""}header">{label}</a>'
     menu_btn = '' if ss else f'<a class="btn n-book" href="#pricing" data-book="{src}-menu">{label}</a>' if book else '<a class="btn n-book" href="#book" data-book="menu">Book a free discovery call</a>'
     # image: a 1200x630 link preview for this page (absolute URL, as social sites need)
@@ -93,20 +93,25 @@ def page(name, title, desc, search, main, band=None, cta=None, noindex=False, bo
 <footer class="band foot">
 <img src="assets/mavrom-logo.png" width="912" height="209" alt="Mavrom">
 <p class="tag">A future that still values you.</p>
-<nav aria-label="Footer"><a href="/">Home</a><a href="/quiz">AI risk assessment</a><a href="/about">About</a><a href="/brandbuddy">BrandBuddy</a>{BB_LEGAL if bb else ""}<a href="/sunnyside">SunnySide</a></nav>
+<nav aria-label="Footer"><a href="/">Home</a><a href="/quiz">AI risk assessment</a><a href="/about">About</a><a href="/brandbuddy">BrandBuddy</a>{BB_LEGAL if bb else ""}<a href="/sunnyside">SunnySide</a>{SS_LEGAL if ss else ""}</nav>
 <p>&copy; 2026 Mavrom</p>
 </footer>
 {DIALOG}
 {CAL}
 {NOTIFY if bb else ""}
 {"" if name == "quiz" or bb or ss else INVITE}
-<script src="js/site.js?v={ver("js/site.js")}"></script>{chr(10) + f'<script src="js/sunny.js?v={ver("js/sunny.js")}"></script>' if ss else ""}
+<script src="js/site.js?v={ver("js/site.js")}"></script>{chr(10) + f'<script src="js/sunny.js?v={ver("js/sunny.js")}"></script>' if name in ('sunnyside', 'sunnyside/index') else ""}
 </body>
 </html>
 '''
+    # A page in a folder (sunnyside/privacy) reaches the site's files one level up
+    if '/' in name:
+        out = re.sub(r'((?:src|href|poster)=")((?:assets|css|js)/)', r'\1../\2', out)
+        (ROOT / name).parent.mkdir(exist_ok=True)
     (ROOT / (name + '.html')).write_text(curly(out), encoding='utf-8')
 
 BB_LEGAL = ''.join(f'<a href="/brandbuddy-{k}">{v[1]}</a>' for k, v in brandbuddy_legal.PAGES.items())
+SS_LEGAL = ''.join(f'<a href="/sunnyside/{k}">{v[1]}</a>' for k, v in sunnyside_legal.PAGES.items())
 MENU = '<svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path class="m-open" d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2"/><path class="m-close" d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2.2"/></svg>'
 CHEVRON = '<svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>'
 CLOSE = '<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2.5"/></svg>'
@@ -258,6 +263,15 @@ page('brandbuddy', 'BrandBuddy by Mavrom', "A fully automated content agency in 
 page('sunnyside', 'SunnySide: weather with personality | Mavrom', "Meet Sunny, the weather app's sun who dresses for the sky. SunnySide is Mavrom's iPhone weather app. Coming soon to iPhone.",
  'Product page for SunnySide, an iPhone weather app by Mavrom in early testing: Sunny the mascot, real screens, and coming soon to iPhone.',
  sunnyside.MAIN, band=sunnyside.BAND, image='assets/sunnyside/link-preview.jpg')
+# The same page again at sunnyside/index.html: the privacy and support pages live in a sunnyside/ folder, and this way
+# /sunnyside shows the page whether the host serves sunnyside.html or the folder's index for it
+page('sunnyside/index', 'SunnySide: weather with personality | Mavrom', "Meet Sunny, the weather app's sun who dresses for the sky. SunnySide is Mavrom's iPhone weather app. Coming soon to iPhone.",
+ 'Product page for SunnySide, an iPhone weather app by Mavrom in early testing: Sunny the mascot, real screens, and coming soon to iPhone.',
+ sunnyside.MAIN, band=sunnyside.BAND, image='assets/sunnyside/link-preview.jpg')
+# SunnySide's Privacy Policy and Support page, word for word (sunnyside_legal.py), at mavrom.com/sunnyside/privacy and /support
+for k, (t, _, d) in sunnyside_legal.PAGES.items():
+    page(f'sunnyside/{k}', t, d, f'SunnySide {k} page: the text as written, nothing else.',
+         f'<section class="band lg"><div class="lg-in">\n{sunnyside_legal.render(k)}\n</div></section>', band='')
 # The app was called LookUp until January 2027: its old address forwards to the new one, keeping anything after the path.
 pathlib.Path('lookup.html').write_text('''<!DOCTYPE html>
 <html lang="en">
