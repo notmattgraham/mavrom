@@ -1,4 +1,4 @@
-// Sunny, alive on the LookUp page (mavrom.com/lookup). A port of the app's SunnyBrain.swift and Mascot.swift:
+// Sunny, alive on the SunnySide page (mavrom.com/sunnyside). A port of the app's SunnyBrain.swift and Mascot.swift:
 // he breathes, drifts, blinks, glances around, watches your pointer, fidgets now and then, can be picked up,
 // and does a trick when tapped (five quick taps make him dizzy). Springs, not loops, as in the app.
 // Every <g data-sunny> on the page gets one; units are his 1254-point artwork, measured from his center.
@@ -226,7 +226,7 @@
     root.addEventListener("pointerdown", (e) => {
       down = { x: e.clientX, y: e.clientY, moved: false };
       squash[1] += 5;
-      root.setPointerCapture(e.pointerId);
+      try { root.setPointerCapture(e.pointerId); } catch (_) {}
     });
     root.addEventListener("pointermove", (e) => {
       if (!down) return;
