@@ -14,7 +14,7 @@ SunnySide has no accounts, no ads and no analytics. We don't run a server and we
 **Who the app talks to.** To show weather, the app sends requests directly to these services. Like any website, they can see your IP address.
 
 - Open-Meteo receives the rounded location and saved places, to return forecasts. It says it deletes its logs after 90 days.
-- Iowa State University and RainViewer receive the area of the radar map you are viewing.
+- Iowa State University receives the area of the radar map you are viewing.
 - Apple provides the map, city search and city names.
 
 **What stays on your phone.** Your saved places, settings and latest forecast. Deleting the app deletes them.
