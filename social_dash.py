@@ -12,15 +12,15 @@ IMG = 'assets/social-dash/'
 def v(name):
     import hashlib, pathlib
     return f"{IMG}{name}?v={hashlib.sha1((pathlib.Path(__file__).parent / IMG / name).read_bytes()).hexdigest()[:8]}"
-CTA = 'Join the waitlist'  # opens the waitlist pop-up (build.py NOTIFY), never Calendly
 # The agency owner view (toggle, agency sections, Agency plan) is off for now: the page shows the creator view only.
 # Set True to bring back the toggle and ?for=agency.
 AGENCY = False
 # Apple's official "Download on the App Store" badge (black, US English), as downloaded from Apple's marketing tools.
-# Never redraw or alter it. It links nowhere until BrandBuddy has an App Store page: put that address in APP_STORE_URL.
-# Until Apple approves the app, the badge stays off and the same spots show a Join the waitlist button (Matt, 2026-12-30).
-# Once it is approved: put the App Store address in APP_STORE_URL and the badge comes back, linked.
-APP_STORE_URL = ''
+# Never redraw or alter it. BrandBuddy went live in the App Store on 2027-01-02: with APP_STORE_URL set, the badge shows
+# in the hero and every other button (header, menu, pricing) is Download the app, linking to the App Store page.
+# With APP_STORE_URL empty, the page goes back to Join the waitlist buttons and the waitlist pop-up (build.py NOTIFY).
+APP_STORE_URL = 'https://apps.apple.com/us/app/brandbuddy-content-automated/id6854719158'
+CTA = 'Download the app' if APP_STORE_URL else 'Join the waitlist'
 _badge = '<img class="sd-store" src="assets/brandbuddy/app-store-badge.svg" width="120" height="40" alt="Download on the App Store">'
 STORE = f'<a class="sd-store-link" href="{APP_STORE_URL}">{_badge}</a>' if APP_STORE_URL else None
 WAIT_BTN = lambda where: f'<a class="btn sd-wait" href="#pricing" data-book="brandbuddy-{where}">{CTA}</a>'
@@ -137,7 +137,7 @@ def plan_lists(groups):
 plans = ''.join(
     f'<div class="sd-plan" data-plan="{k}"><h3>{n}</h3><p class="sd-for">{who}</p>'
     f'<p class="sd-price"><span>${p}</span>/month</p>{pfs}<div class="sd-plan-body">{plan_lists(groups)}</div>'
-    f'<a class="btn" href="#pricing" data-book="brandbuddy-{k}">{CTA}</a></div>'
+    + (f'<a class="btn" href="{APP_STORE_URL}">{CTA}</a></div>' if APP_STORE_URL else f'<a class="btn" href="#pricing" data-book="brandbuddy-{k}">{CTA}</a></div>')
     for k, n, p, who, pfs, groups in PLANS if AGENCY or k == 'creator')
 
 # Agency-only parts of the page, shown only while AGENCY is on

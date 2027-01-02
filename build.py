@@ -52,6 +52,10 @@ def page(name, title, desc, search, main, band=None, cta=None, noindex=False, bo
     ss = name.startswith('sunnyside')  # SunnySide's page and its privacy and support pages: its own brand kit, fonts and icon; no sign-up button
     header_btn = '' if ss else f'<a class="btn" href="{cta[0]}">{cta[1]}</a>' if cta else f'<a class="btn" href="{"#pricing" if book else "#book"}" data-book="{src + "-" if src else ""}header">{label}</a>'
     menu_btn = '' if ss else f'<a class="btn n-book" href="#pricing" data-book="{src}-menu">{label}</a>' if book else '<a class="btn n-book" href="#book" data-book="menu">Book a free discovery call</a>'
+    # BrandBuddy is in the App Store: its header and menu buttons go there (social_dash.APP_STORE_URL)
+    if name.startswith('brandbuddy') and social_dash.APP_STORE_URL:
+        header_btn = f'<a class="btn" href="{social_dash.APP_STORE_URL}">{social_dash.CTA}</a>'
+        menu_btn = f'<a class="btn n-book" href="{social_dash.APP_STORE_URL}">{social_dash.CTA}</a>'
     # image: a 1200x630 link preview for this page (absolute URL, as social sites need)
     og_img = (f'<meta property="og:image" content="https://mavrom.com/{image}">\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n<meta name="twitter:card" content="summary_large_image">\n<meta name="twitter:image" content="https://mavrom.com/{image}">\n') if image else ''
     # The tab icon: the Mavrom mark everywhere, the BrandBuddy B (from the brand kit) on its own page
@@ -98,7 +102,7 @@ def page(name, title, desc, search, main, band=None, cta=None, noindex=False, bo
 </footer>
 {DIALOG}
 {CAL}
-{NOTIFY if bb else ""}
+{NOTIFY if bb and not social_dash.APP_STORE_URL else ""}
 {"" if name == "quiz" or bb or ss else INVITE}
 <script src="js/site.js?v={ver("js/site.js")}"></script>{chr(10) + f'<script src="js/sunny.js?v={ver("js/sunny.js")}"></script>' if name in ('sunnyside', 'sunnyside/index') else ""}
 </body>
